@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalfi Coast 2026 · Cartoon Day Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8E8;--ink:#1A1008;
+  --sea:#2B8FD4;--sky:#7EC8E3;--terra:#E05C2A;
+  --lemon:#F0C020;--sage:#4A8A4A;--cream:#FFFAEE;
+  --coral:#E87060;--sand:#E8D480;--plum:#7A3EA0;
+  --navy:#1E4A7A;--green:#3A7A3A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  font-family:'Nunito',sans-serif;
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* ── COVER ── */
+.cover{
+  background:var(--sea);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:40px 24px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:6px solid var(--ink);
+}
+.cover-sun{
+  position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;
+  background:var(--lemon);
+  border-radius:50%;
+  border:5px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+}
+.cover-wave{
+  position:absolute;bottom:0;left:0;right:0;
+}
+.cover-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(48px,10vw,96px);
+  line-height:1;
+  color:#fff;
+  text-shadow:4px 4px 0 var(--ink);
+  text-align:center;
+  margin-bottom:8px;
+  position:relative;z-index:2;
+}
+.cover-sub{
+  font-size:clamp(14px,3vw,20px);
+  font-weight:800;
+  color:var(--lemon);
+  text-align:center;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:28px;
+  position:relative;z-index:2;
+  text-shadow:2px 2px 0 var(--ink);
+}
+.cover-badges{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  position:relative;z-index:2;margin-bottom:20px;
+}
+.cover-badge{
+  background:#fff;border:3px solid var(--ink);
+  padding:6px 16px;font-size:13px;font-weight:800;
+  box-shadow:3px 3px 0 var(--ink);color:var(--ink);
+}
+
+/* ── PAGE WRAPPER ── */
+.page{max-width:960px;margin:0 auto;padding:0;}
+
+/* ── DAY CARD ── */
+.day-card{
+  border-bottom:6px solid var(--ink);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.day-header{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  border-bottom:4px solid var(--ink);
+}
+.day-badge{
+  width:100px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:16px 12px;
+  border-right:4px solid var(--ink);
+  gap:2px;
+}
+.day-num{
+  font-family:'Fredoka One',cursive;
+  font-size:52px;line-height:1;color:#fff;
+  text-shadow:3px 3px 0 rgba(0,0,0,.3);
+}
+.day-label{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;opacity:.8;}
+.day-title-block{padding:18px 24px;}
+.day-name{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(28px,4vw,44px);
+  line-height:1.05;color:var(--ink);margin-bottom:4px;
+}
+.day-sub{font-size:13.5px;color:#555;line-height:1.6;font-weight:600;}
+.day-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.chip{
+  font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 10px;border:2.5px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+}
+
+/* ── BODY ── */
+.day-body{
+  flex:1;display:grid;
+  grid-template-columns:1fr 320px;
+}
+@media(max-width:700px){.day-body{grid-template-columns:1fr;}}
+
+/* ── ILLUSTRATION PANEL ── */
+.illus{
+  border-right:4px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;min-height:280px;
+}
+@media(max-width:700px){.illus{border-right:none;border-bottom:4px solid var(--ink);}}
+.illus svg{width:100%;max-width:340px;height:auto;}
+
+/* ── TIMELINE PANEL ── */
+.tl-panel{padding:20px 24px;}
+.tl-section{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:800;
+  color:#888;margin-bottom:14px;}
+.tl-item{display:grid;grid-template-columns:52px 14px 1fr;gap:0 10px;margin-bottom:2px;}
+.tl-item:not(:last-child) .tl-dot-wrap::after{
+  content:'';display:block;width:3px;background:#DDD;margin:0 auto;flex:1;
+  position:absolute;top:16px;left:50%;transform:translateX(-50%);height:calc(100% + 2px);
+}
+.tl-t{font-size:10px;font-weight:800;color:#888;text-align:right;padding-top:5px;letter-spacing:.5px;}
+.tl-dot-wrap{position:relative;display:flex;flex-direction:column;align-items:center;}
+.tl-dot{
+  width:14px;height:14px;border-radius:50%;
+  border:3px solid var(--ink);flex-shrink:0;margin-top:5px;z-index:1;
+}
+.tl-content{padding:2px 0 14px;}
+.tl-ev{font-size:13px;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:2px;}
+.tl-info{font-size:11.5px;font-weight:600;color:#555;line-height:1.6;}
+.tl-veg{
+  display:inline-block;font-size:9px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;padding:1px 8px;border:2px solid var(--sage);
+  color:var(--sage);margin-top:4px;
+}
+.tl-warn{
+  display:inline-block;font-size:9px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;padding:1px 8px;border:2px solid var(--terra);
+  color:var(--terra);margin-top:4px;
+}
+.tl-must{
+  display:inline-block;font-size:9px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;padding:1px 8px;border:2px solid var(--sea);
+  color:var(--sea);margin-top:4px;
+}
+
+/* ── FOOTER BAR ── */
+.day-foot{
+  display:flex;flex-wrap:wrap;gap:0;
+  border-top:4px solid var(--ink);
+}
+.foot-item{
+  flex:1;min-width:160px;padding:10px 16px;
+  border-right:3px solid var(--ink);font-size:11.5px;font-weight:700;
+}
+.foot-item:last-child{border-right:none;}
+.foot-label{font-size:8.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#888;display:block;margin-bottom:2px;}
+
+/* ── SPLIT (Day 7) ── */
+.split-body{flex:1;display:grid;grid-template-columns:1fr 1fr;border-top:4px solid var(--ink);}
+@media(max-width:600px){.split-body{grid-template-columns:1fr;}}
+.split-lane{padding:20px 22px;border-right:4px solid var(--ink);}
+.split-lane:last-child{border-right:none;}
+.split-head{font-family:'Fredoka One',cursive;font-size:18px;
+  margin-bottom:14px;padding-bottom:10px;border-bottom:3px solid var(--ink);}
+.ss{display:grid;grid-template-columns:44px 1fr;gap:8px;margin-bottom:10px;}
+.ss-t{font-size:10px;font-weight:800;color:#888;}
+.ss-ev strong{font-size:12.5px;font-weight:800;color:var(--ink);display:block;margin-bottom:2px;}
+.ss-ev span{font-size:11px;font-weight:600;color:#555;line-height:1.55;}
+
+/* ── DEPARTURE DAY ── */
+.dep-body{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 24px;gap:24px;
+}
+.dep-times{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:480px;width:100%;}
+.dep-box{
+  border:4px solid var(--ink);padding:18px 12px;text-align:center;
+  box-shadow:5px 5px 0 var(--ink);background:#fff;
+}
+.dep-t{font-family:'Fredoka One',cursive;font-size:36px;color:var(--ink);}
+.dep-l{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:4px;}
+.dep-closing{
+  font-family:'Fredoka One',cursive;font-size:24px;
+  color:var(--ink);text-align:center;max-width:400px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-sun"></div>
+  <svg class="cover-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" style="height:80px;display:block;">
+    <path d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z" fill="#FFF8E8"/>
+  </svg>
+  <!-- Positano houses illustration -->
+  <svg viewBox="0 0 500 160" style="width:100%;max-width:500px;margin-bottom:16px;position:relative;z-index:2;">
+    <!-- sky -->
+    <rect width="500" height="160" fill="#7EC8E3"/>
+    <!-- sea -->
+    <rect y="110" width="500" height="50" fill="#2B8FD4"/>
+    <!-- wave -->
+    <path d="M0,112 Q60,106 120,112 Q180,118 240,112 Q300,106 360,112 Q420,118 500,112 L500,160 L0,160Z" fill="#1E7CC0"/>
+    <!-- houses stacked -->
+    <rect x="40" y="60" width="50" height="55" fill="#E87060" stroke="#1A1008" stroke-width="3" rx="3"/>
+    <rect x="36" y="58" width="58" height="8" fill="#D05040" stroke="#1A1008" stroke-width="2.5"/>
+    <rect x="52" y="78" width="12" height="16" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+    <rect x="70" y="80" width="10" height="12" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+
+    <rect x="95" y="45" width="55" height="70" fill="#F0C020" stroke="#1A1008" stroke-width="3" rx="3"/>
+    <rect x="91" y="43" width="63" height="8" fill="#D0A010" stroke="#1A1008" stroke-width="2.5"/>
+    <rect x="104" y="68" width="14" height="18" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+    <rect x="122" y="70" width="12" height="14" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+    <!-- dome -->
+    <ellipse cx="148" cy="44" rx="18" ry="12" fill="#7EC8E3" stroke="#1A1008" stroke-width="3"/>
+    <rect x="141" y="44" width="14" height="8" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+
+    <rect x="155" y="52" width="60" height="63" fill="#E05C2A" stroke="#1A1008" stroke-width="3" rx="3"/>
+    <rect x="151" y="50" width="68" height="8" fill="#C04A20" stroke="#1A1008" stroke-width="2.5"/>
+    <rect x="165" y="73" width="14" height="18" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+    <rect x="183" y="75" width="12" height="14" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+
+    <rect x="220" y="38" width="65" height="77" fill="#FFDFA0" stroke="#1A1008" stroke-width="3" rx="3"/>
+    <rect x="216" y="36" width="73" height="8" fill="#E8C080" stroke="#1A1008" stroke-width="2.5"/>
+    <rect x="230" y="60" width="16" height="20" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+    <rect x="252" y="62" width="14" height="16" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+
+    <rect x="290" y="55" width="55" height="60" fill="#98D890" stroke="#1A1008" stroke-width="3" rx="3"/>
+    <rect x="286" y="53" width="63" height="8" fill="#78C070" stroke="#1A1008" stroke-width="2.5"/>
+    <rect x="300" y="76" width="12" height="16" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+    <rect x="317" y="78" width="10" height="12" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+
+    <rect x="350" y="42" width="60" height="73" fill="#E87060" stroke="#1A1008" stroke-width="3" rx="3"/>
+    <rect x="346" y="40" width="68" height="8" fill="#D05040" stroke="#1A1008" stroke-width="2.5"/>
+    <rect x="360" y="64" width="14" height="18" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+    <rect x="378" y="66" width="12" height="14" fill="#7EC8E3" stroke="#1A1008" stroke-width="2"/>
+
+    <!-- boat -->
+    <path d="M200,125 Q215,118 235,125 Q255,132 260,126 L262,136 Q245,140 225,136 Q205,132 198,135Z" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+    <line x1="230" y1="118" x2="230" y2="100" stroke="#1A1008" stroke-width="2"/>
+    <path d="M230,100 L248,112 L230,116Z" fill="#E05C2A" stroke="#1A1008" stroke-width="1.5"/>
+
+    <!-- lemon trees -->
+    <rect x="420" y="85" width="6" height="30" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+    <circle cx="423" cy="78" r="16" fill="#4A8A4A" stroke="#1A1008" stroke-width="3"/>
+    <circle cx="415" cy="82" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+    <circle cx="428" cy="75" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+    <circle cx="422" cy="86" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+
+    <rect x="455" y="90" width="6" height="25" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+    <circle cx="458" cy="82" r="14" fill="#4A8A4A" stroke="#1A1008" stroke-width="3"/>
+    <circle cx="451" cy="85" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+    <circle cx="463" cy="80" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+  </svg>
+  <div class="cover-title">Amalfi Coast<br>2026</div>
+  <div class="cover-sub">May 17–25 · 5 Adults · 1 Infant · Your Field Guide</div>
+  <div class="cover-badges">
+    <span class="cover-badge">☀️ Positano 3 Nights</span>
+    <span class="cover-badge">🏠 Atrani 5 Nights</span>
+    <span class="cover-badge">🍕 Naples 2 Nights</span>
+  </div>
+</div>
+
+<!-- ══ DAY 1 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#E05C2A;">
+      <div class="day-num">1</div>
+      <div class="day-label">May 17 · Sun</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Arrival Day ✈️<br><span style="color:#E05C2A;">Naples → Positano</span></div>
+      <div class="day-sub">Private transfer booked ✅ · Land 10:45am · Check in · Franco's Bar sunset · First dinner</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#FFF0E8;color:#E05C2A;border-color:#E05C2A;">Transfer Booked ✅</span>
+        <span class="chip" style="background:#E8F5E8;color:#4A8A4A;border-color:#4A8A4A;">☁️ Light Day</span>
+        <span class="chip" style="background:#E8F0F8;color:#1E4A7A;border-color:#1E4A7A;">Rosa Sul Mare · 3 Nights</span>
+      </div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="illus" style="background:#E8F4FA;">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky -->
+        <rect width="340" height="260" fill="#A8D8F0"/>
+        <!-- sun -->
+        <circle cx="290" cy="50" r="36" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+        <!-- sun rays -->
+        <line x1="290" y1="5" x2="290" y2="15" stroke="#1A1008" stroke-width="2.5"/>
+        <line x1="290" y1="85" x2="290" y2="95" stroke="#1A1008" stroke-width="2.5"/>
+        <line x1="245" y1="50" x2="255" y2="50" stroke="#1A1008" stroke-width="2.5"/>
+        <line x1="325" y1="50" x2="335" y2="50" stroke="#1A1008" stroke-width="2.5"/>
+        <line x1="258" y1="18" x2="265" y2="25" stroke="#1A1008" stroke-width="2.5"/>
+        <line x1="315" y1="75" x2="322" y2="82" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- airplane -->
+        <g transform="translate(30,40) rotate(-8)">
+          <rect x="0" y="8" width="70" height="16" rx="8" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+          <path d="M55,8 L75,0 L72,8Z" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+          <path d="M10,8 L30,-4 L35,8Z" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+          <path d="M8,24 L22,32 L25,24Z" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+          <rect x="18" y="8" width="8" height="16" fill="#7EC8E3" stroke="#1A1008" stroke-width="1.5"/>
+          <rect x="30" y="8" width="8" height="16" fill="#7EC8E3" stroke="#1A1008" stroke-width="1.5"/>
+        </g>
+        <!-- sea -->
+        <rect y="170" width="340" height="90" fill="#2B8FD4"/>
+        <path d="M0,172 Q40,165 80,172 Q120,179 160,172 Q200,165 240,172 Q280,179 340,172 L340,190 L0,190Z" fill="#1E7CC0"/>
+        <!-- Positano cliff houses -->
+        <!-- cliff -->
+        <path d="M0,170 Q40,120 80,140 Q120,110 160,130 Q200,100 240,120 Q280,90 340,110 L340,170Z" fill="#C8A860" stroke="#1A1008" stroke-width="3"/>
+        <!-- house 1 -->
+        <rect x="20" y="120" width="40" height="48" fill="#E87060" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="15,120 65,120 40,100" fill="#C05040" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="30" y="138" width="10" height="14" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="44" y="140" width="8" height="10" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- house 2 -->
+        <rect x="70" y="108" width="45" height="60" fill="#F0C020" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="65,108 120,108 92,86" fill="#D0A010" stroke="#1A1008" stroke-width="2.5"/>
+        <ellipse cx="92" cy="86" rx="16" ry="10" fill="#A8D0F0" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="79" y="128" width="12" height="16" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="95" y="130" width="10" height="13" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- house 3 -->
+        <rect x="125" y="100" width="50" height="68" fill="#FFDFA0" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="120,100 180,100 150,78" fill="#E8C080" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="135" y="122" width="12" height="16" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="152" y="124" width="12" height="13" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- house 4 -->
+        <rect x="185" y="94" width="48" height="74" fill="#98D890" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="180,94 238,94 209,72" fill="#78C070" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="193" y="116" width="12" height="16" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="210" y="118" width="10" height="13" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- house 5 -->
+        <rect x="245" y="86" width="50" height="82" fill="#E87060" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="240,86 300,86 270,64" fill="#C05040" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="253" y="108" width="12" height="16" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="270" y="110" width="12" height="13" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- ferry boat -->
+        <rect x="60" y="188" width="80" height="22" rx="4" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+        <path d="M60,188 Q100,178 140,188" fill="#E0E8F0" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="80" y="176" width="40" height="14" rx="2" fill="#E0E8F0" stroke="#1A1008" stroke-width="2.5"/>
+        <circle cx="82" cy="202" r="6" fill="#888" stroke="#1A1008" stroke-width="2"/>
+        <circle cx="135" cy="202" r="6" fill="#888" stroke="#1A1008" stroke-width="2"/>
+        <!-- caption bubble -->
+        <rect x="170" y="190" width="150" height="42" rx="10" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+        <polygon points="178,232 168,248 195,232" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <text x="245" y="207" font-family="Fredoka One,cursive" font-size="12" fill="#1A1008" text-anchor="middle">Rosa Sul Mare</text>
+        <text x="245" y="222" font-family="Nunito,sans-serif" font-weight="700" font-size="10" fill="#555" text-anchor="middle">5 min from pier! 🏠</text>
+      </svg>
+    </div>
+    <div class="tl-panel">
+      <div class="tl-section">Your Day Timeline</div>
+      <div class="tl-item">
+        <div class="tl-t">10:45</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">Land Naples (NAP)</div>
+          <div class="tl-info">Meet driver at arrivals. ~45–60 min to car. Driver takes bags to Rosa Sul Mare door.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">~13:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">Check In · Rosa Sul Mare</div>
+          <div class="tl-info">Step onto the terrace. Look at Positano for 15 min before anything else. 3 nights begins.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">14:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">☕ Brunch · Casa e Bottega</div>
+          <div class="tl-info">3 min downhill. Fresh juice, espresso, pastries. Or eat at the Airbnb.</div>
+          <span class="tl-veg">🌿 Fully Vegetarian</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">15:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#2B8FD4;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">📸 Via Cristoforo Colombo Viewpoint</div>
+          <div class="tl-info">4 min uphill. GPS: 40.628000, 14.489583. Best landscape shot in Positano.</div>
+          <span class="tl-must">Best Photo Spot in Positano</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">18:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍹 Franco's Bar · Le Sirenuse</div>
+          <div class="tl-info">3 min uphill. ARRIVE 6PM SHARP. €18–25/drink. Worth it once. Don't repeat Day 2.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">20:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍝 Dinner · Saraceno d'Oro</div>
+          <div class="tl-info">Walk-in OK. Pasta alle vongole (clams), honest prices. No booking needed.</div>
+          <span class="tl-veg">🌿 VEG Pasta Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">Base</span>Rosa Sul Mare · Positano</div>
+    <div class="foot-item"><span class="foot-label">Transport</span>Private transfer ✅ booked</div>
+    <div class="foot-item"><span class="foot-label">Effort</span>☁️ Light · Arrival Day</div>
+    <div class="foot-item"><span class="foot-label">👶 Baby</span>Carrier for stairs · confirm car seat</div>
+  </div>
+</div>
+
+<!-- ══ DAY 2 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#4A8A4A;">
+      <div class="day-num">2</div>
+      <div class="day-label">May 18 · Mon</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Positano Full Day 🛍️🏖️<br><span style="color:#4A8A4A;">Boutiques · Fornillo · Farm Dinner</span></div>
+      <div class="day-sub">Late start (intentional!). Artisan shopping. Fornillo Beach afternoon. Fattoria La Tagliata hilltop farm dinner.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#E8F5E8;color:#4A8A4A;border-color:#4A8A4A;">Start 10:30am</span>
+        <span class="chip" style="background:#E8F0F8;color:#1E4A7A;border-color:#1E4A7A;">Fornillo Beach</span>
+        <span class="chip" style="background:#FFF0E0;color:#C07030;border-color:#C07030;">⚠️ Fattoria: Declare VEG!</span>
+      </div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="illus" style="background:#E8F8E8;">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- beach scene -->
+        <rect width="340" height="260" fill="#A8D8F0"/>
+        <!-- sun -->
+        <circle cx="300" cy="45" r="30" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+        <!-- cliff -->
+        <path d="M0,130 Q60,80 120,110 Q180,80 240,100 Q290,80 340,90 L340,260 L0,260Z" fill="#C8A860" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- sea -->
+        <rect y="175" width="340" height="85" fill="#2B8FD4"/>
+        <path d="M0,175 Q50,168 100,175 Q150,182 200,175 Q250,168 340,175 L340,195 L0,195Z" fill="#1E7CC0"/>
+        <!-- beach sand -->
+        <path d="M0,200 Q60,188 120,196 Q180,204 240,196 Q290,188 340,195 L340,260 L0,260Z" fill="#E8D890" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- umbrella 1 -->
+        <rect x="50" y="208" width="5" height="40" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+        <path d="M15,210 Q52,185 90,210Z" fill="#E05C2A" stroke="#1A1008" stroke-width="2.5"/>
+        <path d="M30,210 Q52,192 74,210" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+        <!-- sunbed figures -->
+        <rect x="20" y="228" width="35" height="12" rx="4" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <circle cx="54" cy="226" r="7" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <!-- umbrella 2 -->
+        <rect x="210" y="208" width="5" height="40" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+        <path d="M175,210 Q212,185 250,210Z" fill="#4A8A4A" stroke="#1A1008" stroke-width="2.5"/>
+        <path d="M190,210 Q212,192 235,210" fill="#7EC8E3" stroke="#1A1008" stroke-width="1.5"/>
+        <rect x="180" y="228" width="35" height="12" rx="4" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <circle cx="214" cy="226" r="7" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <!-- shopping bag in corner -->
+        <rect x="260" y="120" width="50" height="55" rx="4" fill="#E87060" stroke="#1A1008" stroke-width="3"/>
+        <path d="M272,120 Q272,105 285,105 Q298,105 298,120" fill="none" stroke="#1A1008" stroke-width="3"/>
+        <text x="285" y="152" font-family="Fredoka One,cursive" font-size="14" fill="#fff" text-anchor="middle">🛍</text>
+        <!-- Fattoria farm on hill -->
+        <rect x="160" y="72" width="60" height="45" fill="#FFDFA0" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="155,72 225,72 190,50" fill="#E8C080" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="173" y="88" width="11" height="15" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="190" y="90" width="10" height="12" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- wine glass -->
+        <rect x="214" y="88" width="5" height="16" fill="#8B5E3C" stroke="#1A1008" stroke-width="1.5"/>
+        <path d="M205,88 Q219,88 222,96 L208,96Z" fill="#E87060" stroke="#1A1008" stroke-width="1.5"/>
+        <!-- speech bubble -->
+        <rect x="10" y="60" width="140" height="44" rx="10" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+        <polygon points="18,104 8,118 36,104" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <text x="80" y="79" font-family="Fredoka One,cursive" font-size="12" fill="#E05C2A" text-anchor="middle">Fornillo Beach</text>
+        <text x="80" y="94" font-family="Nunito,sans-serif" font-weight="700" font-size="10" fill="#555" text-anchor="middle">Quieter + cheaper! ✓</text>
+      </svg>
+    </div>
+    <div class="tl-panel">
+      <div class="tl-section">Your Day Timeline</div>
+      <div class="tl-item">
+        <div class="tl-t">10:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">☕ Brunch · Casa e Bottega</div>
+          <div class="tl-info">Late start is by design. 3 min downhill on Via dei Mulini.</div>
+          <span class="tl-veg">🌿 Fully Vegetarian</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">11:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🛍 Boutiques · Via dei Mulini</div>
+          <div class="tl-info">Ceramics, limoncello (buy here, not airport!), custom leather sandals made to measure in 20–30 min. Use upper parallel lane GPS 40.6283, 14.4861 to avoid crowds.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">13:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#2B8FD4;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🏖 Fornillo Beach · 13 min walk</div>
+          <div class="tl-info">Down to Spiaggia Grande → face sea → LEFT → cliff path 8 min west. Sunbeds €10. Carrier only for infant.</div>
+          <span class="tl-must">€10 vs €30–40 at Spiaggia Grande</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">17:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">Return · Freshen Up</div>
+          <div class="tl-info">Cliff path back (8 min) → uphill to Airbnb (5 min). Fattoria pickup in 90 min.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">~19:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🌾 Fattoria La Tagliata · Hilltop Farm</div>
+          <div class="tl-info">They collect you. Fixed 4-course feast. Unlimited house wine. Views over Positano + Li Galli Islands. Confirm infant car seat when booking.</div>
+          <span class="tl-warn">⚠️ DECLARE VEGETARIANS AT BOOKING</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">Beach</span>Fornillo · €10 sunbed · 13 min walk</div>
+    <div class="foot-item"><span class="foot-label">Dinner</span>Fattoria La Tagliata · ~€60pp</div>
+    <div class="foot-item"><span class="foot-label">Effort</span>🌤 Light–Medium</div>
+    <div class="foot-item"><span class="foot-label">👶 Baby</span>Carrier on cliff path · Carrier to farm</div>
+  </div>
+</div>
+
+<!-- ══ DAY 3 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#1E4A7A;">
+      <div class="day-num">3</div>
+      <div class="day-label">May 19 · Tue</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Capri Day Trip 🚡⭐<br><span style="color:#1E4A7A;">Ferry · Monte Solaro · Gelato</span></div>
+      <div class="day-sub">Self-guided by ferry + funicular + bus. Chairlift to 589m. Best gelato of the entire trip. Return by evening.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#E8F0F8;color:#1E4A7A;border-color:#1E4A7A;">Ferry ~€20–25pp</span>
+        <span class="chip" style="background:#FFF0E8;color:#E05C2A;border-color:#E05C2A;">Chairlift €13pp · Do Not Skip</span>
+        <span class="chip" style="background:#F5E8F8;color:#7A3EA0;border-color:#7A3EA0;">👶 Confirm infant policy at chairlift</span>
+      </div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="illus" style="background:#D8EEF8;">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky gradient -->
+        <rect width="340" height="260" fill="#7EC8E3"/>
+        <!-- Capri island -->
+        <path d="M10,200 Q80,150 170,160 Q250,150 330,190 L340,260 L0,260Z" fill="#8BB860" stroke="#1A1008" stroke-width="3"/>
+        <!-- mountain peaks -->
+        <path d="M100,160 L170,90 L240,155" fill="#6A9840" stroke="#1A1008" stroke-width="3"/>
+        <path d="M30,200 L90,130 L150,190" fill="#8BB860" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- chairlift tower -->
+        <rect x="155" y="95" width="8" height="75" fill="#8B5E3C" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="148" y="95" width="22" height="6" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+        <!-- chairlift cable -->
+        <line x1="45" y1="200" x2="295" y2="82" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- chairlift seat 1 -->
+        <rect x="90" y="156" width="30" height="18" rx="4" fill="#E05C2A" stroke="#1A1008" stroke-width="2.5"/>
+        <circle cx="100" cy="156" r="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <circle cx="113" cy="156" r="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <!-- chairlift seat 2 going up -->
+        <rect x="200" y="112" width="30" height="18" rx="4" fill="#F0C020" stroke="#1A1008" stroke-width="2.5"/>
+        <circle cx="210" cy="112" r="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <!-- summit flag -->
+        <rect x="168" y="62" width="4" height="30" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+        <path d="M172,62 L195,70 L172,78Z" fill="#E05C2A" stroke="#1A1008" stroke-width="2"/>
+        <!-- sun -->
+        <circle cx="295" cy="45" r="28" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+        <!-- Faraglioni rocks in sea -->
+        <rect y="210" width="340" height="50" fill="#2B8FD4"/>
+        <path d="M280,210 Q295,190 310,210Z" fill="#A89060" stroke="#1A1008" stroke-width="2.5"/>
+        <path d="M305,210 Q322,188 340,205" fill="#A89060" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- gelato cone -->
+        <g transform="translate(18,110)">
+          <path d="M10,40 L30,40 L24,70 L16,70Z" fill="#E8C080" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="20" cy="28" r="16" fill="#E87060" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="20" cy="28" r="16" fill="none" stroke="#C05040" stroke-width="1" stroke-dasharray="4,4"/>
+          <!-- scoop 2 -->
+          <circle cx="20" cy="14" r="14" fill="#FFDFA0" stroke="#1A1008" stroke-width="2.5"/>
+          <text x="20" y="18" font-family="Fredoka One,cursive" font-size="9" fill="#1A1008" text-anchor="middle">★</text>
+        </g>
+        <!-- bubble -->
+        <rect x="55" y="105" width="145" height="42" rx="10" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+        <polygon points="63,147 53,163 80,147" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <text x="127" y="122" font-family="Fredoka One,cursive" font-size="12" fill="#7A3EA0" text-anchor="middle">Buonocore Gelato</text>
+        <text x="127" y="138" font-family="Nunito,sans-serif" font-weight="700" font-size="10" fill="#555" text-anchor="middle">Best of the trip! 🍦</text>
+      </svg>
+    </div>
+    <div class="tl-panel">
+      <div class="tl-section">Your Day Timeline</div>
+      <div class="tl-item">
+        <div class="tl-t">09:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#2B8FD4;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⛴ Ferry Positano → Capri (~60 min)</div>
+          <div class="tl-info">Sit RIGHT side going — Faraglioni rock arches appear on approach. Also look back at Positano as you leave (5 min window). Brunch at Airbnb before leaving.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">10:45</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#2B8FD4;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🚡 Funicolare → Capri Town → La Piazzetta</div>
+          <div class="tl-info">Funicolare: €2pp. 👶 Elevator alternative — ask port staff. Coffee at Bar Tiberio. 30 min max then bus to Anacapri.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">11:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⭐ Monte Solaro Chairlift · €13pp</div>
+          <div class="tl-info">Anacapri village. 12 min up · 30 min summit · 12 min down. 589m: Positano east, Vesuvius north, full Gulf of Naples. 📸 Face east from summit — Amalfi Coast from Capri shot.</div>
+          <span class="tl-warn">👶 Confirm infant-on-lap at base before queuing</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">13:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#7A3EA0;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍦 Buonocore Gelato · Near Piazzetta</div>
+          <div class="tl-info">Warm hand-rolled sugar cones. Order: stracciatella + toasted almond. Best gelato of the entire trip. Skip everything else on the island.</div>
+          <span class="tl-veg">🌿 All Flavours VEG</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">14:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#2B8FD4;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🌿 Giardini di Augusto · Free Entry</div>
+          <div class="tl-info">Faraglioni from above — different angle from the boat. Via Krupp zigzag path if open.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">16:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#2B8FD4;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⛴ Return Ferry · Capri → Positano</div>
+          <div class="tl-info">LEFT side returning — evening light on limestone. Arrive ~5:30pm. 2h rest before dinner.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">20:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍝 Dinner · Il Tridente or Saraceno</div>
+          <div class="tl-info">If tired: Saraceno d'Oro, walk-in, no booking. If energetic: book Il Tridente (Via Pasitea, terrace views).</div>
+          <span class="tl-veg">🌿 VEG Pasta Both Options</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">Ferry</span>~€20–25pp each way</div>
+    <div class="foot-item"><span class="foot-label">Chairlift</span>€13pp · Do Not Skip</div>
+    <div class="foot-item"><span class="foot-label">Effort</span>⛅ Medium · Full Day</div>
+    <div class="foot-item"><span class="foot-label">Skip</span>Blue Grotto — Grotta Smeraldo is better</div>
+  </div>
+</div>
+
+<!-- ══ DAY 4 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#C05020;">
+      <div class="day-num">4</div>
+      <div class="day-label">May 20 · Wed</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">The One Move 🍋🏘<br><span style="color:#C05020;">Positano → Atrani · Path of Lemons</span></div>
+      <div class="day-sub">One 40-min ferry east. Never look back. Path of Lemons. Cathedral Cloister. First night in Atrani — your home for 5 nights.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#FFF0E8;color:#C05020;border-color:#C05020;">Ferry ~€12–15pp</span>
+        <span class="chip" style="background:#E8F5E8;color:#4A8A4A;border-color:#4A8A4A;">Path of Lemons 🍋 Gentle</span>
+        <span class="chip" style="background:#F5F0FF;color:#7A3EA0;border-color:#7A3EA0;">Francesca House · 5 Nights!</span>
+      </div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="illus" style="background:#FFF8E8;">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky -->
+        <rect width="340" height="260" fill="#A8D8F0"/>
+        <!-- sun -->
+        <circle cx="285" cy="40" r="28" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+        <!-- sea -->
+        <rect y="160" width="340" height="100" fill="#2B8FD4"/>
+        <path d="M0,162 Q50,155 100,162 Q150,169 200,162 Q250,155 340,162 L340,180 L0,180Z" fill="#1E7CC0"/>
+        <!-- lemon terrace hill -->
+        <path d="M0,160 Q70,110 140,130 Q210,110 280,120 Q310,110 340,115 L340,160Z" fill="#8BB860" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- lemon trees row -->
+        <g>
+          <rect x="30" y="118" width="5" height="22" fill="#8B5E3C" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="32" cy="110" r="13" fill="#4A8A4A" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="25" cy="113" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="38" cy="108" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="31" cy="118" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+        </g>
+        <g>
+          <rect x="75" y="108" width="5" height="22" fill="#8B5E3C" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="77" cy="100" r="13" fill="#4A8A4A" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="70" cy="103" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="83" cy="98" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="76" cy="108" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+        </g>
+        <g>
+          <rect x="120" y="112" width="5" height="22" fill="#8B5E3C" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="122" cy="104" r="13" fill="#4A8A4A" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="115" cy="107" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="128" cy="102" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+        </g>
+        <!-- Atrani houses -->
+        <rect x="200" y="90" width="45" height="65" fill="#FFB0A0" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="195,90 250,90 222,70" fill="#E08080" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="210" y="110" width="10" height="14" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="226" y="112" width="9" height="12" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="248" y="98" width="48" height="57" fill="#FFF0B0" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <polygon points="243,98 301,98 272,76" fill="#E8D080" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="258" y="118" width="10" height="14" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="274" y="120" width="9" height="12" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- tunnel entrance -->
+        <rect x="180" y="148" width="24" height="28" rx="12" fill="#888" stroke="#1A1008" stroke-width="3"/>
+        <rect x="184" y="158" width="16" height="18" fill="#444" stroke="#1A1008" stroke-width="2"/>
+        <text x="192" y="150" font-family="Fredoka One,cursive" font-size="8" fill="#fff" text-anchor="middle">TUNNEL</text>
+        <!-- ferry boat small -->
+        <rect x="40" y="175" width="60" height="16" rx="4" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <path d="M40,175 Q70,168 100,175" fill="#E0E8F0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="55" y="166" width="30" height="11" rx="2" fill="#E0E8F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- speech bubble -->
+        <rect x="5" y="22" width="175" height="44" rx="10" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+        <polygon points="14,66 5,82 32,66" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <text x="92" y="40" font-family="Fredoka One,cursive" font-size="13" fill="#C05020" text-anchor="middle">One Ferry East</text>
+        <text x="92" y="57" font-family="Nunito,sans-serif" font-weight="700" font-size="10" fill="#555" text-anchor="middle">Never backtrack! → Atrani</text>
+      </svg>
+    </div>
+    <div class="tl-panel">
+      <div class="tl-section">Your Day Timeline</div>
+      <div class="tl-item">
+        <div class="tl-t">10:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#C05020;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">Checkout Rosa Sul Mare · Ferry to Amalfi</div>
+          <div class="tl-info">Pack night before. Porter at pier ~€10–15/bag. Ferry ~40 min, ~€12–15pp. 📸 Look back at Positano as you leave — whole town at once.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">11:15</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#C05020;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🏠 Walk to Francesca House · 12 min</div>
+          <div class="tl-info">Lungomare east 3 min → Galleria Amalfitana tunnel (lit, flat, luggage-friendly) 3–4 min → Atrani → Francesca House.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">12:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">☕ Pansa Pasticceria · Piazza del Duomo</div>
+          <div class="tl-info">Sfogliatella (shell-shaped ricotta pastry, eat warm) + espresso at the bar. Your first Amalfi moment.</div>
+          <span class="tl-veg">🌿 Fully VEG</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">13:15</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍋 Sentiero dei Limoni · Path of Lemons</div>
+          <div class="tl-info">5 min from Cathedral via Via Annunziatella. Gentle 90-min walk through lemon terraces. In May: blossoms + extraordinary fragrance. Not a hike — a stroll. 👶 Carrier works fine.</div>
+          <span class="tl-must">Gentle · Fragrant · Perfect for May</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">15:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#7A3EA0;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⛪ Cathedral · Chiostro del Paradiso</div>
+          <div class="tl-info">€3–5pp. 120 marble arches. Afternoon light 3–5:30pm is perfect. 📸 Far corner, long shadow shot.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">16:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#C05020;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">📸 Explore Atrani · Your Neighbourhood!</div>
+          <div class="tl-info">Italy's smallest town. 900 residents. No tourist shops. 📸 Stand at water's edge looking back at town — most beautiful shot nobody takes.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">20:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍝 Trattoria Da Maria · 2 min Walk</div>
+          <div class="tl-info">Zero tourists. Local family cooking. Ask what's fresh. Call on arrival to confirm table.</div>
+          <span class="tl-veg">🌿 VEG Fresh Pasta Always Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">Tunnel Key</span>Francesca House ↔ Amalfi = 10 min always</div>
+    <div class="foot-item"><span class="foot-label">Atrani Beach</span>100m from your front door</div>
+    <div class="foot-item"><span class="foot-label">Effort</span>🌤 Light–Medium</div>
+    <div class="foot-item"><span class="foot-label">👶 Baby</span>Carrier on Path of Lemons · flat tunnel</div>
+  </div>
+</div>
+
+<!-- ══ DAY 5 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#7A3EA0;">
+      <div class="day-num">5</div>
+      <div class="day-label">May 21 · Thu</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Ravello Day Trip 🏛☕<br><span style="color:#7A3EA0;">Villas · Terrace of Infinity · Cumpa' Cosimo</span></div>
+      <div class="day-sub">SITA bus to 350m altitude. Cathedral → Villa Rufolo → Villa Cimbrone. Finest viewpoint in Italy. Local dinner since 1929.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#F5E8F8;color:#7A3EA0;border-color:#7A3EA0;">SITA Bus ~€1.30pp · 30 min</span>
+        <span class="chip" style="background:#FFF0E8;color:#E05C2A;border-color:#E05C2A;">Villa Rufolo €8 · Cimbrone €7</span>
+        <span class="chip" style="background:#FFF0E0;color:#C07030;border-color:#C07030;">⚠️ Cumpa' Cosimo: Declare VEG!</span>
+      </div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="illus" style="background:#F0EAF8;">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky -->
+        <rect width="340" height="260" fill="#C8A8E0"/>
+        <!-- clouds -->
+        <ellipse cx="80" cy="35" rx="40" ry="20" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+        <ellipse cx="110" cy="28" rx="30" ry="18" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+        <ellipse cx="260" cy="40" rx="35" ry="18" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+        <!-- mountain/hill -->
+        <path d="M0,200 Q60,120 120,150 Q180,120 240,140 Q290,120 340,130 L340,260 L0,260Z" fill="#8BB860" stroke="#1A1008" stroke-width="3"/>
+        <!-- sea way below -->
+        <rect y="230" width="340" height="30" fill="#2B8FD4"/>
+        <!-- Villa Cimbrone building -->
+        <rect x="120" y="108" width="100" height="85" fill="#FFDFA0" stroke="#1A1008" stroke-width="3" rx="4"/>
+        <polygon points="112,108 228,108 170,78" fill="#E8C080" stroke="#1A1008" stroke-width="3"/>
+        <!-- arches on villa -->
+        <path d="M130,180 Q140,165 150,180" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+        <path d="M155,180 Q165,165 175,180" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+        <path d="M180,180 Q190,165 200,180" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+        <!-- tower -->
+        <rect x="60" y="80" width="40" height="110" fill="#C8A870" stroke="#1A1008" stroke-width="3"/>
+        <rect x="52" y="76" width="56" height="10" fill="#B8986A" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="72" y="110" width="16" height="22" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+        <!-- Terrace of Infinity busts -->
+        <rect x="245" y="130" width="4" height="16" fill="#8B8070" stroke="#1A1008" stroke-width="1.5"/>
+        <circle cx="247" cy="128" r="7" fill="#D0C8A8" stroke="#1A1008" stroke-width="2"/>
+        <rect x="265" y="130" width="4" height="16" fill="#8B8070" stroke="#1A1008" stroke-width="1.5"/>
+        <circle cx="267" cy="128" r="7" fill="#D0C8A8" stroke="#1A1008" stroke-width="2"/>
+        <rect x="285" y="130" width="4" height="16" fill="#8B8070" stroke="#1A1008" stroke-width="1.5"/>
+        <circle cx="287" cy="128" r="7" fill="#D0C8A8" stroke="#1A1008" stroke-width="2"/>
+        <!-- cliff edge line -->
+        <line x1="240" y1="146" x2="340" y2="146" stroke="#1A1008" stroke-width="3"/>
+        <!-- coffee granita -->
+        <rect x="15" y="120" width="35" height="45" rx="5" fill="#8B5E3C" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="18" y="123" width="29" height="15" rx="3" fill="#5A3A1A" stroke="#1A1008" stroke-width="1.5"/>
+        <rect x="12" y="162" width="41" height="6" rx="3" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+        <!-- label -->
+        <rect x="5" y="60" width="120" height="44" rx="10" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+        <polygon points="14,104 5,120 32,104" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <text x="65" y="78" font-family="Fredoka One,cursive" font-size="12" fill="#7A3EA0" text-anchor="middle">Granita di Caffè</text>
+        <text x="65" y="94" font-family="Nunito,sans-serif" font-weight="700" font-size="10" fill="#555" text-anchor="middle">NOT gelato! ☕</text>
+      </svg>
+    </div>
+    <div class="tl-panel">
+      <div class="tl-section">Your Day Timeline</div>
+      <div class="tl-item">
+        <div class="tl-t">09:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#7A3EA0;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🚌 SITA Bus Amalfi → Ravello · ~€1.30pp</div>
+          <div class="tl-info">Tunnel to Amalfi (10 min) → Piazza Flavio Gioia → SITA bus stop. 30 min ride. Brunch at Airbnb before leaving.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">10:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#7A3EA0;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">☕ Bar Calce · Granita di Caffè (coffee granita)</div>
+          <div class="tl-info">NOT gelato. Coffee ice granita in Ravello = one of the finest things on this trip. Sit on the piazza. 350m altitude — cool and quiet.</div>
+          <span class="tl-veg">🌿 VEG · ~€3pp</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">10:20</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#7A3EA0;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⛪ Duomo di Ravello · Free · 15 min</div>
+          <div class="tl-info">Same piazza as Bar Calce. Bronze doors from 1179. 15 min. Free. Don't skip it.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">10:40</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">📸 Villa Rufolo · €8pp · 75 min</div>
+          <div class="tl-info">13th-century Moorish estate. Look for Chiesa dell'Annunziata from garden — twin domes + stone pine + sea = the famous Ravello shot. Climb Torre Maggiore!</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">12:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍽 Light Lunch · Ristorante Garden</div>
+          <div class="tl-info">Via Boccaccio 4. One pasta + glass of Falanghina (local Campanian white wine). Don't over-eat — Cumpa' Cosimo tonight.</div>
+          <span class="tl-veg">🌿 VEG Pasta Available</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">13:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⭐ Villa Cimbrone · €7pp · 1.5–2 hrs</div>
+          <div class="tl-info">Follow brown signs, 10 min walk. Walk ALL garden levels. Terrazza dell'Infinito: 7 marble busts at cliff edge, 300m drop below. 📸 Shoot WEST, include two busts as foreground.</div>
+          <span class="tl-must">Finest Viewpoint in Italy</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">19:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍝 Cumpa' Cosimo · Via Roma 44 · Since 1929</div>
+          <div class="tl-info">Book: +39 089 857156. Family trattoria. Handmade trofie pasta (twisted pasta), local vegetables. Bus or taxi back ~€15.</div>
+          <span class="tl-warn">⚠️ Declare VEG when booking · trofie IS the VEG dish</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">SITA Bus</span>~€1.30pp each way · runs hourly</div>
+    <div class="foot-item"><span class="foot-label">Views</span>Villa Cimbrone = Finest in Italy</div>
+    <div class="foot-item"><span class="foot-label">Dinner</span>Cumpa' Cosimo · Book +39 089 857156</div>
+    <div class="foot-item"><span class="foot-label">Return</span>SITA bus or taxi ~€15 to Amalfi</div>
+  </div>
+</div>
+
+<!-- ══ DAY 6 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#1E4A7A;">
+      <div class="day-num">6</div>
+      <div class="day-label">May 22 · Fri</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Private Charter Day ⛵🌊<br><span style="color:#1E4A7A;">Li Galli · Nerano · Furore Fjord · Grotta</span></div>
+      <div class="day-sub">7 hours on a private gozzo (wooden boat). No bus schedules. No queues. No staircases. Just water. The best-value day of the trip at €162pp all-in.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#E8F0F8;color:#1E4A7A;border-color:#1E4A7A;">€162pp · 7 Hours · All Inclusive</span>
+        <span class="chip" style="background:#FFF0E8;color:#E05C2A;border-color:#E05C2A;">⚠️ OVERDUE: Book Lucibello NOW</span>
+        <span class="chip" style="background:#E8F5E8;color:#4A8A4A;border-color:#4A8A4A;">🌿 Lo Scoglio = Best VEG Dish</span>
+      </div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="illus" style="background:#C8E8F8;">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky -->
+        <rect width="340" height="130" fill="#7EC8E3"/>
+        <!-- sun -->
+        <circle cx="295" cy="38" r="30" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+        <!-- sea -->
+        <rect y="130" width="340" height="130" fill="#2B8FD4"/>
+        <path d="M0,132 Q50,125 100,132 Q150,139 200,132 Q250,125 340,132 L340,155 L0,155Z" fill="#1E7CC0"/>
+        <!-- Li Galli islands -->
+        <ellipse cx="80" cy="118" rx="45" ry="20" fill="#8BB860" stroke="#1A1008" stroke-width="3"/>
+        <ellipse cx="72" cy="112" rx="28" ry="14" fill="#6A9840" stroke="#1A1008" stroke-width="2"/>
+        <!-- tower on island -->
+        <rect x="68" y="82" width="18" height="32" fill="#C8A870" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="64" y="78" width="26" height="8" fill="#B8986A" stroke="#1A1008" stroke-width="2"/>
+        <!-- small island -->
+        <ellipse cx="145" cy="122" rx="28" ry="12" fill="#8BB860" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- cliff walls (Furore fjord) -->
+        <rect x="240" y="50" width="30" height="145" fill="#A89060" stroke="#1A1008" stroke-width="3"/>
+        <rect x="300" y="50" width="40" height="145" fill="#907848" stroke="#1A1008" stroke-width="3"/>
+        <!-- fjord water between -->
+        <rect x="270" y="120" width="30" height="75" fill="#1E7CC0"/>
+        <!-- bridge over fjord -->
+        <rect x="236" y="48" width="104" height="8" fill="#888" stroke="#1A1008" stroke-width="2.5"/>
+        <!-- gozzo wooden boat (main) -->
+        <path d="M155,178 Q195,166 240,172 Q255,175 258,182 L260,196 Q240,202 200,200 Q165,198 152,192Z" fill="#E8C880" stroke="#1A1008" stroke-width="3"/>
+        <!-- boat hull stripes -->
+        <path d="M155,190 Q200,185 255,188" fill="none" stroke="#8B5E3C" stroke-width="2"/>
+        <!-- mast -->
+        <rect x="198" y="155" width="5" height="25" fill="#8B5E3C" stroke="#1A1008" stroke-width="2"/>
+        <!-- flag -->
+        <path d="M203,155 L222,162 L203,168Z" fill="#E05C2A" stroke="#1A1008" stroke-width="1.5"/>
+        <!-- people on boat (stick figures) -->
+        <circle cx="175" cy="175" r="7" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="171" y="182" width="8" height="12" fill="#E87060" stroke="#1A1008" stroke-width="1.5" rx="2"/>
+        <circle cx="220" cy="172" r="7" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="216" y="179" width="8" height="12" fill="#2B8FD4" stroke="#1A1008" stroke-width="1.5" rx="2"/>
+        <!-- zucchini pasta plate -->
+        <ellipse cx="38" cy="200" rx="30" ry="18" fill="#fff" stroke="#1A1008" stroke-width="3"/>
+        <ellipse cx="38" cy="200" rx="24" ry="13" fill="#FFFAEE"/>
+        <!-- pasta squiggles -->
+        <path d="M20,198 Q26,194 32,198 Q38,202 44,198 Q50,194 56,198" fill="none" stroke="#F0C020" stroke-width="2.5"/>
+        <path d="M22,203 Q28,199 34,203 Q40,207 46,203 Q52,199 58,203" fill="none" stroke="#F0C020" stroke-width="2.5"/>
+        <circle cx="25" cy="196" r="3" fill="#4A8A4A"/>
+        <circle cx="40" cy="192" r="3" fill="#4A8A4A"/>
+        <circle cx="52" cy="196" r="3" fill="#4A8A4A"/>
+        <!-- label -->
+        <rect x="5" y="220" width="130" height="34" rx="8" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <text x="70" y="234" font-family="Fredoka One,cursive" font-size="10" fill="#4A8A4A" text-anchor="middle">Lo Scoglio · Nerano</text>
+        <text x="70" y="247" font-family="Nunito,sans-serif" font-weight="700" font-size="9" fill="#555" text-anchor="middle">🌿 VEG Star Dish!</text>
+      </svg>
+    </div>
+    <div class="tl-panel">
+      <div class="tl-section">Your Day Timeline</div>
+      <div class="tl-item">
+        <div class="tl-t">09:45</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#1E4A7A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">Walk to Porto di Amalfi · 12 min</div>
+          <div class="tl-info">Tunnel (10 min) → Lungomare west to port (2 min). Meet Lucibello skipper at confirmed berth.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">10:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#1E4A7A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">📸 Depart · Private Gozzo (Wooden Boat)</div>
+          <div class="tl-info">Champagne, snacks, towels — all included. 📸 Look back at Amalfi as you head west — town in cliff valley, full view for the first time.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">11:15</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⭐ Li Galli Islands · Private Charter Only</div>
+          <div class="tl-info">Nureyev's private islands. No ferries come here. Ancient Roman watchtower — Homer's Sirens site. Swim off the side in crystal water.</div>
+          <span class="tl-must">No Other Way Here · Charter Only Access</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">13:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⭐ Lo Scoglio · Nerano · ~3 hrs free time</div>
+          <div class="tl-info">Boat ties to dock. Eat on terrace above water. Pasta alle zucchine di Nerano (zucchini pasta, provolone, butter, basil) — the original. Book separately: +39 081 808 1026.</div>
+          <span class="tl-veg">🌿 VEG STAR DISH of entire trip · Completely vegetarian</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">15:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#1E4A7A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">Fiordo di Furore + Grotta dello Smeraldo</div>
+          <div class="tl-info">Furore Fjord: 30m-wide inlet, swim in absolute silence. Grotta: €6pp, electric green cave — request this stop when booking Lucibello. Best 1–4pm for colour.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">Evening</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">Light Dinner · Il Tari or Airbnb</div>
+          <div class="tl-info">After Lo Scoglio lunch you won't need much. Simple pasta + local white wine. Early night — tomorrow has an early split.</div>
+          <span class="tl-veg">🌿 VEG Pasta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">Cost</span>€900 → €810 (SUMMER2026) → €162pp</div>
+    <div class="foot-item"><span class="foot-label">Book</span>lucibello.it · +39 089 875326 · OVERDUE</div>
+    <div class="foot-item"><span class="foot-label">Request</span>Amalfi departure + Grotta stop</div>
+    <div class="foot-item"><span class="foot-label">Lo Scoglio</span>Book separately · +39 081 808 1026</div>
+  </div>
+</div>
+
+<!-- ══ DAY 7 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#3A7A3A;">
+      <div class="day-num">7</div>
+      <div class="day-label">May 23 · Sat</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Split Day 🥾👶<br><span style="color:#3A7A3A;">Two Tracks · One Destination: Naples</span></div>
+      <div class="day-sub">Group splits by choice. Both tracks end at the Naples Airbnb by ~5:30pm. Nobody is punished for having a baby.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#E8F5E8;color:#3A7A3A;border-color:#3A7A3A;">🥾 Hike: Nocelle → Praiano → Naples</span>
+        <span class="chip" style="background:#F5E8F8;color:#7A3EA0;border-color:#7A3EA0;">👶 Baby Track: Direct Taxi → Naples</span>
+        <span class="chip" style="background:#FFF0E8;color:#C07030;border-color:#C07030;">⚠️ Bags leave at 8am · Book taxi night before</span>
+      </div>
+    </div>
+  </div>
+  <!-- Split illustration -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:4px solid var(--ink);">
+    <div style="background:#E8F5E8;padding:20px;border-right:4px solid var(--ink);display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- hiker track scene -->
+        <rect width="160" height="200" fill="#A8D8A0"/>
+        <!-- mountain ridge -->
+        <path d="M0,120 Q40,60 80,90 Q120,50 160,80 L160,200 L0,200Z" fill="#6A9840" stroke="#1A1008" stroke-width="2.5"/>
+        <path d="M0,200 L160,200 L160,80 Q120,50 80,90 Q40,60 0,120Z" fill="#8BB860"/>
+        <!-- trail path -->
+        <path d="M20,190 Q40,160 60,140 Q80,120 100,100 Q120,80 140,65" fill="none" stroke="#E8C880" stroke-width="4" stroke-dasharray="8,4"/>
+        <!-- hiker figure -->
+        <circle cx="95" cy="102" r="9" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <rect x="90" y="111" width="10" height="14" fill="#2B8FD4" stroke="#1A1008" stroke-width="2" rx="2"/>
+        <line x1="87" y1="115" x2="78" y2="124" stroke="#1A1008" stroke-width="2"/>
+        <line x1="103" y1="115" x2="112" y2="124" stroke="#1A1008" stroke-width="2"/>
+        <line x1="90" y1="125" x2="83" y2="138" stroke="#1A1008" stroke-width="2"/>
+        <line x1="100" y1="125" x2="107" y2="138" stroke="#1A1008" stroke-width="2"/>
+        <!-- backpack -->
+        <rect x="100" y="109" width="9" height="12" fill="#E05C2A" stroke="#1A1008" stroke-width="1.5" rx="2"/>
+        <!-- coast below -->
+        <rect y="170" width="160" height="30" fill="#2B8FD4"/>
+        <path d="M0,170 Q30,165 60,170 Q90,175 120,170 Q140,165 160,170" fill="none" stroke="#1E7CC0" stroke-width="2"/>
+        <!-- speech bubble -->
+        <rect x="5" y="8" width="100" height="34" rx="8" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <polygon points="13,42 4,55 30,42" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+        <text x="55" y="22" font-family="Fredoka One,cursive" font-size="11" fill="#3A7A3A" text-anchor="middle">Nocelle →</text>
+        <text x="55" y="35" font-family="Nunito,sans-serif" font-weight="700" font-size="9" fill="#555" text-anchor="middle">Praiano descent 2h</text>
+      </svg>
+    </div>
+    <div style="background:#F5E8F8;padding:20px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- baby track scene -->
+        <rect width="160" height="200" fill="#E8D8F8"/>
+        <!-- road -->
+        <rect x="55" y="0" width="50" height="200" fill="#888" stroke="#1A1008" stroke-width="2"/>
+        <line x1="80" y1="0" x2="80" y2="200" stroke="#F0C020" stroke-width="3" stroke-dasharray="15,10"/>
+        <!-- taxi car -->
+        <rect x="40" y="80" width="80" height="40" rx="8" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+        <rect x="50" y="68" width="60" height="24" rx="6" fill="#E8D800" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="55" y="72" width="20" height="14" rx="2" fill="#A8D0F0" stroke="#1A1008" stroke-width="1.5"/>
+        <rect x="85" y="72" width="20" height="14" rx="2" fill="#A8D0F0" stroke="#1A1008" stroke-width="1.5"/>
+        <circle cx="58" cy="122" r="10" fill="#444" stroke="#1A1008" stroke-width="2"/>
+        <circle cx="58" cy="122" r="5" fill="#888"/>
+        <circle cx="102" cy="122" r="10" fill="#444" stroke="#1A1008" stroke-width="2"/>
+        <circle cx="102" cy="122" r="5" fill="#888"/>
+        <!-- taxi sign -->
+        <rect x="65" y="60" width="30" height="10" rx="4" fill="#E05C2A" stroke="#1A1008" stroke-width="2"/>
+        <text x="80" y="69" font-family="Fredoka One,cursive" font-size="8" fill="#fff" text-anchor="middle">TAXI</text>
+        <!-- baby in window -->
+        <circle cx="92" cy="78" r="7" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+        <path d="M89,76 Q92,72 95,76" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+        <circle cx="90" cy="77" r="1.5" fill="#1A1008"/>
+        <circle cx="94" cy="77" r="1.5" fill="#1A1008"/>
+        <!-- arrows showing direction -->
+        <text x="80" y="170" font-family="Fredoka One,cursive" font-size="18" fill="#7A3EA0" text-anchor="middle">↓</text>
+        <text x="80" y="185" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#7A3EA0" text-anchor="middle">Naples ~2.5h</text>
+        <!-- speech bubble -->
+        <rect x="8" y="8" width="100" height="34" rx="8" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <text x="58" y="22" font-family="Fredoka One,cursive" font-size="11" fill="#7A3EA0" text-anchor="middle">Direct Taxi →</text>
+        <text x="58" y="35" font-family="Nunito,sans-serif" font-weight="700" font-size="9" fill="#555" text-anchor="middle">Bags sent ahead! 🧳</text>
+      </svg>
+    </div>
+  </div>
+  <!-- Split timeline -->
+  <div class="split-body">
+    <div class="split-lane">
+      <div class="split-head" style="color:#3A7A3A;">🥾 Hike Track</div>
+      <div class="ss"><div class="ss-t">06:45</div><div class="ss-ev"><strong>Pre-booked Taxi to Nocelle</strong><span>~€25–30 · 30–35 min. Book NIGHT BEFORE. Do not rely on finding one at 6:45am.</span></div></div>
+      <div class="ss"><div class="ss-t">07:30</div><div class="ss-ev"><strong>Nocelle → Praiano Descent</strong><span>2 hours. Ridge views of Positano + Li Galli the whole way. Water + sunscreen + closed-toe shoes.</span></div></div>
+      <div class="ss"><div class="ss-t">09:30</div><div class="ss-ev"><strong>🍕 Che Bontà · Praiano · Pizza!</strong><span>Post-hike pizza + ice-cold beer. Maddy's pick. Local + casual. 🌿 VEG pizza available.</span></div></div>
+      <div class="ss"><div class="ss-t">10:30</div><div class="ss-ev"><strong>🏊 Marina di Praia · Cove Beach</strong><span>5 min walk from Che Bontà. Tiny cove, crystal water, zero tourists. Perfect post-hike swim.</span></div></div>
+      <div class="ss"><div class="ss-t">13:30</div><div class="ss-ev"><strong>⛴ Ferry to Naples · ~€25–30pp</strong><span>From Positano pier (~80 min). Arrive Molo Beverello · taxi to Airbnb ~€15.</span></div></div>
+      <div class="ss"><div class="ss-t">~16:30</div><div class="ss-ev"><strong>🏠 Arrive Naples Airbnb</strong><span>Meet Baby Track! Bags already there. Check in together.</span></div></div>
+    </div>
+    <div class="split-lane">
+      <div class="split-head" style="color:#7A3EA0;">👶 Baby Track</div>
+      <div class="ss"><div class="ss-t">07:00</div><div class="ss-ev"><strong>🧳 Luggage Transfer Driver Arrives</strong><span>All bags collected from Francesca House. Delivered to Naples Airbnb host. ~€80–120.</span></div></div>
+      <div class="ss"><div class="ss-t">07:30</div><div class="ss-ev"><strong>Direct Taxi · Atrani → Naples</strong><span>~2.5 hours. ~€100–130. No stops. Book via Francesca House host. Confirm baby seat.</span></div></div>
+      <div class="ss"><div class="ss-t">~10:00</div><div class="ss-ev"><strong>🏠 Arrive Naples Airbnb · First In!</strong><span>Bags already there from luggage transfer. Shower. Feed baby. Rest. Full morning available.</span></div></div>
+      <div class="ss"><div class="ss-t">11:00</div><div class="ss-ev"><strong>Naples at Baby Pace 🎶</strong><span>Spaccanapoli at leisure. Scaturchio pastries. Piazza Bellini. Or just rest — no agenda.</span></div></div>
+      <div class="ss"><div class="ss-t">~16:30</div><div class="ss-ev"><strong>🏠 Hike Track Arrives · Together!</strong><span>Full group reunited. Stories to share.</span></div></div>
+      <div class="ss" style="background:#FFF0E8;border:2px solid #E05C2A;padding:8px 10px;margin-top:8px;">
+        <div class="ss-t" style="color:#E05C2A;font-weight:800;">⚠️ NOW</div>
+        <div class="ss-ev"><strong style="color:#E05C2A;">Pre-book 3:45am taxi the moment you check in!</strong><span>Get driver name + number. Set 3:30am alarm. Do this before dinner. No exceptions.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">Bags</span>Luggage transfer leaves Atrani 8am · ~€80–120</div>
+    <div class="foot-item"><span class="foot-label">Checkout</span>Francesca House May 23 (confirm early checkout!)</div>
+    <div class="foot-item"><span class="foot-label">Reunite</span>Naples Airbnb ~5:30pm both tracks</div>
+    <div class="foot-item"><span class="foot-label">⚠️ Tonight</span>3:45am taxi pre-booked before you sleep</div>
+  </div>
+</div>
+
+<!-- ══ DAY 8 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#A07010;">
+      <div class="day-num">8</div>
+      <div class="day-label">May 24 · Sun</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Naples Full Day 🏛🍕🌅<br><span style="color:#A07010;">Cristo Velato · Spaccanapoli · Pizza · Sunset</span></div>
+      <div class="day-sub">Cappella Sansevero (pre-book!) · Spaccanapoli walk · Scaturchio pastries · Piazza Bellini aperitivo · Parco Virgiliano sunset · Da Michele pizza. Home by 10pm.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#FFF8E0;color:#A07010;border-color:#A07010;">Pre-book Cappella Sansevero · museosansevero.it</span>
+        <span class="chip" style="background:#FFF0E8;color:#E05C2A;border-color:#E05C2A;">HOME BY 10PM · 3:30am alarm tomorrow</span>
+        <span class="chip" style="background:#E8F5E8;color:#4A8A4A;border-color:#4A8A4A;">🌿 Da Michele: both options VEG</span>
+      </div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="illus" style="background:#FFF0D0;">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky at sunset -->
+        <rect width="340" height="260" fill="#F4A840"/>
+        <rect width="340" height="130" fill="#E88030"/>
+        <!-- Vesuvius -->
+        <path d="M220,130 L280,30 L340,130Z" fill="#5A4030" stroke="#1A1008" stroke-width="3"/>
+        <path d="M220,130 L280,30 L260,50 L240,130Z" fill="#6A5040"/>
+        <!-- smoke from vesuvius -->
+        <ellipse cx="282" cy="22" rx="14" ry="10" fill="#DDD" stroke="#1A1008" stroke-width="2"/>
+        <ellipse cx="295" cy="12" rx="12" ry="9" fill="#EEE" stroke="#1A1008" stroke-width="1.5"/>
+        <!-- bay of Naples -->
+        <rect y="130" width="340" height="130" fill="#2B8FD4"/>
+        <path d="M0,132 Q50,125 100,132 Q150,139 200,132 Q250,125 340,132 L340,155 L0,155Z" fill="#1E7CC0"/>
+        <!-- Castel dell'Ovo -->
+        <rect x="30" y="110" width="60" height="45" fill="#C8A870" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+        <rect x="25" y="100" width="70" height="14" fill="#B89860" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="15" y="130" width="90" height="15" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+        <!-- battlements -->
+        <rect x="25" y="96" width="10" height="8" fill="#B89860" stroke="#1A1008" stroke-width="2"/>
+        <rect x="40" y="96" width="10" height="8" fill="#B89860" stroke="#1A1008" stroke-width="2"/>
+        <rect x="55" y="96" width="10" height="8" fill="#B89860" stroke="#1A1008" stroke-width="2"/>
+        <rect x="70" y="96" width="10" height="8" fill="#B89860" stroke="#1A1008" stroke-width="2"/>
+        <!-- pizza -->
+        <ellipse cx="195" cy="195" rx="40" ry="36" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+        <ellipse cx="195" cy="195" rx="34" ry="30" fill="#E05C2A"/>
+        <circle cx="185" cy="188" r="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="1.5"/>
+        <circle cx="202" cy="198" r="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="1.5"/>
+        <circle cx="188" cy="205" r="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="1.5"/>
+        <!-- Napoli text on pizza -->
+        <text x="195" y="196" font-family="Fredoka One,cursive" font-size="9" fill="#fff" text-anchor="middle">Da Michele!</text>
+        <!-- Cristo Velato mini -->
+        <rect x="265" y="130" width="55" height="90" rx="4" fill="#E8E0D0" stroke="#1A1008" stroke-width="2.5"/>
+        <rect x="271" y="138" width="43" height="65" rx="2" fill="#D8D0C0"/>
+        <!-- figure under veil -->
+        <ellipse cx="292" cy="158" rx="12" ry="15" fill="#C8C0B0" stroke="#1A1008" stroke-width="1.5"/>
+        <!-- draped fabric lines -->
+        <path d="M275,155 Q292,148 310,155" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+        <path d="M272,162 Q292,155 313,162" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+        <path d="M274,170 Q292,163 311,170" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+        <text x="292" y="213" font-family="Nunito,sans-serif" font-weight="800" font-size="8" fill="#1A1008" text-anchor="middle">Cristo Velato</text>
+        <text x="292" y="223" font-family="Nunito,sans-serif" font-weight="700" font-size="8" fill="#888" text-anchor="middle">Pre-book!</text>
+      </svg>
+    </div>
+    <div class="tl-panel">
+      <div class="tl-section">Your Day Timeline</div>
+      <div class="tl-item">
+        <div class="tl-t">08:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#A07010;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">☕ Espresso at Local Bar · Stand at Counter</div>
+          <div class="tl-info">Any bar in the Duomo neighbourhood. €1.50. Standing at the bar (al banco) is how Naples does breakfast. Sfogliatella if they have it hot.</div>
+          <span class="tl-veg">🌿 Fully VEG</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">09:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">⭐ Cappella Sansevero · Cristo Velato</div>
+          <div class="tl-info">8 min walk. Via Francesco De Sanctis 19/21. ~€8pp. PRE-BOOK: museosansevero.it. A marble veil on a marble body. Engineers have studied this for 270 years. Still unexplained. Allow 45 min — stand in front of it.</div>
+          <span class="tl-must">Pre-book · Sells Out · Most Extraordinary in S. Italy</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">10:15</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#4A8A4A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🥐 Scaturchio · Sfogliatella + Granita</div>
+          <div class="tl-info">Piazza San Domenico. On Spaccanapoli walk route. Open 7am–8:30pm. Naples distilled into two items.</div>
+          <span class="tl-veg">🌿 Fully VEG</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">10:45</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#A07010;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🚶 Spaccanapoli Walk · 1.5km</div>
+          <div class="tl-info">San Gregorio Armeno = Christmas alley. Piazza del Gesù Nuovo = diamond-stone baroque church. LOOK UP — Naples rewards it. Courtyards, frescoes, medieval gates behind unmarked doors.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">13:00</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#A07010;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍹 Piazza Bellini · Aperitivo</div>
+          <div class="tl-info">Bohemian piazza, 8 min from Airbnb. Outdoor tables from 9am–midnight. Students + locals. Campari spritz. Sit long enough to feel the city slow down.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">17:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#2B8FD4;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🌅 Taxi to Parco Virgiliano · Posillipo</div>
+          <div class="tl-info">~20 min taxi, ~€13. 270° view: Capri south + Vesuvius north + full Bay of Naples. Free. Non-touristy. Best sunset viewpoint in the city.</div>
+          <span class="tl-must">Free · Not Touristy · Finest Naples Sunset View</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-t">19:30</div>
+        <div class="tl-dot-wrap"><div class="tl-dot" style="background:#E05C2A;"></div></div>
+        <div class="tl-content">
+          <div class="tl-ev">🍕 Da Michele · Margherita or Marinara · ONLY</div>
+          <div class="tl-info">Via Cesare Sersale 1. Cash only. Two choices only — the benchmark. Done by 8:30pm. Home by 10pm. 3:30am alarm set.</div>
+          <span class="tl-veg">🌿 Both VEG · Marinara = Vegan · HOME BY 10PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="day-foot">
+    <div class="foot-item"><span class="foot-label">Must Pre-book</span>Cappella Sansevero · museosansevero.it</div>
+    <div class="foot-item"><span class="foot-label">Sunset</span>Parco Virgiliano · taxi ~€13 · 270° view</div>
+    <div class="foot-item"><span class="foot-label">Pizza</span>Da Michele · cash only · 2 options only</div>
+    <div class="foot-item"><span class="foot-label">⚠️ TONIGHT</span>Home 10pm · Bags packed · Alarm 3:30am</div>
+  </div>
+</div>
+
+<!-- ══ DAY 9 ══ -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#333;">
+      <div class="day-num">9</div>
+      <div class="day-label">May 25 · Mon</div>
+    </div>
+    <div class="day-title-block">
+      <div class="day-name">Departure Day ✈️🏠<br><span style="color:#555;">Naples → Toronto</span></div>
+      <div class="day-sub">3:30am alarm. 3:45am taxi. ~4:10am arrive NAP. 6:45am fly home. Everything was packed last night. No improvisation. Go home.</div>
+      <div class="day-chips">
+        <span class="chip" style="background:#F0F0F0;color:#444;border-color:#888;">3:30am Alarm</span>
+        <span class="chip" style="background:#F0F0F0;color:#444;border-color:#888;">3:45am Pre-booked Taxi</span>
+        <span class="chip" style="background:#F0F0F0;color:#444;border-color:#888;">6:45am Flight NAP</span>
+      </div>
+    </div>
+  </div>
+  <div class="dep-body">
+    <svg viewBox="0 0 340 160" style="width:100%;max-width:500px;">
+      <rect width="340" height="160" fill="#E8F0F8" rx="8"/>
+      <!-- night sky -->
+      <rect width="340" height="80" fill="#1A2840" rx="4"/>
+      <!-- stars -->
+      <circle cx="30" cy="20" r="2" fill="#fff"/>
+      <circle cx="80" cy="35" r="1.5" fill="#fff"/>
+      <circle cx="130" cy="15" r="2" fill="#fff"/>
+      <circle cx="200" cy="30" r="1.5" fill="#fff"/>
+      <circle cx="260" cy="12" r="2" fill="#fff"/>
+      <circle cx="310" cy="40" r="1.5" fill="#fff"/>
+      <circle cx="50" cy="55" r="1.5" fill="#fff"/>
+      <circle cx="170" cy="50" r="2" fill="#fff"/>
+      <circle cx="290" cy="60" r="1.5" fill="#fff"/>
+      <!-- moon -->
+      <circle cx="295" cy="25" r="18" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+      <circle cx="303" cy="22" r="13" fill="#1A2840"/>
+      <!-- road -->
+      <rect y="80" width="340" height="40" fill="#444"/>
+      <line x1="0" y1="100" x2="340" y2="100" stroke="#F0C020" stroke-width="2" stroke-dasharray="20,10"/>
+      <!-- taxi car (small, 3:45am) -->
+      <rect x="20" y="82" width="60" height="26" rx="6" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+      <rect x="27" y="74" width="46" height="14" rx="5" fill="#E8D800" stroke="#1A1008" stroke-width="2"/>
+      <rect x="32" y="77" width="15" height="9" rx="1" fill="#444" stroke="#1A1008" stroke-width="1.5"/>
+      <rect x="52" y="77" width="15" height="9" rx="1" fill="#444" stroke="#1A1008" stroke-width="1.5"/>
+      <circle cx="35" cy="110" r="8" fill="#333" stroke="#1A1008" stroke-width="2"/>
+      <circle cx="67" cy="110" r="8" fill="#333" stroke="#1A1008" stroke-width="2"/>
+      <!-- arrow direction -->
+      <text x="120" y="103" font-family="Fredoka One,cursive" font-size="14" fill="#F0C020">→ NAP Airport →</text>
+      <!-- airplane lifting off -->
+      <g transform="translate(210,50) rotate(-20)">
+        <rect x="0" y="5" width="55" height="13" rx="7" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+        <path d="M42,5 L60,0 L57,5Z" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+        <path d="M8,5 L24,-5 L28,5Z" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+        <path d="M6,18 L18,25 L21,18Z" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+        <rect x="14" y="5" width="7" height="13" fill="#7EC8E3" stroke="#1A1008" stroke-width="1.5"/>
+        <rect x="24" y="5" width="7" height="13" fill="#7EC8E3" stroke="#1A1008" stroke-width="1.5"/>
+      </g>
+      <!-- clouds below plane -->
+      <ellipse cx="255" cy="140" rx="30" ry="15" fill="#fff" stroke="#1A1008" stroke-width="2" opacity=".7"/>
+      <ellipse cx="285" cy="145" rx="20" ry="12" fill="#fff" stroke="#1A1008" stroke-width="1.5" opacity=".7"/>
+    </svg>
+    <!-- checklist -->
+    <div style="background:#fff;border:4px solid var(--ink);padding:20px 28px;max-width:420px;width:100%;box-shadow:6px 6px 0 var(--ink);">
+      <div style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--ink);margin-bottom:12px;">Night Before Checklist</div>
+      <div style="font-size:13px;font-weight:700;line-height:2.2;color:#333;">
+        ✅ Bags packed and at the door<br>
+        ✅ Taxi driver name + number saved<br>
+        ✅ Alarm set for 3:30am<br>
+        ✅ Phone + cameras charging<br>
+        ✅ Passports out, not in a bag<br>
+        ✅ 3:45am taxi still confirmed
+      </div>
+    </div>
+    <div class="dep-times">
+      <div class="dep-box" style="background:#F5F5F5;"><div class="dep-t">3:30</div><div class="dep-l">Wake Up</div></div>
+      <div class="dep-box" style="background:#FFF8E0;"><div class="dep-t">3:45</div><div class="dep-l">Taxi Departs</div></div>
+      <div class="dep-box" style="background:#E8F0F8;"><div class="dep-t">6:45</div><div class="dep-l">Fly Home ✈</div></div>
+    </div>
+    <div class="dep-closing">Nine days. Three towns. One coast that bites deep.</div>
+    <div style="font-size:11px;font-weight:700;color:#888;margin-top:12px;letter-spacing:2px;">CURATED BY ARUP &amp; CLAUDE · MAY 2026 · v14</div>
+  </div>
+</div>
+
+</div><!-- .page -->
+</body>
+</html>

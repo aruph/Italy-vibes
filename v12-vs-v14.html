@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>v12 → v14 · What Changed and Why</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8E8;--ink:#1A1008;
+  --red:#D03020;--red-bg:#FEF0EE;--red-light:#FFE0DC;
+  --blue:#1A5A9A;--blue-bg:#E8F0F8;--blue-light:#C8DCF0;
+  --green:#2A7A2A;--green-bg:#E8F5E8;--green-light:#C0E0C0;
+  --yellow:#F0C020;--lemon:#FFF0A0;
+  --mid:#555;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);font-family:'Nunito',sans-serif;font-weight:600;color:var(--ink);}
+
+/* COVER */
+.cover{
+  background:var(--ink);min-height:60vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 24px;text-align:center;position:relative;overflow:hidden;
+  border-bottom:6px solid var(--ink);
+}
+.cover::before{content:'';position:absolute;width:500px;height:500px;
+  border-radius:50%;background:rgba(240,192,32,.06);top:-150px;right:-150px;}
+.cover::after{content:'';position:absolute;width:300px;height:300px;
+  border-radius:50%;background:rgba(42,122,42,.06);bottom:-80px;left:-80px;}
+.cover-kicker{font-size:10px;letter-spacing:6px;text-transform:uppercase;font-weight:800;
+  color:var(--yellow);display:block;margin-bottom:16px;position:relative;z-index:1;}
+.cover-title{font-family:'Fredoka One',cursive;font-size:clamp(36px,7vw,80px);
+  color:#fff;text-shadow:4px 4px 0 rgba(0,0,0,.4);margin-bottom:12px;
+  line-height:1.05;position:relative;z-index:1;}
+.cover-title .v12{color:#E87060;}
+.cover-title .arrow{color:var(--yellow);}
+.cover-title .v14{color:#60D080;}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.55);max-width:560px;
+  margin-bottom:28px;position:relative;z-index:1;line-height:1.6;}
+.cover-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;position:relative;z-index:1;}
+.cbadge{font-size:11px;font-weight:800;padding:6px 16px;border:3px solid;box-shadow:3px 3px 0;}
+.cbadge.red{background:var(--red-bg);color:var(--red);border-color:var(--red);box-shadow:3px 3px 0 var(--red);}
+.cbadge.blue{background:var(--blue-bg);color:var(--blue);border-color:var(--blue);box-shadow:3px 3px 0 var(--blue);}
+.cbadge.green{background:var(--green-bg);color:var(--green);border-color:var(--green);box-shadow:3px 3px 0 var(--green);}
+
+/* SECTION HEADERS */
+.section-header{
+  display:flex;align-items:center;gap:16px;padding:20px 32px;
+  border-bottom:5px solid var(--ink);position:sticky;top:0;z-index:10;
+}
+.sh-icon{width:52px;height:52px;border-radius:50%;border:4px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;box-shadow:4px 4px 0 var(--ink);}
+.sh-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;font-weight:800;display:block;margin-bottom:3px;}
+.sh-title{font-family:'Fredoka One',cursive;font-size:clamp(22px,4vw,36px);}
+.sh-count{font-size:12px;font-weight:800;opacity:.6;margin-left:auto;white-space:nowrap;}
+
+/* CARDS GRID */
+.cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:0;border-left:5px solid var(--ink);
+}
+.card{
+  border-right:5px solid var(--ink);border-bottom:5px solid var(--ink);
+  padding:0;display:flex;flex-direction:column;
+  background:#fff;
+}
+.card-top{padding:20px 22px 14px;display:flex;gap:14px;align-items:flex-start;}
+.card-illus{
+  width:72px;height:72px;flex-shrink:0;border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:3px 3px 0 var(--ink);background:#fff;
+}
+.card-illus svg{width:58px;height:58px;}
+.card-text{}
+.card-tag{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;font-weight:800;
+  display:inline-block;padding:2px 8px;border:2px solid;margin-bottom:5px;}
+.card-title{font-family:'Fredoka One',cursive;font-size:16px;line-height:1.2;color:var(--ink);margin-bottom:4px;}
+.card-body{padding:0 22px 18px;font-size:12px;font-weight:700;color:var(--mid);line-height:1.7;}
+.card-why{
+  margin:0 22px 18px;padding:10px 12px;
+  font-size:11.5px;font-weight:700;line-height:1.6;
+  border-left:4px solid;
+}
+.card-why strong{font-weight:800;display:block;margin-bottom:2px;font-size:12px;}
+
+/* VERDICT STRIP */
+.verdict{
+  background:var(--ink);padding:32px;text-align:center;
+  border-top:6px solid var(--yellow);
+}
+.verdict-title{font-family:'Fredoka One',cursive;font-size:clamp(24px,4vw,44px);
+  color:var(--yellow);text-shadow:3px 3px 0 rgba(0,0,0,.5);margin-bottom:10px;}
+.verdict-sub{font-size:14px;color:rgba(255,255,255,.6);max-width:520px;margin:0 auto 24px;line-height:1.7;}
+.verdict-scores{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:8px;}
+.vs-box{border:3px solid;padding:14px 24px;text-align:center;box-shadow:4px 4px 0;}
+.vs-num{font-family:'Fredoka One',cursive;font-size:38px;line-height:1;}
+.vs-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-top:3px;}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <span class="cover-kicker">Amalfi Coast · May 2026 · What Changed and Why</span>
+  <div class="cover-title">
+    <span class="v12">v12</span> <span class="arrow">→</span> <span class="v14">v14</span><br>The Upgrade
+  </div>
+  <div class="cover-sub">10 things removed. 6 things improved. 11 things added. Here's the full story of why every change made the trip better.</div>
+  <div class="cover-badges">
+    <span class="cbadge red">✕ 10 Removed</span>
+    <span class="cbadge blue">↑ 6 Updated</span>
+    <span class="cbadge green">+ 11 Added</span>
+  </div>
+</div>
+
+<!-- ═══ SECTION 1: REMOVED ═══ -->
+<div class="section-header" style="background:var(--red-bg);border-color:var(--ink);">
+  <div class="sh-icon" style="background:var(--red);color:#fff;">✕</div>
+  <div>
+    <span class="sh-label" style="color:var(--red);">Removed from v12</span>
+    <div class="sh-title" style="color:var(--red);">Cut — and why cutting was the right call</div>
+  </div>
+  <div class="sh-count" style="color:var(--red);">10 items</div>
+</div>
+
+<div class="cards-grid" style="border-color:var(--ink);">
+
+  <!-- R1: Map -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <rect x="8" y="10" width="42" height="32" rx="3" fill="#C8D8E8" stroke="#1A1008" stroke-width="2.5"/>
+          <path d="M8,26 Q20,18 30,26 Q40,34 50,26" fill="none" stroke="#2B8FD4" stroke-width="2"/>
+          <circle cx="22" cy="22" r="4" fill="#E05C2A" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="40" cy="28" r="4" fill="#4A8A4A" stroke="#1A1008" stroke-width="2"/>
+          <!-- X mark -->
+          <circle cx="44" cy="44" r="11" fill="#D03020" stroke="#1A1008" stroke-width="2.5"/>
+          <line x1="39" y1="39" x2="49" y2="49" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <line x1="49" y1="39" x2="39" y2="49" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 1–9</span>
+        <div class="card-title">Interactive SVG Map</div>
+      </div>
+    </div>
+    <div class="card-body">Pretty to look at. Useless to navigate by. SVG maps in a printed HTML guide don't open in Google Maps, don't give directions, and don't work offline.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Replaced by real Google Maps links with your actual Airbnb addresses. Three taps from your phone to live navigation. Zero value lost.
+    </div>
+  </div>
+
+  <!-- R2: Roman Villa -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- ruins columns -->
+          <rect x="10" y="20" width="7" height="28" fill="#C8A870" stroke="#1A1008" stroke-width="2"/>
+          <rect x="22" y="15" width="7" height="33" fill="#C8A870" stroke="#1A1008" stroke-width="2"/>
+          <rect x="34" y="20" width="7" height="28" fill="#C8A870" stroke="#1A1008" stroke-width="2"/>
+          <rect x="8" y="16" width="36" height="5" rx="1" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+          <line x1="8" y1="48" x2="50" y2="48" stroke="#1A1008" stroke-width="2.5"/>
+          <!-- tired face -->
+          <circle cx="45" cy="16" r="10" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="42" cy="14" r="1.5" fill="#1A1008"/>
+          <circle cx="48" cy="14" r="1.5" fill="#1A1008"/>
+          <path d="M42,19 Q45,17 48,19" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- zzz -->
+          <text x="50" y="8" font-family="Nunito,sans-serif" font-weight="800" font-size="7" fill="#888">zzz</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 1</span>
+        <div class="card-title">Roman Villa Underground + Church</div>
+      </div>
+    </div>
+    <div class="card-body">Genuinely interesting! But Day 1 you've been flying since May 16. You're jet-lagged, stiff, and possibly carrying an infant through Positano stairs for the first time.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Day 1 is now: arrive → viewpoint → Franco's → dinner. Light and correct. The Roman villa will still be there if you wander past it.
+    </div>
+  </div>
+
+  <!-- R3: Da Adolfo -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- red fish boat -->
+          <path d="M8,36 Q18,30 30,34 Q42,38 50,32 L52,42 Q40,48 26,46 Q12,44 7,42Z" fill="#E87060" stroke="#1A1008" stroke-width="2.5"/>
+          <!-- fish on boat -->
+          <ellipse cx="30" cy="35" rx="8" ry="5" fill="#E05C2A" stroke="#1A1008" stroke-width="1.5"/>
+          <path d="M38,35 L44,30 L44,40Z" fill="#E05C2A" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="25" cy="34" r="2" fill="#1A1008"/>
+          <!-- beach in bg -->
+          <rect y="44" width="58" height="14" fill="#2B8FD4"/>
+          <path d="M0,44 Q14,40 28,44 Q42,48 58,44" fill="#E8D890" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- X -->
+          <circle cx="44" cy="14" r="11" fill="#D03020" stroke="#1A1008" stroke-width="2.5"/>
+          <line x1="39" y1="9" x2="49" y2="19" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <line x1="49" y1="9" x2="39" y2="19" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 2</span>
+        <div class="card-title">Da Adolfo / Laurito Beach Lunch</div>
+      </div>
+    </div>
+    <div class="card-body">Da Adolfo is genuinely irreplaceable — grilled mozzarella on lemon leaves, private beach, cliff backdrop. But Day 2 was already overloaded: boutiques + beach + Franco's + Fattoria dinner.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      A day that starts at 10:30am now breathes. Fornillo beach + Fattoria dinner is a perfect Day 2. You don't need a boat trip AND a farm dinner AND a beach on the same day.
+    </div>
+  </div>
+
+  <!-- R4: Franco's twice -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- cocktail glass 1 -->
+          <path d="M12,12 L22,28 L18,38 L26,38 L22,28 L32,12Z" fill="#E87060" stroke="#1A1008" stroke-width="2"/>
+          <line x1="22" y1="38" x2="22" y2="44" stroke="#1A1008" stroke-width="2"/>
+          <line x1="17" y1="44" x2="27" y2="44" stroke="#1A1008" stroke-width="2"/>
+          <!-- cocktail glass 2 (faded/repeat) -->
+          <path d="M28,12 L38,28 L34,38 L42,38 L38,28 L48,12Z" fill="#E8B0A0" stroke="#1A1008" stroke-width="2" opacity=".6"/>
+          <line x1="38" y1="38" x2="38" y2="44" stroke="#1A1008" stroke-width="2" opacity=".6"/>
+          <line x1="33" y1="44" x2="43" y2="44" stroke="#1A1008" stroke-width="2" opacity=".6"/>
+          <!-- €25 x2 tag -->
+          <rect x="4" y="44" width="50" height="12" rx="3" fill="#FFF0E8" stroke="#1A1008" stroke-width="2"/>
+          <text x="29" y="54" font-family="Fredoka One,cursive" font-size="9" fill="#D03020" text-anchor="middle">€25 × 2 = NOPE</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 1 + Day 2</span>
+        <div class="card-title">Franco's Bar Twice</div>
+      </div>
+    </div>
+    <div class="card-body">v12 had Franco's Bar on BOTH Day 1 and Day 2 evening. The same terrace. The same view. The same €18–25 drink. Twice in 48 hours.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      One visit creates a memory. Two visits creates a habit. You go once on Day 1. Done. The money saved buys a round at Cumpa' Cosimo in Ravello.
+    </div>
+  </div>
+
+  <!-- R5: Valle delle Ferriere -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- mountain/gorge -->
+          <path d="M0,58 L0,30 L12,18 L20,28 L30,10 L40,24 L50,14 L58,22 L58,58Z" fill="#6A9840" stroke="#1A1008" stroke-width="2"/>
+          <!-- luggage bag -->
+          <rect x="16" y="28" width="22" height="20" rx="4" fill="#E05C2A" stroke="#1A1008" stroke-width="2.5"/>
+          <path d="M21,28 Q27,22 33,28" fill="none" stroke="#1A1008" stroke-width="2"/>
+          <line x1="27" y1="28" x2="27" y2="48" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- sweaty face on luggage -->
+          <circle cx="27" cy="37" r="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="1.5"/>
+          <text x="27" y="40" font-family="Nunito" font-weight="800" font-size="6" fill="#1A1008" text-anchor="middle">😓</text>
+          <!-- move arrows -->
+          <text x="46" y="20" font-family="Nunito" font-weight="800" font-size="14" fill="#D03020">!</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 4</span>
+        <div class="card-title">Valle delle Ferriere Hike</div>
+      </div>
+    </div>
+    <div class="card-body">This is a real hike — 4km return, subtropical gorge, uneven stone. v12 scheduled it on move-in day, right after checking out of Positano and taking a ferry with all your luggage.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Replaced by the Path of Lemons — gentle, fragrant, genuinely lovely in May. You hike through working lemon terraces, not a serious gorge trail, on the day you're already moving base.
+    </div>
+  </div>
+
+  <!-- R6: Full Path of the Gods -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- clock showing 7:30am -->
+          <circle cx="29" cy="25" r="18" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+          <line x1="29" y1="25" x2="29" y2="12" stroke="#1A1008" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="29" y1="25" x2="37" y2="20" stroke="#E05C2A" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="29" cy="25" r="2.5" fill="#1A1008"/>
+          <text x="29" y="10" font-family="Nunito" font-weight="800" font-size="7" fill="#1A1008" text-anchor="middle">7:30AM!</text>
+          <!-- baby carrier crossed out -->
+          <circle cx="12" cy="48" r="8" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <rect x="8" y="50" width="8" height="8" rx="2" fill="#E87060" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- 7.8km tag -->
+          <rect x="28" y="42" width="28" height="14" rx="4" fill="#FEE8E4" stroke="#D03020" stroke-width="2"/>
+          <text x="42" y="52" font-family="Fredoka One,cursive" font-size="9" fill="#D03020" text-anchor="middle">7.8km 😱</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 7</span>
+        <div class="card-title">Full Path of Gods · 7.8km · 7:30am Start</div>
+      </div>
+    </div>
+    <div class="card-body">7.8km ridge walk starting at 7:30am. Beautiful — but with an infant in a carrier and 5 adults at varying fitness levels on Day 7 of a trip, this is too much.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Replaced by the Nocelle → Praiano descent: 2 hours, equally dramatic views, ends at sea level with pizza and a hidden cove beach. The infant track runs parallel by taxi — nobody misses a thing.
+    </div>
+  </div>
+
+  <!-- R7: Villa San Michele -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- Capri day timeline - already full -->
+          <rect x="6" y="10" width="46" height="8" rx="3" fill="#2B8FD4" stroke="#1A1008" stroke-width="1.5"/>
+          <text x="29" y="17" font-family="Nunito" font-weight="800" font-size="6.5" fill="#fff" text-anchor="middle">Ferry + Funicular</text>
+          <rect x="6" y="21" width="46" height="8" rx="3" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <text x="29" y="28" font-family="Nunito" font-weight="800" font-size="6.5" fill="#1A1008" text-anchor="middle">Monte Solaro ✓ Keep!</text>
+          <rect x="6" y="32" width="46" height="8" rx="3" fill="#E87060" stroke="#1A1008" stroke-width="1.5" opacity=".5"/>
+          <text x="29" y="39" font-family="Nunito" font-weight="800" font-size="6.5" fill="#1A1008" text-anchor="middle">Villa San Michele ← Cut</text>
+          <rect x="6" y="43" width="46" height="8" rx="3" fill="#98D890" stroke="#1A1008" stroke-width="1.5"/>
+          <text x="29" y="50" font-family="Nunito" font-weight="800" font-size="6.5" fill="#1A1008" text-anchor="middle">Gardens + Buonocore ✓</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 3</span>
+        <div class="card-title">Villa San Michele, Capri</div>
+      </div>
+    </div>
+    <div class="card-body">Villa San Michele is extraordinary — but the Capri day already has the ferry, Monte Solaro chairlift, Gardens of Augustus, and Buonocore gelato. Something had to give.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Monte Solaro gives you altitude and panorama. That's the one that's irreplaceable. The Capri day is now complete without feeling like a checklist sprint.
+    </div>
+  </div>
+
+  <!-- R8: Rossellinis Michelin -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- star (Michelin) -->
+          <polygon points="29,6 33,20 47,20 36,28 40,43 29,35 18,43 22,28 11,20 25,20" fill="#F0C020" stroke="#1A1008" stroke-width="2.5"/>
+          <!-- price tag -->
+          <rect x="8" y="42" width="42" height="14" rx="4" fill="#FEE8E4" stroke="#D03020" stroke-width="2.5"/>
+          <text x="29" y="52" font-family="Fredoka One,cursive" font-size="11" fill="#D03020" text-anchor="middle">€€€€€</text>
+          <!-- cross through star -->
+          <line x1="10" y1="8" x2="48" y2="40" stroke="#D03020" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 5</span>
+        <div class="card-title">Rossellinis ⭐ Michelin · Ravello</div>
+      </div>
+    </div>
+    <div class="card-body">Michelin-starred, Terrace above Ravello, genuinely excellent food. Also: expensive, formal, and you specifically said you wanted to support local restaurants over Michelin spots.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Replaced by Cumpa' Cosimo — family-run since 1929, handmade trofie pasta, Netta Bottone as host, and vegetarian-friendly. More soul, a third of the price.
+    </div>
+  </div>
+
+  <!-- R9: La Caravella -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- fancy plate on white tablecloth -->
+          <ellipse cx="29" cy="34" rx="22" ry="14" fill="#fff" stroke="#1A1008" stroke-width="2.5"/>
+          <ellipse cx="29" cy="33" rx="16" ry="10" fill="#F0F0F0"/>
+          <!-- tiny food portion -->
+          <ellipse cx="29" cy="33" rx="4" ry="3" fill="#E87060" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- hiker figure (you after Path of Gods) -->
+          <circle cx="29" cy="14" r="7" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <!-- tired lines -->
+          <line x1="23" y1="10" x2="21" y2="8" stroke="#1A1008" stroke-width="1.5"/>
+          <line x1="26" y1="8" x2="25" y2="6" stroke="#1A1008" stroke-width="1.5"/>
+          <line x1="29" y1="7" x2="29" y2="5" stroke="#1A1008" stroke-width="1.5"/>
+          <path d="M26,16 Q29,14 32,16" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- 1959 label -->
+          <rect x="4" y="48" width="50" height="8" rx="3" fill="#FEE8E4" stroke="#D03020" stroke-width="2"/>
+          <text x="29" y="55" font-family="Nunito" font-weight="800" font-size="7" fill="#D03020" text-anchor="middle">Post-hike at Michelin? No.</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 7</span>
+        <div class="card-title">La Caravella ⭐ Michelin (1959)</div>
+      </div>
+    </div>
+    <div class="card-body">65 consecutive years of Michelin recognition. But v12 scheduled this immediately after a 7.8km ridge hike starting at 7:30am. A formal Michelin dinner after 12 hours on your feet.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Replaced by Marina Grande on the Amalfi waterfront — honest food, fishing boats 50m away, stars above the Cathedral. After a hike, you want exactly this.
+    </div>
+  </div>
+
+  <!-- R10: Naples halfday -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--red-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#FEE8E4" rx="4"/>
+          <!-- Naples buildings tiny -->
+          <rect x="6" y="28" width="12" height="22" fill="#E87060" stroke="#1A1008" stroke-width="2"/>
+          <rect x="21" y="22" width="14" height="28" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <rect x="38" y="26" width="14" height="24" fill="#98D890" stroke="#1A1008" stroke-width="2"/>
+          <!-- hourglass (not enough time) -->
+          <path d="M22,4 L36,4 L30,14 L36,24 L22,24 L28,14Z" fill="#F0C020" stroke="#1A1008" stroke-width="2.5"/>
+          <line x1="21" y1="4" x2="37" y2="4" stroke="#1A1008" stroke-width="2.5"/>
+          <line x1="21" y1="24" x2="37" y2="24" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="30" cy="8" r="2" fill="#E05C2A"/>
+          <!-- 4hr label -->
+          <rect x="4" y="50" width="50" height="8" rx="3" fill="#FEE8E4" stroke="#D03020" stroke-width="2"/>
+          <text x="29" y="57" font-family="Nunito" font-weight="800" font-size="7" fill="#D03020" text-anchor="middle">Only 4 hours for Naples?!</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--red);color:var(--red);">Day 8</span>
+        <div class="card-title">Naples as a 4-Hour Afterthought</div>
+      </div>
+    </div>
+    <div class="card-body">v12 gave Naples one afternoon — arrive at 11am on May 24, Spaccanapoli walk, pizza, sleep, 3:45am exit. One of Italy's most complex cities treated as a corridor.</div>
+    <div class="card-why" style="border-color:var(--red);background:var(--red-bg);">
+      <strong style="color:var(--red);">Why it was right to cut:</strong>
+      Option B gives Naples 2 full nights. Cappella Sansevero, Parco Virgiliano sunset, Spaccanapoli properly. Naples deserved this. The luggage transfer makes it possible.
+    </div>
+  </div>
+
+</div><!-- end removed grid -->
+
+
+<!-- ═══ SECTION 2: UPDATED ═══ -->
+<div class="section-header" style="background:var(--blue-bg);">
+  <div class="sh-icon" style="background:var(--blue);color:#fff;">↑</div>
+  <div>
+    <span class="sh-label" style="color:var(--blue);">Updated in v14</span>
+    <div class="sh-title" style="color:var(--blue);">Improved — same idea, better execution</div>
+  </div>
+  <div class="sh-count" style="color:var(--blue);">6 items</div>
+</div>
+
+<div class="cards-grid">
+
+  <!-- U1: Naples block -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--blue-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C8DCF0" rx="4"/>
+          <!-- calendar: before vs after -->
+          <rect x="4" y="8" width="22" height="22" rx="3" fill="#E87060" stroke="#1A1008" stroke-width="2"/>
+          <text x="15" y="16" font-family="Nunito" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">v12</text>
+          <text x="15" y="27" font-family="Fredoka One,cursive" font-size="11" fill="#fff" text-anchor="middle">4h</text>
+          <!-- arrow -->
+          <text x="29" y="23" font-family="Fredoka One,cursive" font-size="16" fill="#1A5A9A" text-anchor="middle">→</text>
+          <!-- after -->
+          <rect x="36" y="8" width="18" height="22" rx="3" fill="#1A5A9A" stroke="#1A1008" stroke-width="2"/>
+          <text x="45" y="16" font-family="Nunito" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">v14</text>
+          <text x="45" y="26" font-family="Fredoka One,cursive" font-size="10" fill="#F0C020" text-anchor="middle">2 nts</text>
+          <!-- Vesuvius -->
+          <path d="M8,50 L20,30 L32,50Z" fill="#5A4030" stroke="#1A1008" stroke-width="2"/>
+          <!-- pizza -->
+          <circle cx="45" cy="46" r="10" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="45" cy="46" r="7" fill="#E05C2A"/>
+          <circle cx="42" cy="44" r="2" fill="#FFDFA0"/>
+          <circle cx="48" cy="48" r="2" fill="#FFDFA0"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--blue);color:var(--blue);">Days 7–9</span>
+        <div class="card-title">Naples Block</div>
+      </div>
+    </div>
+    <div class="card-body"><strong>Was:</strong> Arrive May 24, 4 hours, pizza, sleep.<br><strong>Now:</strong> Arrive May 23 evening (luggage transferred ahead), full May 24 day — Cappella Sansevero, Spaccanapoli properly, Parco Virgiliano sunset, Da Michele.</div>
+    <div class="card-why" style="border-color:var(--blue);background:var(--blue-bg);">
+      <strong style="color:var(--blue);">The upgrade:</strong>
+      Option B adds 2 nights. The luggage transfer on May 23 morning makes it seamless. Naples finally gets the time it deserves.
+    </div>
+  </div>
+
+  <!-- U2: Day 7 hike -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--blue-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C8DCF0" rx="4"/>
+          <!-- mountains -->
+          <path d="M0,58 L0,30 L16,12 L26,26 L36,8 L50,22 L58,16 L58,58Z" fill="#8BB860" stroke="#1A1008" stroke-width="2"/>
+          <!-- old route: long red line -->
+          <path d="M4,50 Q10,30 20,20 Q30,12 40,18 Q48,22 54,15" fill="none" stroke="#E05C2A" stroke-width="3" stroke-dasharray="4,3" opacity=".5"/>
+          <text x="30" y="48" font-family="Nunito" font-weight="800" font-size="7" fill="#E05C2A" text-anchor="middle">7.8km ✗</text>
+          <!-- new route: shorter green line -->
+          <path d="M28,20 Q32,28 36,34 Q40,42 44,50" fill="none" stroke="#2A7A2A" stroke-width="3.5"/>
+          <text x="52" y="44" font-family="Nunito" font-weight="800" font-size="7" fill="#2A7A2A" text-anchor="middle">2h ✓</text>
+          <!-- pizza at bottom -->
+          <circle cx="10" cy="50" r="7" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="10" cy="50" r="5" fill="#E05C2A"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--blue);color:var(--blue);">Day 7</span>
+        <div class="card-title">Path of the Gods Route</div>
+      </div>
+    </div>
+    <div class="card-body"><strong>Was:</strong> Bomerano → Nocelle, 7.8km, 3.5 hours, SITA bus at 7:30am.<br><strong>Now:</strong> Taxi to Nocelle → Praiano descent, 2 hours, equally dramatic, ends at sea level with pizza + hidden cove beach.</div>
+    <div class="card-why" style="border-color:var(--blue);background:var(--blue-bg);">
+      <strong style="color:var(--blue);">The upgrade:</strong>
+      Same dramatic ridge views. Half the physical cost. Ends somewhere you can swim and eat pizza. Works for everyone in the group.
+    </div>
+  </div>
+
+  <!-- U3: Day 5 dinner -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--blue-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C8DCF0" rx="4"/>
+          <!-- Michelin star crossed out -->
+          <polygon points="15,5 17.5,12 24,12 19,16 21,23 15,19 9,23 11,16 6,12 12.5,12" fill="#F0C020" stroke="#1A1008" stroke-width="1.5" opacity=".4"/>
+          <line x1="5" y1="4" x2="25" y2="24" stroke="#D03020" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <!-- arrow -->
+          <text x="29" y="20" font-family="Fredoka One,cursive" font-size="16" fill="#1A5A9A" text-anchor="middle">→</text>
+          <!-- Cumpa Cosimo table scene -->
+          <rect x="32" y="22" width="22" height="18" rx="3" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <!-- pasta plate -->
+          <ellipse cx="43" cy="31" rx="8" ry="6" fill="#fff" stroke="#1A1008" stroke-width="1.5"/>
+          <path d="M36,31 Q40,28 43,31 Q46,34 50,31" fill="none" stroke="#F0C020" stroke-width="2"/>
+          <!-- "Since 1929" -->
+          <rect x="6" y="32" width="42" height="10" rx="3" fill="#E8F0F8" stroke="#1A5A9A" stroke-width="2"/>
+          <text x="27" y="40" font-family="Nunito" font-weight="800" font-size="7" fill="#1A5A9A" text-anchor="middle">Cumpa' Cosimo · Since 1929</text>
+          <!-- VEG chip -->
+          <rect x="6" y="46" width="46" height="10" rx="3" fill="#E8F5E8" stroke="#2A7A2A" stroke-width="2"/>
+          <text x="29" y="54" font-family="Nunito" font-weight="800" font-size="7" fill="#2A7A2A" text-anchor="middle">🌿 VEG: Trofie pasta is the dish</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--blue);color:var(--blue);">Day 5</span>
+        <div class="card-title">Day 5 Dinner · Ravello</div>
+      </div>
+    </div>
+    <div class="card-body"><strong>Was:</strong> Rossellinis at Palazzo Avino, Michelin-starred, €€€€.<br><strong>Now:</strong> Cumpa' Cosimo, Via Roma 44, family trattoria since 1929, handmade trofie pasta, a third of the price.</div>
+    <div class="card-why" style="border-color:var(--blue);background:var(--blue-bg);">
+      <strong style="color:var(--blue);">The upgrade:</strong>
+      You said you wanted local restaurants over Michelin. Cumpa' Cosimo has more soul, better vegetarian options, and Netta Bottone as host. The terrace view you wanted is already free at Villa Cimbrone.
+    </div>
+  </div>
+
+  <!-- U4: Day 7 dinner -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--blue-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C8DCF0" rx="4"/>
+          <!-- waterfront scene -->
+          <rect y="34" width="58" height="24" fill="#2B8FD4"/>
+          <path d="M0,34 Q14,30 28,34 Q42,38 58,34 L58,44 L0,44Z" fill="#1E7CC0"/>
+          <!-- Cathedral silhouette -->
+          <rect x="18" y="12" width="22" height="24" fill="#8B8070" stroke="#1A1008" stroke-width="2"/>
+          <path d="M14,12 L40,12 L29,4Z" fill="#6A6050" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="29" cy="8" r="3" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- pasta plate on outdoor table -->
+          <rect x="4" y="26" width="12" height="10" rx="2" fill="#FFDFA0" stroke="#1A1008" stroke-width="1.5"/>
+          <ellipse cx="10" cy="31" rx="4" ry="3" fill="#E05C2A"/>
+          <!-- stars -->
+          <text x="42" y="18" font-family="Nunito" font-weight="800" font-size="12" fill="#F0C020">★</text>
+          <text x="48" y="10" font-family="Nunito" font-weight="800" font-size="10" fill="#F0C020">★</text>
+          <!-- label -->
+          <rect x="2" y="50" width="54" height="8" rx="3" fill="#E8F0F8" stroke="#1A5A9A" stroke-width="2"/>
+          <text x="29" y="57" font-family="Nunito" font-weight="800" font-size="7" fill="#1A5A9A" text-anchor="middle">Marina Grande · Waterfront</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--blue);color:var(--blue);">Day 7</span>
+        <div class="card-title">Day 7 Dinner</div>
+      </div>
+    </div>
+    <div class="card-body"><strong>Was:</strong> La Caravella, Michelin since 1959, white tablecloths, formal.<br><strong>Now:</strong> Marina Grande, Amalfi waterfront, fishing boats 50m away, stars above the Cathedral, honest food.</div>
+    <div class="card-why" style="border-color:var(--blue);background:var(--blue-bg);">
+      <strong style="color:var(--blue);">The upgrade:</strong>
+      After a descent hike + ferry to Naples, you want honest waterfront food, not a performance. Marina Grande delivers atmosphere without ceremony.
+    </div>
+  </div>
+
+  <!-- U5: Private charter details -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--blue-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C8DCF0" rx="4"/>
+          <!-- old: vague note -->
+          <rect x="4" y="6" width="24" height="20" rx="3" fill="#EEE" stroke="#888" stroke-width="2"/>
+          <line x1="8" y1="12" x2="24" y2="12" stroke="#CCC" stroke-width="1.5"/>
+          <line x1="8" y1="17" x2="22" y2="17" stroke="#CCC" stroke-width="1.5"/>
+          <line x1="8" y1="22" x2="20" y2="22" stroke="#CCC" stroke-width="1.5"/>
+          <text x="16" y="10" font-family="Nunito" font-weight="800" font-size="6" fill="#999" text-anchor="middle">"book boat"</text>
+          <!-- arrow -->
+          <text x="29" y="20" font-family="Fredoka One,cursive" font-size="16" fill="#1A5A9A" text-anchor="middle">→</text>
+          <!-- new: detailed card -->
+          <rect x="30" y="4" width="25" height="34" rx="3" fill="#E8F0F8" stroke="#1A5A9A" stroke-width="2"/>
+          <text x="42" y="12" font-family="Nunito" font-weight="800" font-size="5.5" fill="#1A5A9A" text-anchor="middle">Lucibello.it</text>
+          <text x="42" y="19" font-family="Nunito" font-weight="800" font-size="5.5" fill="#1A5A9A" text-anchor="middle">€162pp</text>
+          <text x="42" y="26" font-family="Nunito" font-weight="800" font-size="5.5" fill="#2A7A2A" text-anchor="middle">SUMMER2026</text>
+          <text x="42" y="33" font-family="Nunito" font-weight="800" font-size="5" fill="#888" text-anchor="middle">10% off!</text>
+          <!-- promo code bubble -->
+          <rect x="4" y="42" width="50" height="14" rx="4" fill="#F0C020" stroke="#1A1008" stroke-width="2.5"/>
+          <text x="29" y="52" font-family="Fredoka One,cursive" font-size="10" fill="#1A1008" text-anchor="middle">SUMMER2026 🎉</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--blue);color:var(--blue);">Day 6</span>
+        <div class="card-title">Private Charter Details</div>
+      </div>
+    </div>
+    <div class="card-body"><strong>Was:</strong> "book a boat charter." One line.<br><strong>Now:</strong> Specific Lucibello tour URL, full cost breakdown (€900→€810→€162pp), promo code SUMMER2026, two specific requests for Amalfi departure + Grotta stop.</div>
+    <div class="card-why" style="border-color:var(--blue);background:var(--blue-bg);">
+      <strong style="color:var(--blue);">The upgrade:</strong>
+      You have a real phone number, a real price, a real discount code, and specific instructions for what to say when you call. A vague note becomes an actionable booking.
+    </div>
+  </div>
+
+  <!-- U6: Vegetarian guidance -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--blue-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C8DCF0" rx="4"/>
+          <!-- v12: no VEG info (empty plate) -->
+          <ellipse cx="15" cy="28" rx="11" ry="10" fill="#EEE" stroke="#888" stroke-width="2" opacity=".7"/>
+          <text x="15" y="22" font-family="Nunito" font-weight="800" font-size="6" fill="#999" text-anchor="middle">v12:</text>
+          <text x="15" y="32" font-family="Nunito" font-weight="800" font-size="7" fill="#CCC" text-anchor="middle">???</text>
+          <!-- arrow -->
+          <text x="29" y="32" font-family="Fredoka One,cursive" font-size="16" fill="#1A5A9A" text-anchor="middle">→</text>
+          <!-- v14: VEG on everything -->
+          <ellipse cx="45" cy="24" rx="11" ry="10" fill="#fff" stroke="#2A7A2A" stroke-width="2.5"/>
+          <!-- green food -->
+          <circle cx="42" cy="22" r="3" fill="#4A8A4A"/>
+          <circle cx="48" cy="22" r="3" fill="#4A8A4A"/>
+          <circle cx="45" cy="28" r="3" fill="#4A8A4A"/>
+          <text x="45" y="20" font-family="Nunito" font-weight="800" font-size="5" fill="#2A7A2A" text-anchor="middle">🌿</text>
+          <!-- VEG chips -->
+          <rect x="6" y="40" width="20" height="9" rx="3" fill="#E8F5E8" stroke="#2A7A2A" stroke-width="1.5"/>
+          <text x="16" y="47" font-family="Nunito" font-weight="800" font-size="6" fill="#2A7A2A" text-anchor="middle">🌿 VEG</text>
+          <rect x="30" y="40" width="24" height="9" rx="3" fill="#FFF0E8" stroke="#C07030" stroke-width="1.5"/>
+          <text x="42" y="47" font-family="Nunito" font-weight="800" font-size="6" fill="#C07030" text-anchor="middle">⚠️ Declare!</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--blue);color:var(--blue);">All Days</span>
+        <div class="card-title">Vegetarian Guidance</div>
+      </div>
+    </div>
+    <div class="card-body"><strong>Was:</strong> Not addressed anywhere in v12. Zero mention of vegetarian options across any restaurant.<br><strong>Now:</strong> Every restaurant has a 🌿 VEG status. Booking-critical flags in orange where you must declare at reservation.</div>
+    <div class="card-why" style="border-color:var(--blue);background:var(--blue-bg);">
+      <strong style="color:var(--blue);">The upgrade:</strong>
+      Half the group doesn't eat meat. Lo Scoglio's star dish is vegetarian. Da Michele's marinara is vegan. Fattoria La Tagliata will swap the meat course — but ONLY if you declare it. Now you know.
+    </div>
+  </div>
+
+</div><!-- end updated grid -->
+
+
+<!-- ═══ SECTION 3: ADDED ═══ -->
+<div class="section-header" style="background:var(--green-bg);">
+  <div class="sh-icon" style="background:var(--green);color:#fff;">+</div>
+  <div>
+    <span class="sh-label" style="color:var(--green);">Added in v14</span>
+    <div class="sh-title" style="color:var(--green);">New — didn't exist in v12 at all</div>
+  </div>
+  <div class="sh-count" style="color:var(--green);">11 items</div>
+</div>
+
+<div class="cards-grid">
+
+  <!-- A1: Path of Lemons -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <path d="M0,48 Q20,30 40,38 Q50,42 58,36 L58,58 L0,58Z" fill="#8BB860" stroke="#1A1008" stroke-width="2"/>
+          <path d="M0,58 Q10,44 20,48 Q30,52 40,46 Q48,42 58,46" fill="none" stroke="#E8D480" stroke-width="4" stroke-dasharray="6,4"/>
+          <!-- lemon trees -->
+          <rect x="10" y="32" width="5" height="18" fill="#8B5E3C" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="12" cy="25" r="12" fill="#4A8A4A" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="6" cy="28" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="16" cy="22" r="5" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="11" cy="32" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+          <rect x="38" y="36" width="5" height="14" fill="#8B5E3C" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="40" cy="30" r="10" fill="#4A8A4A" stroke="#1A1008" stroke-width="2.5"/>
+          <circle cx="34" cy="33" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <circle cx="44" cy="29" r="4" fill="#F0C020" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- NEW badge -->
+          <rect x="36" y="4" width="20" height="10" rx="4" fill="#2A7A2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="46" y="12" font-family="Fredoka One,cursive" font-size="8" fill="#fff" text-anchor="middle">NEW!</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 4</span>
+        <div class="card-title">Path of Lemons · Sentiero dei Limoni</div>
+      </div>
+    </div>
+    <div class="card-body">Gentle 90-min walk through working lemon terraces above Amalfi. In May: blossoms finishing, fragrance extraordinary. Replaces Valle delle Ferriere on move-in day. Carrier-friendly for the infant.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      You get the coastal agriculture experience without a serious hike on your busiest logistical day. Fragrant, photogenic, and genuinely unique to May.
+    </div>
+  </div>
+
+  <!-- A2: Nocelle to Praiano + Che Bontà -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- mountain descent -->
+          <path d="M0,8 Q10,20 20,32 Q28,44 36,52 L58,52 L58,58 L0,58Z" fill="#8BB860" stroke="#1A1008" stroke-width="2"/>
+          <!-- trail going down -->
+          <path d="M8,12 Q14,24 22,36 Q30,46 38,52" fill="none" stroke="#E8D480" stroke-width="4" stroke-dasharray="6,4"/>
+          <!-- hiker going down -->
+          <circle cx="22" cy="36" r="6" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <rect x="19" y="42" width="6" height="8" fill="#2B8FD4" stroke="#1A1008" stroke-width="1.5" rx="2"/>
+          <!-- sea at bottom -->
+          <rect y="52" width="58" height="6" fill="#2B8FD4"/>
+          <!-- pizza reward -->
+          <circle cx="48" cy="22" r="12" fill="#F0C020" stroke="#1A1008" stroke-width="3"/>
+          <circle cx="48" cy="22" r="9" fill="#E05C2A"/>
+          <circle cx="44" cy="20" r="2.5" fill="#FFDFA0"/>
+          <circle cx="51" cy="24" r="2.5" fill="#FFDFA0"/>
+          <text x="48" y="38" font-family="Fredoka One,cursive" font-size="9" fill="#2A7A2A" text-anchor="middle">Che Bontà!</text>
+          <!-- NEW badge -->
+          <rect x="2" y="2" width="20" height="10" rx="4" fill="#2A7A2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="12" y="10" font-family="Fredoka One,cursive" font-size="8" fill="#fff" text-anchor="middle">NEW!</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 7</span>
+        <div class="card-title">Nocelle → Praiano + Che Bontà Pizza</div>
+      </div>
+    </div>
+    <div class="card-body">Taxi to Nocelle → 2h descent to Praiano → Che Bontà pizza + ice-cold beer → Marina di Praia cove swim → afternoon ferry to Naples. Maddy's blog recommendation. All fully vegetarian-friendly.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      Same dramatic coastal views as the full Path of the Gods but 2 hours instead of 3.5. Ends at sea level with food, a swim, and a ferry onward. Far more manageable for the group.
+    </div>
+  </div>
+
+  <!-- A3: Marina di Praia -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- cliff walls -->
+          <rect x="0" y="0" width="16" height="58" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+          <rect x="42" y="0" width="16" height="58" fill="#907848" stroke="#1A1008" stroke-width="2"/>
+          <!-- cove sea -->
+          <rect x="16" y="24" width="26" height="34" fill="#2B8FD4"/>
+          <path d="M16,26 Q22,22 29,26 Q36,30 42,26 L42,36 Q36,32 29,36 Q22,40 16,36Z" fill="#1E7CC0"/>
+          <!-- tiny beach -->
+          <rect x="16" y="50" width="26" height="8" fill="#E8D890"/>
+          <!-- fishing boat -->
+          <path d="M22,44 Q29,40 36,44 L35,50 L23,50Z" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+          <!-- stairs on cliff -->
+          <rect x="2" y="10" width="12" height="3" fill="#C8A870" stroke="#1A1008" stroke-width="1"/>
+          <rect x="2" y="16" width="12" height="3" fill="#C8A870" stroke="#1A1008" stroke-width="1"/>
+          <rect x="2" y="22" width="12" height="3" fill="#C8A870" stroke="#1A1008" stroke-width="1"/>
+          <!-- NO TOURISTS sign -->
+          <rect x="18" y="6" width="22" height="14" rx="3" fill="#fff" stroke="#1A1008" stroke-width="2"/>
+          <text x="29" y="13" font-family="Nunito" font-weight="800" font-size="6" fill="#2A7A2A" text-anchor="middle">Zero Tourists!</text>
+          <text x="29" y="18" font-family="Nunito" font-weight="800" font-size="6" fill="#2A7A2A" text-anchor="middle">Hidden Cove 🏊</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 7</span>
+        <div class="card-title">Marina di Praia · Hidden Cove Beach</div>
+      </div>
+    </div>
+    <div class="card-body">5 min walk from Che Bontà in Praiano. Tiny cove beach cut into the cliff via a staircase. Crystal water, fishing boats, one small beach bar, virtually zero tourists. Perfect post-hike swim.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      You're already in Praiano. It costs nothing. It replaces the Grotta dello Smeraldo as a standalone afternoon activity on Day 7 now that the Grotta is on the boat route.
+    </div>
+  </div>
+
+  <!-- A4: Infant parallel track -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- two parallel tracks -->
+          <!-- hike track -->
+          <path d="M4,10 Q8,20 12,30 Q16,40 20,50" fill="none" stroke="#3A7A3A" stroke-width="4"/>
+          <circle cx="4" cy="10" r="4" fill="#3A7A3A" stroke="#1A1008" stroke-width="2"/>
+          <!-- hiker icon -->
+          <circle cx="12" cy="30" r="4" fill="#FFDFA0" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- taxi track -->
+          <path d="M38,10 L38,50" fill="none" stroke="#7A3EA0" stroke-width="4"/>
+          <circle cx="38" cy="10" r="4" fill="#7A3EA0" stroke="#1A1008" stroke-width="2"/>
+          <!-- taxi car -->
+          <rect x="30" y="28" width="16" height="10" rx="3" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+          <rect x="33" y="23" width="10" height="7" rx="2" fill="#E8D800" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- baby in window -->
+          <circle cx="39" cy="26" r="3" fill="#FFDFA0" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- reunion point -->
+          <circle cx="29" cy="54" r="7" fill="#F0C020" stroke="#1A1008" stroke-width="2.5"/>
+          <text x="29" y="57" font-family="Fredoka One,cursive" font-size="6" fill="#1A1008" text-anchor="middle">Reunite!</text>
+          <!-- connecting arrows -->
+          <path d="M20,50 Q24,54 22,54" fill="none" stroke="#3A7A3A" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M38,50 Q34,54 36,54" fill="none" stroke="#7A3EA0" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 7</span>
+        <div class="card-title">Infant Parallel Track</div>
+      </div>
+    </div>
+    <div class="card-body">Parents + infant: direct taxi Atrani → Naples (~2.5h). Hikers: Nocelle → Praiano → ferry to Naples. Both tracks reunite at the Naples Airbnb by ~5:30pm. Nobody misses a thing.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      The most infant-friendly solution on the trip. Parents get a full Naples morning. Hikers get their descent. No one is penalised for having a baby.
+    </div>
+  </div>
+
+  <!-- A5: Ravello Cathedral + Annunziata -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- cathedral facade -->
+          <rect x="10" y="18" width="38" height="36" fill="#C8A870" stroke="#1A1008" stroke-width="2.5" rx="2"/>
+          <!-- arch doorway -->
+          <path d="M22,54 L22,38 Q29,30 36,38 L36,54Z" fill="#1A1008"/>
+          <!-- rose window -->
+          <circle cx="29" cy="28" r="7" fill="#A8D0F0" stroke="#1A1008" stroke-width="2"/>
+          <line x1="29" y1="21" x2="29" y2="35" stroke="#1A1008" stroke-width="1.5"/>
+          <line x1="22" y1="28" x2="36" y2="28" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- towers -->
+          <rect x="4" y="8" width="12" height="46" fill="#B89860" stroke="#1A1008" stroke-width="2.5"/>
+          <rect x="2" y="6" width="16" height="5" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+          <rect x="42" y="8" width="12" height="46" fill="#B89860" stroke="#1A1008" stroke-width="2.5"/>
+          <rect x="40" y="6" width="16" height="5" fill="#A89060" stroke="#1A1008" stroke-width="2"/>
+          <!-- FREE chip -->
+          <rect x="16" y="2" width="26" height="10" rx="4" fill="#2A7A2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="29" y="10" font-family="Fredoka One,cursive" font-size="9" fill="#fff" text-anchor="middle">FREE! 15 min</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 5</span>
+        <div class="card-title">Ravello Cathedral + Chiesa dell'Annunziata</div>
+      </div>
+    </div>
+    <div class="card-body">Duomo di Ravello: bronze doors from 1179, mosaic pulpit, free, 15 min, right on Piazza del Duomo where you're having your granita. Chiesa dell'Annunziata: the famous twin domes visible from Villa Rufolo gardens.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      It costs nothing. It takes 15 minutes. You're already standing on the piazza. 1179 bronze doors and a 12th-century mosaic pulpit is not something you walk past.
+    </div>
+  </div>
+
+  <!-- A6: Cappella Sansevero -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- marble draped figure (Cristo Velato) -->
+          <rect x="16" y="28" width="26" height="24" rx="3" fill="#E8E0D0" stroke="#1A1008" stroke-width="2.5"/>
+          <!-- veil draped fabric lines -->
+          <path d="M16,34 Q29,30 42,34" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+          <path d="M16,40 Q29,36 42,40" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+          <path d="M18,46 Q29,42 40,46" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- head under veil -->
+          <ellipse cx="29" cy="32" rx="8" ry="6" fill="#D8D0C0" stroke="#1A1008" stroke-width="2"/>
+          <!-- amazed face watching -->
+          <circle cx="10" cy="20" r="8" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <circle cx="8" cy="18" r="1.5" fill="#1A1008"/>
+          <circle cx="12" cy="18" r="1.5" fill="#1A1008"/>
+          <path d="M8,23 Q10,25 12,23" fill="none" stroke="#1A1008" stroke-width="1.5"/>
+          <text x="10" y="14" font-family="Nunito" font-weight="800" font-size="8" fill="#1A1008" text-anchor="middle">😮</text>
+          <!-- 1753 tag -->
+          <rect x="30" y="6" width="26" height="18" rx="4" fill="#2A7A2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="43" y="14" font-family="Nunito" font-weight="800" font-size="6.5" fill="#fff" text-anchor="middle">1753 · Still</text>
+          <text x="43" y="21" font-family="Nunito" font-weight="800" font-size="6.5" fill="#F0C020" text-anchor="middle">unexplained!</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 8</span>
+        <div class="card-title">Cappella Sansevero · Cristo Velato</div>
+      </div>
+    </div>
+    <div class="card-body">The Veiled Christ: a marble figure under a marble veil, carved in 1753. Engineers and art historians have studied it for 270 years and still can't fully explain the technique. Pre-book at museosansevero.it — it sells out.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      You now have a full Naples day. The Cappella Sansevero is 8 min walk from the Airbnb, ~€8pp, and contains one of the most technically extraordinary objects in southern Italy.
+    </div>
+  </div>
+
+  <!-- A7: Parco Virgiliano -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- sunset sky -->
+          <rect width="58" height="30" fill="#F4A840"/>
+          <rect width="58" height="14" fill="#E88030"/>
+          <!-- vesuvius silhouette -->
+          <path d="M30,30 L45,6 L58,30Z" fill="#3A2818" stroke="#1A1008" stroke-width="2"/>
+          <!-- bay of naples -->
+          <rect y="30" width="58" height="28" fill="#2B8FD4"/>
+          <!-- Capri island visible -->
+          <ellipse cx="8" cy="36" rx="8" ry="4" fill="#6A9040" stroke="#1A1008" stroke-width="2"/>
+          <!-- 270° view arc -->
+          <path d="M5,24 Q29,16 53,24" fill="none" stroke="#F0C020" stroke-width="3" stroke-dasharray="4,3"/>
+          <text x="29" y="20" font-family="Nunito" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">270° VIEW</text>
+          <!-- FREE badge -->
+          <rect x="2" y="46" width="20" height="10" rx="4" fill="#2A7A2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="12" y="54" font-family="Fredoka One,cursive" font-size="9" fill="#fff" text-anchor="middle">FREE</text>
+          <!-- taxi icon -->
+          <rect x="36" y="46" width="20" height="10" rx="3" fill="#F0C020" stroke="#1A1008" stroke-width="2"/>
+          <text x="46" y="54" font-family="Nunito" font-weight="800" font-size="7" fill="#1A1008" text-anchor="middle">~€13 taxi</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 8</span>
+        <div class="card-title">Parco Virgiliano Sunset · Posillipo</div>
+      </div>
+    </div>
+    <div class="card-body">Hilltop public park with 270° view: Capri south, Vesuvius north, full arc of the Bay of Naples. Free. Non-touristy. 20 min taxi from the Airbnb. The finest sunset viewpoint in Naples — almost nobody knows it.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      With a full May 24 day, the Parco Virgiliano is the correct way to end your last evening before departure. Free, authentic, and a view that properly closes out a trip on the Amalfi Coast.
+    </div>
+  </div>
+
+  <!-- A8: Custom sandals -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- sandal being made -->
+          <rect x="8" y="30" width="42" height="18" rx="6" fill="#C8903C" stroke="#1A1008" stroke-width="3"/>
+          <!-- straps -->
+          <path d="M14,30 Q20,22 26,30" fill="none" stroke="#A07020" stroke-width="3" stroke-linecap="round"/>
+          <path d="M26,30 Q32,22 38,30" fill="none" stroke="#A07020" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38,30 Q44,22 50,30" fill="none" stroke="#A07020" stroke-width="3" stroke-linecap="round"/>
+          <!-- artisan hands -->
+          <ellipse cx="14" cy="38" rx="7" ry="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <ellipse cx="44" cy="38" rx="7" ry="5" fill="#FFDFA0" stroke="#1A1008" stroke-width="2"/>
+          <!-- MADE FOR YOU tag -->
+          <rect x="14" y="6" width="30" height="18" rx="4" fill="#2A7A2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="29" y="14" font-family="Fredoka One,cursive" font-size="9" fill="#fff" text-anchor="middle">Made for</text>
+          <text x="29" y="22" font-family="Fredoka One,cursive" font-size="9" fill="#F0C020" text-anchor="middle">YOUR feet!</text>
+          <!-- 20-30 min -->
+          <rect x="2" y="50" width="54" height="8" rx="3" fill="#E8F5E8" stroke="#2A7A2A" stroke-width="2"/>
+          <text x="29" y="57" font-family="Nunito" font-weight="800" font-size="7" fill="#2A7A2A" text-anchor="middle">Artisan · Made while you wait · 20–30 min</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 2</span>
+        <div class="card-title">Custom Leather Sandals · Positano</div>
+      </div>
+    </div>
+    <div class="card-body">Artisan sandal shops on Via dei Mulini measure your foot and hand-make sandals to fit while you browse. 20–30 min. A genuinely unique Positano experience that no other town on the coast offers.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      You're already on Via dei Mulini for the boutique morning. It costs nothing extra in time and produces something you'll actually wear and remember why you bought it.
+    </div>
+  </div>
+
+  <!-- A9: Italian Glossary -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- open book -->
+          <rect x="4" y="12" width="24" height="34" rx="3" fill="#FFDFA0" stroke="#1A1008" stroke-width="2.5"/>
+          <rect x="30" y="12" width="24" height="34" rx="3" fill="#FFDFA0" stroke="#1A1008" stroke-width="2.5"/>
+          <!-- spine -->
+          <rect x="26" y="10" width="6" height="38" rx="2" fill="#C8A870" stroke="#1A1008" stroke-width="2"/>
+          <!-- text lines left page -->
+          <line x1="8" y1="20" x2="24" y2="20" stroke="#CCC" stroke-width="1.5"/>
+          <line x1="8" y1="25" x2="22" y2="25" stroke="#CCC" stroke-width="1.5"/>
+          <line x1="8" y1="30" x2="24" y2="30" stroke="#CCC" stroke-width="1.5"/>
+          <line x1="8" y1="35" x2="20" y2="35" stroke="#CCC" stroke-width="1.5"/>
+          <!-- Italian words right page -->
+          <text x="42" y="20" font-family="Nunito" font-weight="800" font-size="6" fill="#1A5A9A" text-anchor="middle">Aperitivo</text>
+          <text x="42" y="27" font-family="Nunito" font-weight="800" font-size="6" fill="#1A5A9A" text-anchor="middle">Trattoria</text>
+          <text x="42" y="34" font-family="Nunito" font-weight="800" font-size="6" fill="#1A5A9A" text-anchor="middle">Sfogliatella</text>
+          <text x="42" y="41" font-family="Nunito" font-weight="800" font-size="6" fill="#1A5A9A" text-anchor="middle">Gozzo</text>
+          <!-- Italian flag colours -->
+          <rect x="10" y="50" width="12" height="6" fill="#2A7A2A" stroke="#1A1008" stroke-width="1"/>
+          <rect x="22" y="50" width="12" height="6" fill="#fff" stroke="#1A1008" stroke-width="1"/>
+          <rect x="34" y="50" width="12" height="6" fill="#E05C2A" stroke="#1A1008" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">All Days</span>
+        <div class="card-title">Italian Glossary</div>
+      </div>
+    </div>
+    <div class="card-body">12 Italian terms used throughout the guide — all defined: aperitivo, trattoria, sfogliatella, granita di caffè, cono, sentiero, SITA bus, gozzo, piazza, Duomo, delizia al limone, cornetto.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      Your group shouldn't need to Google "what is sfogliatella" the morning they're standing at Pasticceria Pansa. The glossary is the quick-reference they need before they land.
+    </div>
+  </div>
+
+  <!-- A10: Step-by-step directions -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- map with route -->
+          <rect x="4" y="6" width="50" height="46" rx="4" fill="#E8F4FA" stroke="#1A1008" stroke-width="2.5"/>
+          <!-- dotted route from house to destination -->
+          <rect x="10" y="12" width="12" height="12" rx="2" fill="#E87060" stroke="#1A1008" stroke-width="2"/>
+          <text x="16" y="21" font-family="Nunito" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">🏠</text>
+          <!-- route dots -->
+          <path d="M22,18 Q30,18 30,26 Q30,34 38,34 Q44,34 46,40" fill="none" stroke="#2A7A2A" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <!-- distances -->
+          <text x="28" y="14" font-family="Nunito" font-weight="800" font-size="6" fill="#2A7A2A">5 min</text>
+          <text x="36" y="30" font-family="Nunito" font-weight="800" font-size="6" fill="#2A7A2A">10 min</text>
+          <!-- destination pin -->
+          <circle cx="46" cy="42" r="7" fill="#E05C2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="46" y="45" font-family="Nunito" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">★</text>
+          <!-- GPS coordinates -->
+          <rect x="4" y="50" width="50" height="8" rx="3" fill="#E8F5E8" stroke="#2A7A2A" stroke-width="2"/>
+          <text x="29" y="57" font-family="Nunito" font-weight="800" font-size="6" fill="#2A7A2A" text-anchor="middle">GPS · Walk times · From your door</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">All Days</span>
+        <div class="card-title">Step-by-Step Directions from Airbnb</div>
+      </div>
+    </div>
+    <div class="card-body">Every day now opens with a directions block: exact walking routes from your Airbnb front door, times in minutes, GPS coordinates where useful, and bus/ferry logistics with prices.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      "Walk to Fornillo Beach" is not a direction. "Down to Spiaggia Grande (5 min) → face the sea → turn LEFT → cliff path west 8 min, total 13 min from Airbnb" is a direction. Your group has an infant and luggage — they need the second version.
+    </div>
+  </div>
+
+  <!-- A11: Luggage porter -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-illus" style="background:var(--green-light);">
+        <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="58" height="58" fill="#C0E0C0" rx="4"/>
+          <!-- porter figure with bags -->
+          <circle cx="22" cy="14" r="8" fill="#FFDFA0" stroke="#1A1008" stroke-width="2.5"/>
+          <rect x="16" y="22" width="12" height="16" fill="#2B8FD4" stroke="#1A1008" stroke-width="2" rx="3"/>
+          <line x1="16" y1="28" x2="8" y2="28" stroke="#1A1008" stroke-width="2"/>
+          <!-- suitcases -->
+          <rect x="4" y="26" width="12" height="16" rx="3" fill="#E05C2A" stroke="#1A1008" stroke-width="2.5"/>
+          <line x1="4" y1="32" x2="16" y2="32" stroke="#1A1008" stroke-width="1.5"/>
+          <rect x="32" y="30" width="22" height="16" rx="3" fill="#F0C020" stroke="#1A1008" stroke-width="2.5"/>
+          <path d="M38,30 Q42,24 46,30" fill="none" stroke="#1A1008" stroke-width="2"/>
+          <line x1="32" y1="38" x2="54" y2="38" stroke="#1A1008" stroke-width="1.5"/>
+          <!-- price bubble -->
+          <rect x="26" y="8" width="30" height="18" rx="6" fill="#2A7A2A" stroke="#1A1008" stroke-width="2"/>
+          <text x="41" y="16" font-family="Fredoka One,cursive" font-size="10" fill="#fff" text-anchor="middle">€10–15</text>
+          <text x="41" y="23" font-family="Nunito" font-weight="800" font-size="7" fill="#F0C020" text-anchor="middle">per bag!</text>
+          <!-- stairs indicator -->
+          <rect x="32" y="50" width="24" height="8" rx="3" fill="#E8F5E8" stroke="#2A7A2A" stroke-width="2"/>
+          <text x="44" y="57" font-family="Nunito" font-weight="800" font-size="6.5" fill="#2A7A2A" text-anchor="middle">Positano pier</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <span class="card-tag" style="border-color:var(--green);color:var(--green);">Day 4</span>
+        <div class="card-title">Luggage Porter Tip · Positano Pier</div>
+      </div>
+    </div>
+    <div class="card-body">Porter service at the Positano pier on checkout day (Day 4): ~€10–15 per bag. Particularly relevant for 5 adults + infant + full luggage coming off a ferry and walking to Francesca House.</div>
+    <div class="card-why" style="border-color:var(--green);background:var(--green-bg);">
+      <strong style="color:var(--green);">Why it was worth adding:</strong>
+      Positano is stairs on stairs. On move-in day you're tired, carrying everything you own, and possibly managing a carrier + infant. €10–15/bag for someone else to handle this is one of the best-value decisions of the trip.
+    </div>
+  </div>
+
+</div><!-- end added grid -->
+
+
+<!-- VERDICT -->
+<div class="verdict">
+  <div class="verdict-title">The Bottom Line</div>
+  <div class="verdict-sub">v12 was a solid first draft. v14 is a trip built around who's actually going — a group with mixed dietary needs, an infant, and eight real days to use well. Every cut made space for something better. Every addition earned its place.</div>
+  <div class="verdict-scores">
+    <div class="vs-box" style="border-color:#E87060;box-shadow:4px 4px 0 #E87060;">
+      <div class="vs-num" style="color:#E87060;">9.1</div>
+      <div class="vs-lbl" style="color:#E87060;">v12 Score</div>
+    </div>
+    <div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--yellow);align-self:center;">→</div>
+    <div class="vs-box" style="border-color:#60D080;box-shadow:4px 4px 0 #60D080;">
+      <div class="vs-num" style="color:#60D080;">9.4</div>
+      <div class="vs-lbl" style="color:#60D080;">v14 Score</div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:16px;letter-spacing:2px;">CURATED BY ARUP &amp; CLAUDE · APRIL 2026</div>
+</div>
+
+</body>
+</html>

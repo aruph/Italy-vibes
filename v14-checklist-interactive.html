@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalfi Coast 2026 · Interactive Checklist · v14</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8E8;--ink:#1A1008;--mid:#555;
+  --c1:#C05020;--c2:#3A7A3A;--c3:#1A4A8A;
+  --c4:#C04818;--c5:#6A2A8A;--c6:#1A4A8A;
+  --c7:#2A6A2A;--c8:#906010;--c9:#222;
+  --check:#2A7A2A;--uncheck:#DDD;
+  --done-bg:#F0FAF0;--done-text:#2A7A2A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);font-family:'Nunito',sans-serif;font-weight:600;color:var(--ink);}
+
+/* HEADER */
+.header{
+  background:var(--ink);padding:28px 24px 20px;
+  border-bottom:6px solid #F0C020;
+  position:sticky;top:0;z-index:100;
+}
+.header-inner{max-width:900px;margin:0 auto;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.header-title{font-family:'Fredoka One',cursive;font-size:clamp(22px,4vw,36px);
+  color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.4);flex:1;min-width:200px;}
+.header-title span{color:#F0C020;}
+.overall-progress{flex:1;min-width:200px;}
+.op-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:800;
+  color:rgba(255,255,255,.5);margin-bottom:5px;}
+.op-bar{height:14px;background:rgba(255,255,255,.15);border-radius:0;
+  border:2px solid rgba(255,255,255,.2);overflow:hidden;}
+.op-fill{height:100%;background:#F0C020;transition:width .4s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:4px;}
+.op-pct{font-size:8px;font-weight:800;color:var(--ink);}
+.op-count{font-size:11px;font-weight:800;color:rgba(255,255,255,.6);margin-top:4px;}
+.reset-btn{
+  font-family:'Fredoka One',cursive;font-size:13px;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);
+  border:2px solid rgba(255,255,255,.2);padding:6px 14px;cursor:pointer;
+  transition:all .2s;
+}
+.reset-btn:hover{background:rgba(255,100,60,.3);color:#fff;border-color:rgba(255,100,60,.6);}
+
+/* MAIN */
+.main{max-width:900px;margin:0 auto;padding:24px 16px 60px;}
+
+/* DAY CARD */
+.day-card{
+  border:4px solid var(--ink);margin-bottom:16px;
+  box-shadow:6px 6px 0 var(--ink);background:#fff;
+  transition:transform .15s;
+}
+.day-card:hover{transform:translateY(-2px);}
+.day-header{
+  display:grid;grid-template-columns:80px 1fr auto;
+  border-bottom:3px solid var(--ink);
+  align-items:stretch;
+}
+@media(max-width:480px){.day-header{grid-template-columns:64px 1fr auto;}}
+.day-badge{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12px 6px;border-right:3px solid var(--ink);
+}
+.day-num{font-family:'Fredoka One',cursive;font-size:42px;color:#fff;
+  text-shadow:2px 2px 0 rgba(0,0,0,.3);line-height:1;}
+.day-lbl{font-size:7px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#fff;opacity:.8;}
+.day-info{padding:12px 16px;}
+.day-name{font-family:'Fredoka One',cursive;font-size:clamp(16px,3vw,22px);line-height:1.1;margin-bottom:3px;}
+.day-sub{font-size:11.5px;color:var(--mid);line-height:1.5;}
+.day-prog{padding:12px 14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;}
+.dp-frac{font-family:'Fredoka One',cursive;font-size:18px;color:var(--mid);}
+.dp-bar{width:60px;height:8px;background:#EEE;border:2px solid var(--ink);overflow:hidden;}
+.dp-fill{height:100%;transition:width .4s cubic-bezier(.34,1.56,.64,1);}
+
+/* CHECKLIST */
+.checklist{padding:0;}
+.check-section{
+  border-bottom:2px solid #EEE;
+  padding:10px 16px;
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:800;
+  color:#AAA;background:#FAFAFA;
+}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 16px;border-bottom:1px solid #F0F0F0;
+  cursor:pointer;transition:background .15s;user-select:none;
+  position:relative;
+}
+.check-item:last-child{border-bottom:none;}
+.check-item:hover{background:#FFF8E8;}
+.check-item.done{background:var(--done-bg);}
+.check-item.done .ci-title{text-decoration:line-through;color:#AAA;}
+.check-item.done .ci-sub{color:#BBB;}
+.checkmark{
+  width:24px;height:24px;flex-shrink:0;
+  border:3px solid var(--uncheck);border-radius:4px;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);background:#fff;
+}
+.check-item.done .checkmark{
+  background:var(--check);border-color:var(--check);
+  transform:scale(1.1);
+}
+.checkmark svg{opacity:0;transform:scale(0);transition:all .2s cubic-bezier(.34,1.56,.64,1);}
+.check-item.done .checkmark svg{opacity:1;transform:scale(1);}
+.ci-body{flex:1;min-width:0;}
+.ci-title{font-size:13px;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:2px;}
+.ci-sub{font-size:11px;font-weight:600;color:var(--mid);line-height:1.5;}
+.ci-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.ci-chip{
+  font-size:8.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  padding:2px 8px;border:2px solid;
+}
+.chip-veg{border-color:#2A7A2A;color:#2A7A2A;background:#F0FFF0;}
+.chip-warn{border-color:#C07030;color:#C07030;background:#FFF5E8;}
+.chip-must{border-color:#C05020;color:#C05020;background:#FFF0EC;}
+.chip-book{border-color:#1A4A8A;color:#1A4A8A;background:#EEF4FF;}
+.chip-photo{border-color:#6A2A8A;color:#6A2A8A;background:#F8F0FF;}
+.chip-baby{border-color:#8A2A6A;color:#8A2A6A;background:#FFF0F8;}
+.ci-time{
+  font-size:10px;font-weight:800;color:#AAA;white-space:nowrap;
+  padding-top:2px;min-width:42px;text-align:right;
+}
+
+/* CONFETTI BURST */
+@keyframes pop{0%{transform:scale(0) rotate(0deg);opacity:1;}80%{transform:scale(1.4) rotate(15deg);opacity:1;}100%{transform:scale(0) rotate(30deg);opacity:0;}}
+.confetti-burst{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  pointer-events:none;
+}
+.burst{display:none;font-size:16px;}
+.check-item.done .burst{display:inline-block;animation:pop .4s ease forwards;}
+
+/* DAY COMPLETE BANNER */
+.day-complete{
+  display:none;background:#2A7A2A;color:#fff;
+  padding:10px 16px;text-align:center;border-top:3px solid var(--ink);
+  font-family:'Fredoka One',cursive;font-size:16px;
+}
+.day-complete.show{display:block;}
+
+/* COLLAPSE TOGGLE */
+.day-body{transition:max-height .3s ease;overflow:hidden;}
+.collapse-btn{
+  cursor:pointer;font-size:11px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;color:var(--mid);padding:4px 8px;
+  border:2px solid #DDD;background:#fff;transition:all .15s;
+}
+.collapse-btn:hover{background:#F5F0E8;border-color:#CCC;}
+
+/* BOOKING ALERT CARD */
+.booking-card{
+  background:#FEF0EC;border:3px solid #C05020;
+  margin:0 16px 12px;padding:10px 14px;
+  box-shadow:3px 3px 0 #C05020;
+}
+.bc-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:#C05020;margin-bottom:6px;}
+.bc-item{font-size:11.5px;font-weight:700;color:#555;margin-bottom:4px;padding-left:14px;position:relative;}
+.bc-item::before{content:'→';position:absolute;left:0;color:#C05020;font-weight:800;}
+
+/* FLOATING SUMMARY */
+.float-summary{
+  position:fixed;bottom:16px;right:16px;z-index:200;
+  background:var(--ink);border:3px solid #F0C020;
+  box-shadow:5px 5px 0 #F0C020;padding:12px 16px;
+  min-width:160px;text-align:center;cursor:pointer;
+}
+.fs-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:rgba(255,255,255,.5);margin-bottom:4px;}
+.fs-num{font-family:'Fredoka One',cursive;font-size:28px;color:#F0C020;}
+.fs-sub{font-size:10px;font-weight:700;color:rgba(255,255,255,.5);}
+
+/* SCROLL TO TOP */
+.scroll-top{
+  position:fixed;bottom:16px;left:16px;z-index:200;
+  background:var(--ink);border:3px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  box-shadow:3px 3px 0 rgba(0,0,0,.3);
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-title">🇮🇹 Amalfi <span>Checklist</span></div>
+    <div class="overall-progress">
+      <div class="op-label">Overall Progress</div>
+      <div class="op-bar"><div class="op-fill" id="overallFill" style="width:0%"><span class="op-pct" id="overallPct"></span></div></div>
+      <div class="op-count" id="overallCount">0 of 0 complete</div>
+    </div>
+    <button class="reset-btn" onclick="confirmReset()">↺ Reset All</button>
+  </div>
+</div>
+
+<div class="main" id="mainContent"></div>
+
+<!-- Float -->
+<div class="float-summary" onclick="document.getElementById('mainContent').scrollIntoView({behavior:'smooth'})">
+  <div class="fs-label">Completed</div>
+  <div class="fs-num" id="floatNum">0%</div>
+  <div class="fs-sub" id="floatSub">tap to scroll up</div>
+</div>
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+const DAYS = [
+{
+  id:'d1', num:1, color:'#C05020', date:'Sun · May 17',
+  name:'Arrival Day ✈️', sub:'Naples → Positano · Private Transfer · Check In · First Sunset',
+  emoji:'✈️',
+  bookingAlert:[
+    'Transfer to Rosa Sul Mare booked ✅ — save driver\'s number on landing',
+    'Da Adolfo opening: call +39 089 875022 by May 14 to confirm'
+  ],
+  sections:[
+    {label:'Getting There', items:[
+      {time:'10:45',title:'Land Naples Capodichino (NAP)',sub:'Customs + bags + meet driver at arrivals hall. Allow 45–60 min.',chips:[]},
+      {time:'~13:30',title:'Arrive Rosa Sul Mare · Check In',sub:'Bags to door. Step onto the terrace. Look at Positano for 15 min before anything else.',chips:['must']},
+      {time:'14:30',title:'Brunch · Casa e Bottega or Airbnb',sub:'3 min downhill on Via dei Mulini. Fresh juice, espresso, pastries.',chips:['veg']},
+    ]},
+    {label:'Explore', items:[
+      {time:'15:30',title:'📸 Via Cristoforo Colombo Viewpoint',sub:'4 min uphill. GPS: 40.628000, 14.489583. Best landscape shot in Positano.',chips:['photo','must']},
+      {time:'18:00',title:'🍹 Franco\'s Bar at Le Sirenuse · Once!',sub:'3 min uphill. ARRIVE AT 6PM SHARP for group terrace table. €18–25/drink. Shoot back toward the dome — not out to sea.',chips:['must']},
+    ]},
+    {label:'Dinner', items:[
+      {time:'20:30',title:'🍝 Dinner · Saraceno d\'Oro',sub:'~8 min walk toward main beach. Walk-in OK in May. Pasta alle vongole, honest prices. No booking needed.',chips:['veg']},
+    ]}
+  ]
+},
+{
+  id:'d2', num:2, color:'#3A7A3A', date:'Mon · May 18',
+  name:'Positano Full Day 🛍🏖', sub:'Late Start · Boutiques · Fornillo Beach · Fattoria La Tagliata',
+  emoji:'🏖',
+  bookingAlert:[
+    'Fattoria La Tagliata TONIGHT ⚠️ — confirm group pickup point + car seat',
+    'CRITICAL: They declared vegetarians at booking? Confirm before pickup.'
+  ],
+  sections:[
+    {label:'Morning (Start Late!)', items:[
+      {time:'10:30',title:'☕ Brunch · Casa e Bottega',sub:'3 min downhill. Fresh juice, espresso, pastries. Late start is by design.',chips:['veg']},
+      {time:'11:30',title:'🛍 Boutiques · Via dei Mulini + Upper Lane',sub:'GPS start: 40.6278, 14.4856. Three things: hand-painted ceramics, local limoncello (buy here not airport!), custom leather sandals made to measure in 20–30 min.',chips:[]},
+    ]},
+    {label:'Beach Afternoon', items:[
+      {time:'13:30',title:'🏖 Walk to Fornillo Beach · 13 min',sub:'Down to Spiaggia Grande (5 min) → face sea → LEFT → cliff path west 8 min. Sunbeds €10 each. May water 18–20°C.',chips:['baby','must']},
+      {time:'13:45',title:'📸 Beach Afternoon · Stay as Long as You Like',sub:'Shoot from water\'s edge looking back at terraced restaurants above — the shot nobody gets at Spiaggia Grande.',chips:['photo']},
+      {time:'17:30',title:'Return to Rosa Sul Mare · Freshen Up',sub:'Cliff path back (8 min) → uphill (5 min). Change out of swimwear. Fattoria pickup in ~90 min.',chips:[]},
+    ]},
+    {label:'Dinner', items:[
+      {time:'~19:00',title:'🚐 Fattoria La Tagliata Pickup',sub:'They collect the group from confirmed meeting point. Confirm car seat for infant.',chips:['baby']},
+      {time:'~19:30',title:'🌾 Dinner · Fattoria La Tagliata · Hilltop Farm',sub:'Fixed 4-course feast. Unlimited house wine. Panoramic terrace over Positano + Li Galli Islands. Vegetarians get extra pasta + farm vegetables.',chips:['warn','veg']},
+    ]}
+  ]
+},
+{
+  id:'d3', num:3, color:'#1A4A8A', date:'Tue · May 19',
+  name:'Capri Day Trip 🚡⭐', sub:'Ferry · Monte Solaro Chairlift 589m · Buonocore Gelato · Gardens',
+  emoji:'🚡',
+  bookingAlert:[
+    'Monte Solaro chairlift: confirm infant-on-lap policy by phone before queuing'
+  ],
+  sections:[
+    {label:'Getting to Capri', items:[
+      {time:'09:00',title:'Leave Rosa Sul Mare → Positano Pier',sub:'5 min downhill. Buy ferry tickets at pier window. Eat brunch at Airbnb before leaving.',chips:[]},
+      {time:'09:30',title:'📸 Ferry Positano → Capri (~60 min, ~€20–25pp)',sub:'Sit RIGHT side going to Capri — Faraglioni rock arches on approach. Also look back at Positano as you leave (5 min window).',chips:['photo','must']},
+      {time:'10:30',title:'Marina Grande → Funicolare → Capri Town',sub:'Funicolare: €2pp · 5 min. 👶 Elevator alternative at port — ask staff. La Piazzetta: espresso + cornetti, 30 min MAX.',chips:['baby']},
+    ]},
+    {label:'Anacapri + Summit', items:[
+      {time:'11:15',title:'Bus to Anacapri · €2 · 10 min',sub:'Bus stop near piazza. Single-lane cliff road — hold on. Anacapri: less crowded, more local, higher altitude.',chips:[]},
+      {time:'11:30',title:'⭐ Monte Solaro Chairlift · €13pp return · DO NOT SKIP',sub:'12 min up · 30 min summit · 12 min down. At 589m: Positano east, Vesuvius north, full Gulf of Naples. 📸 Face east — the Amalfi Coast from Capri shot.',chips:['must','photo','baby']},
+    ]},
+    {label:'Gelato + Gardens', items:[
+      {time:'13:00',title:'🍦 Gelateria Buonocore · Best Gelato of the Trip',sub:'Near La Piazzetta. Hand-rolled warm sugar cones fresh. Order: stracciatella + toasted almond. Skip every other gelato on the island.',chips:['must','veg']},
+      {time:'14:00',title:'Giardini di Augusto (Gardens of Augustus) · Free',sub:'Faraglioni from above. Via Krupp zigzag path if open. 📸 Faraglioni framed by pine trees = the classic Capri landscape shot.',chips:['photo']},
+    ]},
+    {label:'Return + Dinner', items:[
+      {time:'16:30',title:'📸 Return Ferry · Capri → Positano (~60 min)',sub:'LEFT side returning west. Evening light on limestone is excellent at this hour. Arrive ~5:30pm.',chips:['photo']},
+      {time:'20:30',title:'🍝 Dinner · Il Tridente or Saraceno d\'Oro',sub:'Il Tridente: book ahead, panoramic terrace. Saraceno: walk-in, no booking needed. Either works.',chips:['veg']},
+    ]}
+  ]
+},
+{
+  id:'d4', num:4, color:'#C04818', date:'Wed · May 20',
+  name:'The One Move 🍋🏘', sub:'Positano → Atrani · Path of Lemons · Cathedral Cloister · First Atrani Night',
+  emoji:'⛴',
+  bookingAlert:[
+    'Pack the night before — checkout Rosa Sul Mare by 10am',
+    'Call Trattoria Da Maria on arrival in Atrani to confirm dinner table'
+  ],
+  sections:[
+    {label:'Checkout + Ferry', items:[
+      {time:'10:00',title:'Checkout Rosa Sul Mare · Walk to Pier',sub:'5 min downhill with luggage. Porter service at pier: ~€10–15/bag — worth it for this group.',chips:[]},
+      {time:'10:30',title:'📸 Ferry Positano → Amalfi (~40 min, ~€12–15pp)',sub:'Look back at Positano as you pull away — whole town at once. Your farewell shot. You don\'t come back.',chips:['photo','must']},
+      {time:'11:15',title:'Walk to Francesca House via Galleria Amalfitana',sub:'Lungomare east 3 min → enter pedestrian tunnel (Galleria Amalfitana) on RIGHT → 3–4 min through → Atrani → Francesca House. 12 min total.',chips:[]},
+    ]},
+    {label:'Brunch + Lemons', items:[
+      {time:'12:00',title:'☕ Pasticceria Pansa · Piazza del Duomo · Amalfi',sub:'Back through tunnel (10 min) → Pansa on Cathedral square. Sfogliatella (ricotta pastry — eat warm at bar) + espresso. Your first Amalfi moment.',chips:['veg','must']},
+      {time:'13:15',title:'🍋 Sentiero dei Limoni · Path of Lemons',sub:'5 min uphill from Cathedral via Via Annunziatella. Gentle 90-min return walk through lemon terraces. In May: blossoms, extraordinary fragrance. Not a hike — a fragrant stroll.',chips:['baby']},
+    ]},
+    {label:'Atrani Afternoon', items:[
+      {time:'15:00',title:'⛪ Cathedral · Chiostro del Paradiso (Paradise Cloister)',sub:'€3–5pp. 120 marble arches, ancient sarcophagi, afternoon light 3–5:30pm. 📸 Far corner, long afternoon shadow shot.',chips:['photo']},
+      {time:'16:30',title:'📸 Explore Atrani · Your New Neighbourhood!',sub:'Italy\'s smallest municipality. 900 residents. No tourist shops. 📸 Stand at water\'s edge looking BACK at town — most beautiful coast shot almost nobody takes.',chips:['photo','must']},
+    ]},
+    {label:'First Atrani Dinner', items:[
+      {time:'20:30',title:'🍝 Trattoria Da Maria · 2 min Walk from Airbnb',sub:'Zero tourists. Local family cooking. Ask what\'s fresh today. House wine from unlabelled bottle. Call to confirm table on arrival.',chips:['veg','must']},
+    ]}
+  ]
+},
+{
+  id:'d5', num:5, color:'#6A2A8A', date:'Thu · May 21',
+  name:'Ravello Day Trip 🏛☕', sub:'SITA Bus · Granita · Duomo · Villa Rufolo · Villa Cimbrone · Cumpa\' Cosimo',
+  emoji:'🏛',
+  bookingAlert:[
+    'Cumpa\' Cosimo: booked for tonight? Call +39 089 857156 if not',
+    'SITA bus schedule: check sitasudtrasporti.it the night before'
+  ],
+  sections:[
+    {label:'Getting to Ravello', items:[
+      {time:'09:00',title:'Leave Francesca House → SITA Bus to Ravello',sub:'Tunnel (10 min) → Piazza Flavio Gioia → SITA bus stop. ~€1.30pp · 30 min · runs hourly. Brunch at Airbnb before leaving.',chips:[]},
+    ]},
+    {label:'Ravello Morning', items:[
+      {time:'10:00',title:'☕ Bar Calce · Granita di Caffè — NOT Gelato!',sub:'Near Piazza del Duomo. Coffee ice granita is one of the finest things on this trip. Sit on the piazza. Drink slowly. Feel the altitude — 350m.',chips:['veg','must']},
+      {time:'10:20',title:'⛪ Duomo di Ravello · Free · 15 min',sub:'Right on Piazza del Duomo. Bronze doors from 1179. 12th-century mosaic pulpit inside. Free entry. 15 quiet minutes.',chips:['must']},
+      {time:'10:40',title:'📸 Villa Rufolo · €8pp · 75 min',sub:'13th-century Moorish estate. Wagner composed Parsifal here 1880. Look for: Chiesa dell\'Annunziata from garden belvedere (twin domes + pine + sea = THE Ravello shot). Climb Torre Maggiore.',chips:['photo','must']},
+    ]},
+    {label:'Lunch + Cimbrone', items:[
+      {time:'12:00',title:'🍽 Light Lunch · Ristorante Garden',sub:'Via Boccaccio 4. Terrace view. One plate of pasta + glass of Falanghina (Campanian white wine). Don\'t over-eat — Cumpa\' Cosimo is tonight.',chips:['veg']},
+      {time:'13:30',title:'⭐ Villa Cimbrone · Terrazza dell\'Infinito · €7pp',sub:'Follow brown signs, 10 min walk. Walk ALL garden levels. Terrazza dell\'Infinito: 7 marble busts at cliff edge, 300m drop below. 📸 Shoot WEST toward Positano, include two busts as foreground.',chips:['must','photo']},
+      {time:'15:30',title:'Wander Ravello Village + Local Aperitivo',sub:'Day-trippers leave by 4pm — the village is then yours. Local bar for aperitivo at ~5pm.',chips:[]},
+    ]},
+    {label:'Dinner', items:[
+      {time:'19:30',title:'🍝 Cumpa\' Cosimo · Via Roma 44 · Since 1929',sub:'Family trattoria since 1929. Handmade trofie pasta, local vegetables. Netta Bottone is Ravello. Zero pretension. Book: +39 089 857156. Declare vegetarians.',chips:['must','veg','warn']},
+      {time:'~22:00',title:'Return to Atrani · SITA Bus or Taxi (~€15)',sub:'SITA bus Ravello → Amalfi (~30 min) + tunnel walk (10 min). Or taxi to Amalfi, then tunnel. Tunnel is lit and safe at any hour.',chips:[]},
+    ]}
+  ]
+},
+{
+  id:'d6', num:6, color:'#1A4A8A', date:'Fri · May 22',
+  name:'Private Charter Day ⛵🌊', sub:'Li Galli Islands · Lo Scoglio Nerano · Furore Fjord · Grotta dello Smeraldo',
+  emoji:'⛵',
+  bookingAlert:[
+    'Lucibello: BOOKED? ⚠️ +39 089 875326 · lucibello.it · Code SUMMER2026 (10% off) · €162pp',
+    'Lo Scoglio BOOKED? ⚠️ Phone only: +39 081 808 1026 — coordinate time with Lucibello',
+    'Confirm with Lucibello: (1) Amalfi departure, (2) Grotta dello Smeraldo stop on return'
+  ],
+  sections:[
+    {label:'Departure', items:[
+      {time:'09:45',title:'Leave Francesca House → Porto di Amalfi',sub:'Tunnel (10 min) → Lungomare west to port (2 min). 12 min total. Meet Lucibello skipper at confirmed berth.',chips:[]},
+      {time:'10:00',title:'📸 Depart · Private Gozzo (Wooden Boat)',sub:'Your group + skipper. Champagne, snacks, towels all included. 📸 Look back at Amalfi as you head west — town in cliff valley, full view for first time.',chips:['photo','must']},
+    ]},
+    {label:'Islands + Lunch', items:[
+      {time:'10:45',title:'First Swimming Stop · Arienzo/Praiano Cove',sub:'Anchor, dive off the side. May water: crystal clear, no jellyfish. Snorkeling gear included.',chips:[]},
+      {time:'11:15',title:'⭐ Li Galli Islands · Nureyev\'s Private Islands',sub:'Three private islands off Positano. No ferries come here — private charter only. Ancient Roman watchtower (Homer\'s Sirens). Swim off the side. 📸 Islands + Positano visible behind.',chips:['must','photo']},
+      {time:'13:30',title:'⭐ Lo Scoglio · Nerano · ~3 Hours Free Time',sub:'Boat ties to dock. Eat on terrace above water. Pasta alle zucchine di Nerano (zucchini pasta, provolone, butter, basil) — the original at the restaurant that invented it.',chips:['must','veg']},
+    ]},
+    {label:'Return Route', items:[
+      {time:'15:30',title:'Fiordo di Furore · Hidden Fjord Swim',sub:'30m-wide inlet between cliff walls. World High Diving Championship site. Swim in absolute silence. 📸 From boat looking into fjord with bridge visible above.',chips:['photo']},
+      {time:'15:45',title:'Grotta dello Smeraldo · Emerald Grotto · €6pp',sub:'Confirm skipper is stopping here. Underwater light refracts into cave turning it vivid electric green. Best at 1–4pm. 📸 From inside the rowboat toward the light source.',chips:['must','photo']},
+      {time:'17:00',title:'📸 Return to Porto di Amalfi',sub:'Coast from the water at 5pm — warm gold limestone, dark blue sea. Face WEST on the return. Walk back through tunnel to Atrani (12 min).',chips:['photo']},
+    ]},
+    {label:'Evening', items:[
+      {time:'Evening',title:'Light Dinner · Il Tari, Amalfi or Airbnb',sub:'After Lo Scoglio lunch you won\'t need much. Simple pasta + local white wine. Early night — tomorrow has an early split.',chips:['veg']},
+    ]}
+  ]
+},
+{
+  id:'d7', num:7, color:'#2A6A2A', date:'Sat · May 23',
+  name:'Split Day 🥾👶', sub:'Two Tracks → One Destination: Naples. Reunite by 5:30pm.',
+  emoji:'🗺',
+  bookingAlert:[
+    '⚠️ NIGHT BEFORE: Luggage transfer driver confirmed for 8am Atrani pickup → Naples Airbnb',
+    '⚠️ NIGHT BEFORE: Francesca House early checkout (May 23) confirmed',
+    '⚠️ NIGHT BEFORE: Naples Airbnb host confirmed to receive luggage before your arrival',
+    '⚠️ TONIGHT: Pre-book 3:45am taxi the MOMENT you check into Naples Airbnb'
+  ],
+  sections:[
+    {label:'Both Tracks · Before Leaving', items:[
+      {time:'07:00',title:'🧳 Luggage Transfer Driver Arrives at Francesca House',sub:'All group bags collected and delivered to Naples Airbnb host. ~€80–120. Arranged via Francesca House host recommendation.',chips:['must']},
+      {time:'Done',title:'Checkout Francesca House · 5 Nights Complete',sub:'Pack the night before. Early checkout confirmed when booking.',chips:[]},
+    ]},
+    {label:'🥾 Hike Track (non-infant adults)', items:[
+      {time:'06:45',title:'Pre-booked Taxi · Atrani → Nocelle · ~€25–30',sub:'Book the NIGHT BEFORE. Do not rely on finding one at 6:45am.',chips:['must']},
+      {time:'07:30',title:'Nocelle → Praiano Descent · ~2 hours',sub:'Trail drops from Nocelle (450m) to sea level in Praiano. Ridge views of Positano + Li Galli the whole way. Water + sunscreen + closed-toe shoes.',chips:[]},
+      {time:'09:30',title:'🍕 Che Bontà · Pizza Lunch · Praiano',sub:'Post-hike pizza + ice-cold beer. Local and casual. Maddy\'s pick.',chips:['veg','must']},
+      {time:'10:30',title:'🏊 Marina di Praia · Hidden Cove Beach Swim',sub:'5 min walk from Che Bontà. Tiny cove beach cut into cliff. Crystal water, fishing boats, zero tourists.',chips:[]},
+      {time:'13:30',title:'⛴ Ferry Positano → Naples (~80 min, ~€25–30pp)',sub:'Taxi or 10 min walk to Positano pier. Naples Molo Beverello. Then taxi to Airbnb (~€15).',chips:[]},
+    ]},
+    {label:'👶 Baby Track (parents + infant)', items:[
+      {time:'07:30',title:'Private Taxi · Atrani → Naples Airbnb (~2.5h)',sub:'Direct. No stops. ~€100–130. Booked via Francesca House host recommendation. Confirm baby seat.',chips:['baby','must']},
+      {time:'~10:00',title:'Arrive Naples Airbnb · First In · Bags Already There',sub:'Shower. Feed baby. Decompress. Full morning available for Naples at baby pace.',chips:[]},
+      {time:'11:00',title:'Explore Naples at Baby Pace',sub:'Spaccanapoli at leisure. Scaturchio pastries. Piazza Bellini. Or simply rest — no agenda today.',chips:['veg']},
+    ]},
+    {label:'Reunite + Critical Action', items:[
+      {time:'~16:30',title:'🏠 Both Tracks Arrive Naples Airbnb',sub:'Full group reunited. Bags already there. Stories to share.',chips:['must']},
+      {time:'NOW',title:'⚠️ Pre-book 3:45am Taxi IMMEDIATELY on Check-In',sub:'Ask Naples Airbnb host for driver name + number. Save it. Set 3:30am alarm. This is the most important action of today.',chips:['must']},
+      {time:'Evening',title:'🍕 Dinner · Sorbillo or L\'Europeo di Mattozzi · Naples',sub:'Sorbillo: Via dei Tribunali 32, bookable online. L\'Europeo: traditional Neapolitan trattoria. Early dinner — both tracks have been moving since dawn.',chips:['veg']},
+    ]}
+  ]
+},
+{
+  id:'d8', num:8, color:'#906010', date:'Sun · May 24',
+  name:'Naples Full Day 🏛🍕🌅', sub:'Cristo Velato · Spaccanapoli · Scaturchio · Piazza Bellini · Parco Virgiliano · Da Michele',
+  emoji:'🍕',
+  bookingAlert:[
+    'Cappella Sansevero BOOKED? museosansevero.it · ~€8pp · Sells out',
+    'HOME BY 10PM — 3:30am alarm is 12 hours from dinner'
+  ],
+  sections:[
+    {label:'Morning', items:[
+      {time:'08:00',title:'☕ Espresso at Local Bar · Al Banco Style',sub:'Any bar in the Duomo neighbourhood. Standing at the counter. €1.50. This is how Naples has breakfast for 300 years.',chips:['veg']},
+      {time:'09:00',title:'⭐ Cappella Sansevero · Cristo Velato · PRE-BOOK',sub:'8 min walk. Via Francesco De Sanctis 19/21. ~€8pp. A marble veil on a marble body — carved 1753. Still unexplained by engineers + art historians. Allow 45 min. Stand in front of it.',chips:['must','book']},
+      {time:'10:15',title:'🥐 Scaturchio · Sfogliatella + Coffee Granita',sub:'Piazza San Domenico Maggiore. On Spaccanapoli walk route. Open 7am–8:30pm. Naples distilled into two items.',chips:['veg','must']},
+    ]},
+    {label:'Spaccanapoli Walk', items:[
+      {time:'10:45',title:'🚶 Spaccanapoli Walk · Via Benedetto Croce → Via dei Tribunali',sub:'Full 1.5km. San Gregorio Armeno = Christmas alley (artisan nativity figurines year-round). Piazza del Gesù Nuovo = diamond-stone baroque church façade unlike anything else in Italy. LOOK UP.',chips:[]},
+      {time:'13:00',title:'🍹 Piazza Bellini · Aperitivo',sub:'8 min from Airbnb. Bohemian piazza. Outdoor tables 9am–midnight. Students + locals. Campari spritz. Sit long enough to feel the city slow down.',chips:[]},
+      {time:'15:00',title:'Return to Airbnb · Rest Before Sunset Excursion',sub:'2 hours rest. 3:30am alarm is coming. Rest is not optional.',chips:[]},
+    ]},
+    {label:'Sunset + Pizza', items:[
+      {time:'17:30',title:'🌅 Taxi to Parco Virgiliano · Posillipo · ~€13',sub:'Ask driver: Parco Virgiliano sul mare, Posillipo. 270° view: Capri south, Vesuvius north, full Bay of Naples. Free. Non-touristy. Best sunset viewpoint in Naples.',chips:['must','photo']},
+      {time:'19:30',title:'🍕 Da Michele · Margherita or Marinara · Cash Only',sub:'Via Cesare Sersale 1. Two choices only — the benchmark. Done by 8:30pm. Sorbillo alternative: Via dei Tribunali 32, bookable online.',chips:['must','veg']},
+      {time:'22:00',title:'📦 Pack Everything. Charge All Devices. Sleep.',sub:'Bags at door. Taxi driver number confirmed and saved. Alarm set for 3:30am. Do not stay out late.',chips:['must']},
+    ]}
+  ]
+},
+{
+  id:'d9', num:9, color:'#222', date:'Mon · May 25',
+  name:'Departure Day ✈️🏠', sub:'3:30am Alarm · 3:45am Taxi · 6:45am Flight NAP → Toronto',
+  emoji:'✈️',
+  bookingAlert:[
+    'Airport taxi pre-booked? Driver name + number saved in phone?',
+    'Alarm set for 3:30am?'
+  ],
+  sections:[
+    {label:'Final Checklist Before Sleep', items:[
+      {time:'Night',title:'✅ Bags Packed and at the Door',sub:'Everything packed the night before. No morning scrambling.',chips:['must']},
+      {time:'Night',title:'✅ Taxi Driver Name + Number Saved in Phone',sub:'Pre-booked driver confirmed. Name and number saved. Not an app — a real person.',chips:['must']},
+      {time:'Night',title:'✅ Alarm Set for 3:30am',sub:'Set now. Double-set if needed. The flight does not wait.',chips:['must']},
+      {time:'Night',title:'✅ Phone + All Cameras Charging',sub:'Full charge overnight. You\'ll want photos of the journey home.',chips:[]},
+      {time:'Night',title:'✅ Passports Out, Not in a Bag',sub:'In a jacket pocket or on the table. Not buried in luggage.',chips:['must']},
+    ]},
+    {label:'Departure Sequence', items:[
+      {time:'03:30',title:'⏰ Alarm · Wake Up · Dress · Grab Bags',sub:'Everything was packed last night. That\'s the entry. Out the door.',chips:['must']},
+      {time:'03:45',title:'🚕 Pre-booked Taxi → Naples Capodichino (NAP)',sub:'~15–20 min at this hour. Arrive ~4:05am. Adequate buffer for 6:45am flight.',chips:['must']},
+      {time:'06:45',title:'✈️ Depart Naples · NAP → Toronto',sub:'Nine days. Three towns. One coast that bites deep. Home.',chips:['must']},
+    ]}
+  ]
+}
+];
+
+const KEY = 'amalfi_v14_checks';
+
+function loadState(){
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+  catch(e){ return {}; }
+}
+function saveState(s){ localStorage.setItem(KEY, JSON.stringify(s)); }
+
+function getItemId(dayId, si, ii){ return `${dayId}_${si}_${ii}`; }
+
+function countDay(dayId, day){
+  const state = loadState();
+  let total=0, done=0;
+  day.sections.forEach((sec,si)=>{
+    sec.items.forEach((item,ii)=>{
+      total++;
+      if(state[getItemId(dayId,si,ii)]) done++;
+    });
+  });
+  return {total,done};
+}
+
+function countAll(){
+  const state = loadState();
+  let total=0, done=0;
+  DAYS.forEach(day=>{
+    day.sections.forEach((sec,si)=>{
+      sec.items.forEach((item,ii)=>{
+        total++;
+        if(state[getItemId(day.id,si,ii)]) done++;
+      });
+    });
+  });
+  return {total,done};
+}
+
+function updateOverall(){
+  const {total,done} = countAll();
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('overallFill').style.width = pct+'%';
+  document.getElementById('overallPct').textContent = pct>8 ? pct+'%' : '';
+  document.getElementById('overallCount').textContent = `${done} of ${total} complete`;
+  document.getElementById('floatNum').textContent = pct+'%';
+  document.getElementById('floatSub').textContent = `${done}/${total} items`;
+}
+
+function updateDayProgress(day){
+  const {total,done} = countDay(day.id, day);
+  const pct = total ? Math.round(done/total*100) : 0;
+  const frac = document.getElementById(`frac_${day.id}`);
+  const fill = document.getElementById(`fill_${day.id}`);
+  const banner = document.getElementById(`banner_${day.id}`);
+  if(frac) frac.textContent = `${done}/${total}`;
+  if(fill){ fill.style.width=pct+'%'; fill.style.background=day.color; }
+  if(banner){
+    if(done===total && total>0){ banner.classList.add('show'); banner.textContent=`🎉 Day ${day.num} Complete! All ${total} items done!`; }
+    else{ banner.classList.remove('show'); }
+  }
+}
+
+function toggle(dayId, si, ii, day){
+  const state = loadState();
+  const id = getItemId(dayId,si,ii);
+  state[id] = !state[id];
+  saveState(state);
+  const el = document.getElementById(`item_${id}`);
+  if(el){
+    el.classList.toggle('done', !!state[id]);
+  }
+  updateDayProgress(day);
+  updateOverall();
+}
+
+function chipHtml(chips){
+  const map = {
+    veg:'<span class="ci-chip chip-veg">🌿 VEG</span>',
+    warn:'<span class="ci-chip chip-warn">⚠️ Declare VEG</span>',
+    must:'<span class="ci-chip chip-must">★ Must Do</span>',
+    book:'<span class="ci-chip chip-book">📋 Pre-book</span>',
+    photo:'<span class="ci-chip chip-photo">📸 Photo</span>',
+    baby:'<span class="ci-chip chip-baby">👶 Baby Note</span>',
+  };
+  if(!chips||!chips.length) return '';
+  return `<div class="ci-chips">${chips.map(c=>map[c]||'').join('')}</div>`;
+}
+
+function render(){
+  const state = loadState();
+  const container = document.getElementById('mainContent');
+  container.innerHTML = '';
+
+  DAYS.forEach(day=>{
+    const {total,done} = countDay(day.id, day);
+    const pct = total ? Math.round(done/total*100) : 0;
+    const isComplete = done===total && total>0;
+
+    let sectionsHtml = '';
+    day.sections.forEach((sec,si)=>{
+      let itemsHtml = '';
+      sec.items.forEach((item,ii)=>{
+        const id = getItemId(day.id,si,ii);
+        const isDone = !!state[id];
+        itemsHtml += `
+          <div class="check-item${isDone?' done':''}" id="item_${id}" onclick="toggle('${day.id}',${si},${ii},DAYS[${DAYS.indexOf(day)}])">
+            <div class="ci-time">${item.time}</div>
+            <div class="checkmark">
+              <svg width="12" height="10" viewBox="0 0 12 10">
+                <polyline points="1,5 4.5,9 11,1" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="ci-body">
+              <div class="ci-title">${item.title}</div>
+              <div class="ci-sub">${item.sub}</div>
+              ${chipHtml(item.chips)}
+            </div>
+            <span class="burst">✨</span>
+          </div>`;
+      });
+      sectionsHtml += `
+        <div class="check-section">${sec.label}</div>
+        ${itemsHtml}`;
+    });
+
+    let bookingHtml = '';
+    if(day.bookingAlert && day.bookingAlert.length){
+      const items = day.bookingAlert.map(b=>`<div class="bc-item">${b}</div>`).join('');
+      bookingHtml = `<div class="booking-card"><div class="bc-title">📋 Booking & Prep Reminders</div>${items}</div>`;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.id = `card_${day.id}`;
+    card.innerHTML = `
+      <div class="day-header">
+        <div class="day-badge" style="background:${day.color};">
+          <div class="day-num">${day.num}</div>
+          <div class="day-lbl">${day.date}</div>
+        </div>
+        <div class="day-info">
+          <div class="day-name">${day.name}</div>
+          <div class="day-sub">${day.sub}</div>
+        </div>
+        <div class="day-prog">
+          <div class="dp-frac" id="frac_${day.id}">${done}/${total}</div>
+          <div class="dp-bar"><div class="dp-fill" id="fill_${day.id}" style="width:${pct}%;background:${day.color};"></div></div>
+          <button class="collapse-btn" onclick="event.stopPropagation();toggleBody('${day.id}')">▲ Hide</button>
+        </div>
+      </div>
+      <div class="day-body" id="body_${day.id}">
+        <div style="height:8px;"></div>
+        ${bookingHtml}
+        <div class="checklist">${sectionsHtml}</div>
+        <div class="day-complete${isComplete?' show':''}" id="banner_${day.id}">🎉 Day ${day.num} Complete! All ${total} items done!</div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  updateOverall();
+}
+
+function toggleBody(dayId){
+  const body = document.getElementById(`body_${dayId}`);
+  const btn = body.previousElementSibling.querySelector('.collapse-btn');
+  if(body.style.display==='none'){
+    body.style.display='';
+    if(btn) btn.textContent='▲ Hide';
+  } else {
+    body.style.display='none';
+    if(btn) btn.textContent='▼ Show';
+  }
+}
+
+function confirmReset(){
+  if(confirm('Reset all checkboxes? This cannot be undone.')){
+    localStorage.removeItem(KEY);
+    render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>

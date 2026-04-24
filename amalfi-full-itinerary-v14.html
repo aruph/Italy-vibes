@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalfi Coast · May 17–25, 2026 · v14 Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EDE2;--surface:#FDFAF4;--ink:#1A1208;--mid:#4A4030;--dim:#8A7D68;
+  --rule:#D8CDB8;--terra:#C05522;--sage:#3B6640;--gold:#A07018;--navy:#1B3D58;
+  --plum:#4E2D6A;--warn:#B81818;--dark:#130E06;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px;}
+@media(min-width:640px){.wrap{padding:0 40px;}}
+.section{padding:52px 0 0;}
+.hr{border:none;border-top:1px solid var(--rule);margin:52px 0 0;}
+
+/* TYPOGRAPHY */
+.display{font-family:'Cormorant Garamond',serif;font-size:clamp(50px,9vw,92px);font-weight:400;line-height:0.9;letter-spacing:-2px;}
+.display em{font-style:italic;color:var(--dim);}
+.sec-label{font-size:8.5px;letter-spacing:5px;text-transform:uppercase;font-weight:600;color:var(--terra);display:block;margin-bottom:8px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;line-height:1.15;margin-bottom:24px;}
+
+/* MASTHEAD */
+.masthead{padding:56px 0 40px;border-bottom:2px solid var(--ink);}
+.masthead-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:28px;}
+.trip-kicker{font-size:9px;letter-spacing:5px;text-transform:uppercase;font-weight:600;color:var(--terra);display:block;margin-bottom:12px;}
+.meta-block{text-align:right;}
+.meta-row{font-size:11.5px;color:var(--dim);line-height:1.85;}
+.meta-row strong{color:var(--ink);font-weight:500;}
+.route-bar{background:var(--ink);color:var(--bg);padding:13px 20px;font-size:11px;letter-spacing:1.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.route-bar .arr{color:var(--terra);}
+.route-bar .note{color:rgba(243,237,226,.3);font-size:10px;margin-left:auto;}
+
+/* INTRO */
+.intro{background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--terra);padding:28px 30px;}
+.intro-pull{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--terra);display:block;margin-bottom:16px;line-height:1.4;}
+.intro p{font-size:13px;line-height:1.85;color:var(--mid);margin-bottom:11px;}
+.intro p:last-child{margin-bottom:0;}
+.intro strong{color:var(--ink);font-weight:500;}
+.intro a{color:var(--terra);text-decoration:underline;}
+
+/* COMPARE TABLE */
+.compare-section-head{font-size:8.5px;letter-spacing:4px;text-transform:uppercase;font-weight:700;padding:8px 14px;margin-bottom:1px;}
+.removed-head{background:#FEF0EE;color:var(--warn);}
+.updated-head{background:#EEF4EE;color:var(--sage);}
+.added-head{background:#EEF2F8;color:var(--navy);}
+.compare-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px;}
+.compare-table td{padding:8px 13px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.6;color:var(--mid);}
+.compare-table td:first-child{font-weight:500;color:var(--ink);width:34%;border-right:1px solid var(--rule);}
+.compare-table tr:nth-child(even) td{background:rgba(248,245,238,.5);}
+.compare-table tr:last-child td{border-bottom:none;}
+
+/* GLOSSARY */
+.glossary-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0;}
+@media(max-width:520px){.glossary-grid{grid-template-columns:1fr;}}
+.gloss-item{background:var(--surface);padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;}
+.gloss-word{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--terra);font-weight:600;white-space:nowrap;}
+.gloss-def{font-size:12px;color:var(--mid);line-height:1.5;}
+
+/* BOOKING ALERT */
+.booking-alert{background:#FEF5F5;border:1px solid #F0CBCB;border-left:4px solid var(--warn);padding:16px 20px;margin:28px 0;}
+.booking-alert-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:var(--warn);margin-bottom:10px;display:block;}
+.bal-row{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:12.5px;color:var(--mid);margin-bottom:7px;align-items:start;}
+.bal-row:last-child{margin-bottom:0;}
+.bal-row strong{color:var(--ink);font-weight:500;}
+.pill{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:2px 8px;white-space:nowrap;display:inline-block;}
+.p-overdue{background:#FEE8E8;color:var(--warn);}
+.p-today{background:#FEF4E0;color:var(--gold);}
+.p-confirm{background:#F2EEF8;color:var(--plum);}
+.p-booked{background:#E5EEF5;color:var(--navy);}
+.p-soon{background:#EBF3EC;color:var(--sage);}
+
+/* SIX THINGS */
+.byr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:24px 0;}
+@media(max-width:620px){.byr-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:380px){.byr-grid{grid-template-columns:1fr;}}
+.byr-card{background:var(--surface);padding:18px 20px;}
+.byr-num{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--rule);line-height:1;margin-bottom:8px;}
+.byr-title{font-weight:600;font-size:12.5px;margin-bottom:5px;line-height:1.35;}
+.byr-body{font-size:12px;line-height:1.75;color:var(--mid);}
+
+/* TAGS */
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;}
+.tag{font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:2px 9px;border:1px solid currentColor;}
+.tag-terra{color:var(--terra);}.tag-sage{color:var(--sage);}.tag-navy{color:var(--navy);}
+.tag-plum{color:var(--plum);}.tag-mid{color:var(--mid);}.tag-gold{color:var(--gold);}
+
+/* INLINE LABELS */
+.ldo{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--sage);margin-right:4px;}
+.ldont{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--warn);margin-right:4px;}
+.lgem{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--plum);margin-right:4px;}
+.lphoto{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--navy);margin-right:4px;}
+.lmust{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--terra);margin-right:4px;}
+.lveg{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--sage);margin-right:4px;}
+.lbaby{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--plum);margin-right:4px;}
+
+/* DAY CARDS */
+.days{margin:24px 0;}
+.day{background:var(--surface);border:1px solid var(--rule);margin-bottom:3px;border-left:4px solid var(--terra);}
+.day.sage-b{border-left-color:var(--sage);}.day.navy-b{border-left-color:var(--navy);}
+.day.plum-b{border-left-color:var(--plum);}.day.gold-b{border-left-color:var(--gold);}
+.day.dark-b{border-left-color:var(--ink);}
+.day-head{display:grid;grid-template-columns:78px 1fr;border-bottom:1px solid var(--rule);}
+@media(max-width:400px){.day-head{grid-template-columns:60px 1fr;}}
+.day-num{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 8px;background:var(--ink);color:var(--bg);}
+.day-num.terra{background:var(--terra);}.day-num.sage{background:var(--sage);}
+.day-num.navy{background:var(--navy);}.day-num.plum{background:var(--plum);}
+.day-num.gold{background:var(--gold);}.day-num.brown{background:#7A4808;}
+.dn-mon{font-size:7px;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:1px;}
+.dn-date{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1;}
+.dn-dow{font-size:7px;letter-spacing:1.5px;text-transform:uppercase;opacity:.4;margin-top:1px;}
+.day-meta{padding:13px 18px;}
+.day-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;line-height:1.25;margin-bottom:3px;}
+.day-sub{font-size:11.5px;color:var(--dim);line-height:1.5;}
+.day-body{padding:18px 20px;}
+
+/* CALLOUTS */
+.callout{border:1px solid var(--rule);border-left:3px solid var(--terra);padding:12px 16px;margin-bottom:12px;font-size:12.5px;line-height:1.7;color:var(--mid);}
+.callout.sage{border-left-color:var(--sage);}
+.callout.warn{border:1px solid #F5CCCC;border-left:3px solid var(--warn);background:#FFF8F8;}
+.callout.dark{background:var(--dark);border:none;border-left:3px solid var(--terra);color:rgba(243,237,226,.82);padding:18px 20px;}
+.callout.dark strong{color:var(--terra);}
+.cl{font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--terra);display:block;margin-bottom:5px;}
+.callout.sage .cl{color:var(--sage);}
+.callout strong{color:var(--ink);font-weight:500;}
+
+/* DIRECTIONS */
+.directions{background:#F0EDE6;border:1px solid var(--rule);border-left:3px solid var(--gold);padding:12px 16px;margin-bottom:14px;font-size:12px;}
+.dl{font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:8px;display:block;}
+.dr{display:grid;grid-template-columns:20px 1fr;gap:8px;margin-bottom:6px;align-items:start;color:var(--mid);}
+.dr:last-child{margin-bottom:0;}
+.dr-icon{font-size:12px;padding-top:1px;}
+.dr strong{color:var(--ink);font-weight:500;display:block;font-size:12px;}
+.dr span{font-size:11.5px;color:var(--dim);}
+.dr a{color:var(--terra);}
+
+/* GREENBAR */
+.gb{background:#EBF3EC;border:1px solid #C0D8C0;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:var(--sage);line-height:1.65;}
+.gb strong{color:#244A2A;}
+
+/* TIMELINE */
+.tl{list-style:none;}
+.tl-item{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule);}
+.tl-item:last-child{border-bottom:none;padding-bottom:0;}
+@media(max-width:420px){.tl-item{grid-template-columns:44px 1fr;gap:10px;}}
+.tl-time{font-size:10px;letter-spacing:1px;color:var(--dim);font-weight:500;padding-top:2px;white-space:nowrap;}
+.tl-title{font-weight:600;font-size:13px;margin-bottom:3px;line-height:1.3;color:var(--ink);}
+.tl-desc{font-size:12px;line-height:1.75;color:var(--mid);}
+
+/* TRACK SPLIT (Day 7) */
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+@media(max-width:560px){.track-grid{grid-template-columns:1fr;}}
+.track-card{border:1px solid var(--rule);}
+.track-head{padding:9px 14px;font-size:8.5px;letter-spacing:3px;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--rule);}
+.track-head.baby{background:#F3EEF8;color:var(--plum);}
+.track-head.hike{background:#EBF3EC;color:var(--sage);}
+.track-body{padding:13px;}
+.track-step{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:11.5px;color:var(--mid);}
+.track-step:last-child{border-bottom:none;padding-bottom:0;}
+.track-time{color:var(--dim);font-size:10px;padding-top:1px;}
+.track-step strong{color:var(--ink);font-weight:500;}
+
+/* CHARTER SECTION */
+.charter{background:var(--dark);padding:44px 36px;margin:52px 0 0;}
+@media(max-width:580px){.charter{padding:32px 22px;}}
+.charter-eye{font-size:8.5px;letter-spacing:5px;text-transform:uppercase;font-weight:600;color:var(--terra);display:block;margin-bottom:10px;}
+.charter-h{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,5vw,42px);font-weight:400;color:var(--bg);line-height:1.1;margin-bottom:6px;}
+.charter-sub{font-size:13px;color:rgba(243,237,226,.45);margin-bottom:32px;line-height:1.6;}
+.charter-math{background:rgba(192,85,34,.12);border:1px solid rgba(192,85,34,.3);padding:14px 18px;margin-bottom:26px;}
+.cm-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:12.5px;color:rgba(243,237,226,.75);border-bottom:1px solid rgba(192,85,34,.15);}
+.cm-row:last-child{border-bottom:none;}
+.cm-hi{color:var(--terra);font-weight:600;}
+.charter-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+@media(max-width:540px){.charter-grid{grid-template-columns:1fr;}}
+.charter-reason{border:1px solid rgba(243,237,226,.1);padding:16px 18px;}
+.charter-rnum{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--terra);opacity:.6;line-height:1;margin-bottom:7px;}
+.charter-rtitle{font-weight:600;font-size:13px;color:var(--bg);margin-bottom:5px;line-height:1.3;}
+.charter-rbody{font-size:12px;color:rgba(243,237,226,.55);line-height:1.7;}
+.charter-cta{background:var(--terra);padding:14px 18px;color:var(--bg);font-size:12.5px;line-height:1.7;}
+.charter-cta strong{font-weight:600;}
+.charter-includes{border:1px solid rgba(243,237,226,.1);padding:14px 18px;margin-bottom:14px;font-size:12px;color:rgba(243,237,226,.6);line-height:1.9;}
+.charter-includes strong{color:rgba(243,237,226,.9);font-weight:500;display:block;margin-bottom:4px;}
+
+/* EAT GUIDE */
+.eat-head{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--dim);margin:20px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule);}
+.eat-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:start;}
+.eat-row:last-child{border-bottom:none;}
+.eat-name{font-weight:500;font-size:13px;color:var(--ink);}
+.eat-detail{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.5;}
+.eat-meta{text-align:right;}
+.eat-loc{font-size:10px;color:var(--terra);white-space:nowrap;}
+.eat-veg{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--sage);display:block;margin-top:2px;}
+.eat-veg-note{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--gold);display:block;margin-top:2px;}
+
+/* GELATO */
+.gelato-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0;}
+@media(max-width:580px){.gelato-grid{grid-template-columns:1fr 1fr;}}
+.gc{background:var(--surface);padding:14px 15px;}
+.g-city{font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:#8B1A4A;margin-bottom:4px;}
+.g-name{font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:4px;line-height:1.2;}
+.g-detail{font-size:11.5px;line-height:1.6;color:var(--mid);}
+.g-detail strong{color:var(--ink);font-weight:500;}
+
+/* ACCOMMODATION */
+.bnb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0;}
+@media(max-width:640px){.bnb-grid{grid-template-columns:1fr;}}
+.bnb-card{background:var(--surface);}
+.bnb-header{padding:9px 14px;font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--rule);background:var(--bg);}
+.bnb-header.terra{color:var(--terra);}.bnb-header.sage{color:var(--sage);}.bnb-header.mid{color:var(--mid);}
+.bnb-body{padding:13px 14px;}
+.bnb-name{font-family:'Cormorant Garamond',serif;font-size:17px;margin-bottom:2px;}
+.bnb-sub{font-size:11px;color:var(--dim);margin-bottom:9px;}
+.bnb-checks{list-style:none;font-size:12px;color:var(--mid);}
+.bnb-checks li{padding-left:15px;position:relative;margin-bottom:3px;line-height:1.5;}
+.bnb-checks li::before{content:'→';position:absolute;left:0;color:var(--terra);font-size:10px;top:2px;}
+.bnb-checks li strong{color:var(--ink);font-weight:500;}
+.bnb-link{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--terra);text-decoration:underline;font-weight:600;}
+
+/* BOOKING TABLE */
+.book-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0;}
+.book-table{width:100%;min-width:540px;border-collapse:collapse;font-size:12.5px;}
+.book-table th{background:var(--ink);color:var(--bg);padding:9px 13px;text-align:left;font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:500;}
+.book-table td{padding:9px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--mid);}
+.book-table td:first-child{white-space:nowrap;}
+.book-table td strong{color:var(--ink);font-weight:500;}
+.book-table tr:nth-child(even) td{background:rgba(248,245,238,.5);}
+.book-table tr:last-child td{border-bottom:none;}
+.book-table a{color:var(--terra);text-decoration:underline;}
+
+/* PHOTO + AVOID */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0;}
+@media(max-width:500px){.photo-grid{grid-template-columns:1fr 1fr;}}
+.ps{background:var(--surface);padding:13px 15px;}
+.ps-num{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--rule);line-height:1;margin-bottom:4px;}
+.ps-name{font-weight:600;font-size:12px;margin-bottom:3px;}
+.ps-tip{font-size:11px;color:var(--dim);line-height:1.6;}
+.ps-tip strong{color:var(--navy);}
+.avoid-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0;}
+@media(max-width:460px){.avoid-grid{grid-template-columns:1fr;}}
+.avoid-card{background:var(--surface);border-left:3px solid #D44030;padding:12px 14px;}
+.avoid-title{font-weight:600;font-size:12.5px;color:var(--warn);margin-bottom:3px;}
+.avoid-body{font-size:12px;color:var(--mid);line-height:1.6;}
+
+/* FOOTER */
+footer{border-top:2px solid var(--ink);margin-top:60px;padding:22px 0 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--dim);}
+footer strong{color:var(--ink);font-weight:500;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-top">
+    <div>
+      <span class="trip-kicker">Amalfi Coast · Group Trip · May 2026</span>
+      <div class="display">The Coast<br><em>Field Guide</em></div>
+    </div>
+    <div class="meta-block">
+      <div class="meta-row">Version <strong>v14 · April 2026</strong></div>
+      <div class="meta-row">Depart YYZ <strong>May 16 (overnight)</strong></div>
+      <div class="meta-row">Land Naples <strong>May 17 · 10:45am</strong></div>
+      <div class="meta-row">Fly home <strong>May 25 · 6:45am NAP</strong></div>
+      <div class="meta-row">Group <strong>5 adults · 1 infant</strong></div>
+    </div>
+  </div>
+  <div class="route-bar">
+    <span>Naples Airport</span><span class="arr">→</span>
+    <span><strong>Positano</strong> Rosa Sul Mare · 3 nights</span><span class="arr">→</span>
+    <span><strong>Atrani</strong> Francesca House · 4 nights</span><span class="arr">→</span>
+    <span><strong>Naples</strong> Duomo District · 2 nights</span><span class="arr">→</span>
+    <span>Naples Airport</span>
+    <span class="note">One direction · Never backtrack</span>
+  </div>
+</div>
+
+<!-- OPENING INTRO -->
+<div class="section">
+  <div class="intro">
+    <span class="intro-pull">Eight people. Nine days. One coast that will rearrange your sense of what beautiful means.</span>
+    <p>This guide was built around two realities that most Amalfi itineraries completely ignore: <strong>half this group doesn't eat meat, and there is a baby coming.</strong> Every restaurant below has been verified for vegetarian viability — and where you must declare it at booking (Fattoria La Tagliata, we're looking at you), it's flagged in capital letters. The good news: the Amalfi Coast is naturally pasta and seafood-first. At Lo Scoglio in Nerano, the star dish — <em>pasta alle zucchine di Nerano</em> (zucchini, provolone, butter, basil — the recipe every chef on the coast has tried to copy) — is completely vegetarian and is arguably the finest single plate of the entire trip. At Da Michele in Naples, the <em>marinara</em> (tomato, garlic, zero cheese) is technically vegan. The coast takes care of its own.</p>
+    <p>The infant changes three things: no stroller in Positano (bring a front carrier — Positano is stairs on stairs), one key decision on Day 7, and a permanent wildcard at every restaurant — which Italy handles by immediately fussing over the baby and producing unsolicited biscuits. <strong>On May 23rd, the group splits by choice:</strong> parents with the infant take a direct taxi from Atrani to Naples (~2.5 hours, leave 8am), receive the pre-sent luggage at the Naples Airbnb, and start exploring the city at a relaxed pace. The hikers descend from Nocelle to Praiano (2 hours, dramatic ridge and sea views), eat pizza at Che Bontà, swim at Marina di Praia cove, and take the afternoon ferry to Naples. Both tracks reunite at the Airbnb by 5:30pm. Nobody misses a thing — the parents just take the smarter route.</p>
+    <p><strong>Italian words you'll see throughout, always translated:</strong> <em>Aperitivo</em> = pre-dinner drinks ritual (5–7pm, non-negotiable in Italy) · <em>Trattoria</em> = casual family restaurant, no ceremony · <em>Sfogliatella</em> = shell-shaped ricotta pastry, eat warm · <em>Granita di caffè</em> = coffee ice granita, not a drink and not dessert — a category of its own · <em>Cono</em> = gelato cone (always cone, never cup) · <em>Sentiero</em> = trail · <em>Piazza</em> = town square · <em>Duomo</em> = cathedral · <em>SITA bus</em> = regional bus network connecting all Amalfi Coast towns · <em>Gozzo</em> = the traditional wooden boat you'll be on for the entire private charter day.</p>
+    <p>Every direction is measured from your actual front door. Three homes anchor the trip: <strong>Rosa Sul Mare, Positano</strong> <a href="https://maps.app.goo.gl/LZ28dGQFsfL1WhUa7?g_st=iw" target="_blank">↗ Open in Maps</a> · <strong>Francesca House, Atrani</strong> <a href="https://maps.app.goo.gl/2nYDNtkEUJ8Q4inh8?g_st=iw" target="_blank">↗ Open in Maps</a> · <strong>Naples Airbnb, Duomo District</strong> <a href="https://maps.app.goo.gl/Vo3SQvikjKQoAsaH8?g_st=iw" target="_blank">↗ Open in Maps</a>. Walk times are conservative and include a baby in a carrier.</p>
+  </div>
+</div>
+
+<!-- V12 → V14 COMPARISON -->
+<div class="section">
+  <span class="sec-label">What Changed and Why</span>
+  <div class="sec-title">v12 → v14 <em>at a glance</em></div>
+
+  <div class="compare-section-head removed-head">✕ Removed from v12 — and why it was right</div>
+  <table class="compare-table">
+    <tr><td>Interactive SVG map</td><td>Decorative only. No practical navigation value. No link to Google Maps. Gone.</td></tr>
+    <tr><td>Roman Villa + Church (Day 1)</td><td>You flew overnight. Adding archaeology to jet lag on arrival day was wrong. Day 1 is now light by design.</td></tr>
+    <tr><td>Da Adolfo / Laurito Beach (Day 2)</td><td>Day 2 needed breathing room. Removing a full beach expedition gives the group a proper rest morning before Fornillo afternoon.</td></tr>
+    <tr><td>Franco's Bar on Day 2 (repeat)</td><td>You did it on Day 1. Paying €25/drink twice at the same bar in two nights is unnecessary.</td></tr>
+    <tr><td>Valle delle Ferriere hike (Day 4)</td><td>A serious hike on move-in day is the wrong energy. Path of Lemons replaces it perfectly — gentle, fragrant, and unique to May.</td></tr>
+    <tr><td>Full Path of Gods 7.8km (Day 7)</td><td>7.8km ridge from 7:30am with an infant is not a good idea. The Nocelle → Praiano descent (2h) gives the same visual drama at half the cost.</td></tr>
+    <tr><td>Villa San Michele, Capri (Day 3)</td><td>Removed for pacing. Monte Solaro + Gardens of Augustus is already a full, satisfying Capri day.</td></tr>
+    <tr><td>Rossellinis ⭐ Michelin (Day 5)</td><td>You decided to support local restaurants. Cumpa' Cosimo since 1929 is categorically the better choice for the group anyway.</td></tr>
+    <tr><td>La Caravella ⭐ Michelin (Day 7 dinner)</td><td>Same decision. After a day of hiking and transit, you want honest food and atmosphere, not a performance.</td></tr>
+    <tr><td>Naples as a half-day afterthought</td><td>Naples deserved real time. Option B adds a full second day. Now it's a proper send-off, not a rushed exit.</td></tr>
+  </table>
+
+  <div class="compare-section-head updated-head">↑ Updated from v12 — meaningfully improved</div>
+  <table class="compare-table">
+    <tr><td>Naples (Days 8–9)</td><td><strong>Was:</strong> Arrive May 24, half a day, pizza, sleep. <strong>Now (Option B):</strong> Luggage sent ahead May 23 morning. Hikers arrive May 23 evening via ferry. Full May 24 for Cappella Sansevero, Spaccanapoli properly, Parco Virgiliano sunset.</td></tr>
+    <tr><td>Day 7 hike route</td><td><strong>Was:</strong> Bomerano → Nocelle (7.8km, 7:30am bus, 3.5h). <strong>Now:</strong> Taxi to Nocelle → descend to Praiano (2h), Che Bontà pizza, Marina di Praia cove swim, afternoon ferry to Naples.</td></tr>
+    <tr><td>Day 5 Ravello dinner</td><td><strong>Was:</strong> Rossellinis, Michelin, €€€€. <strong>Now:</strong> Cumpa' Cosimo, Via Roma 44, family-run since 1929, handmade trofie pasta, fully vegetarian-friendly, a quarter of the price.</td></tr>
+    <tr><td>Day 7 dinner</td><td><strong>Was:</strong> La Caravella, Michelin. <strong>Now:</strong> Marina Grande, Amalfi waterfront — honest, atmospheric, fish boats 50m away, correct after a hike.</td></tr>
+    <tr><td>Private charter (Day 6)</td><td><strong>Was:</strong> Generic note. <strong>Now:</strong> Lucibello confirmed, full price breakdown, SUMMER2026 promo code (10% off), Amalfi departure request, Grotta stop request, vegetarian confirmation noted.</td></tr>
+    <tr><td>Vegetarian guidance</td><td><strong>Was:</strong> Not addressed anywhere. <strong>Now:</strong> 🌿 VEG status on every restaurant; specific notes where declaration at booking is required.</td></tr>
+  </table>
+
+  <div class="compare-section-head added-head">+ New in v14</div>
+  <table class="compare-table">
+    <tr><td>Path of Lemons (Day 4)</td><td>Sentiero dei Limoni — gentle walk through lemon terraces above Amalfi. In May: blossoms, fragrance, colour. Perfect pacing for move-in afternoon.</td></tr>
+    <tr><td>Infant split-track (Day 7)</td><td>Parents + infant: direct taxi Atrani → Naples. Hikers: Nocelle descent → Praiano → ferry to Naples. Both groups reunite 5:30pm.</td></tr>
+    <tr><td>Marina di Praia, Praiano (Day 7)</td><td>Tiny cove beach, 5 min from Che Bontà. Crystal water, fishing boats, zero tourists. Natural post-hike swim before the Naples ferry.</td></tr>
+    <tr><td>Ravello Cathedral, Duomo di Ravello (Day 5)</td><td>Free, 15 min, on the same piazza as Bar Calce. Bronze doors from 1179. You're already there — walk in.</td></tr>
+    <tr><td>Chiesa dell'Annunziata, Ravello (Day 5)</td><td>The famous twin domes + stone pine photograph. Visible from Villa Rufolo gardens — no detour, just know to look.</td></tr>
+    <tr><td>Cappella Sansevero, Naples (Day 8)</td><td>Cristo Velato (Veiled Christ) — one of the most technically extraordinary sculptures in existence. Pre-book online, ~€8pp.</td></tr>
+    <tr><td>Parco Virgiliano sunset, Naples (Day 8)</td><td>270° panoramic view: Capri + Vesuvius + full Bay of Naples. Best Naples sunset. 20-min taxi from centro storico.</td></tr>
+    <tr><td>Custom leather sandals (Day 2)</td><td>Uniquely Positano artisan experience. 20–30 min, made to measure on the spot. Via dei Mulini shops.</td></tr>
+    <tr><td>Luggage porter note (Day 4 checkout)</td><td>~€10–15/bag at Positano pier. Practical for a group with full luggage and an infant.</td></tr>
+    <tr><td>Italian glossary</td><td>All Italian terms used in the guide, translated and contextualised.</td></tr>
+    <tr><td>Step-by-step directions</td><td>Every day has exact walking routes, minutes, and modes of transport from your Airbnb front door.</td></tr>
+    <tr><td>Vegetarian + infant flags throughout</td><td>🌿 VEG and 👶 INFANT labels on every relevant entry.</td></tr>
+  </table>
+</div>
+
+<!-- GLOSSARY -->
+<div class="section">
+  <span class="sec-label">Italian at a Glance</span>
+  <div class="sec-title">Words You'll Encounter Every Day</div>
+  <div class="glossary-grid">
+    <div class="gloss-item"><span class="gloss-word">Aperitivo</span><span class="gloss-def">Pre-dinner drinks ritual, 5–7pm. Campari spritz, Aperol, or negroni. Not optional in Italy.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Trattoria</span><span class="gloss-def">Casual family restaurant. No ceremony, no theatre. The best food happens here.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Sfogliatella</span><span class="gloss-def">Shell-shaped pastry filled with ricotta and citrus. Eat warm, standing at the bar.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Granita di caffè</span><span class="gloss-def">Coffee ice granita. Not a drink. Not dessert. Order at Bar Calce in Ravello.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Cono</span><span class="gloss-def">Gelato cone. Always order a cone (cono), never a cup (coppa). This is non-negotiable.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Sentiero</span><span class="gloss-def">Walking trail. Sentiero degli Dei = Path of the Gods. Sentiero dei Limoni = Path of Lemons.</span></div>
+    <div class="gloss-item"><span class="gloss-word">SITA bus</span><span class="gloss-def">Regional buses connecting all Amalfi Coast towns. ~€1.30 per journey. Reliable.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Gozzo</span><span class="gloss-def">Traditional wooden fishing boat. What you'll be aboard for the entire Day 6 charter.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Piazza</span><span class="gloss-def">Town square — the social centre of every Italian town. Piazzetta = small square.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Duomo</span><span class="gloss-def">Cathedral. You visit: Amalfi (Day 4), Ravello (Day 5), Naples area (Days 8–9).</span></div>
+    <div class="gloss-item"><span class="gloss-word">Delizia al limone</span><span class="gloss-def">Lemon delight — sponge dome filled with lemon cream. Signature Amalfi dessert.</span></div>
+    <div class="gloss-item"><span class="gloss-word">Cornetto</span><span class="gloss-def">Italian croissant — softer than French. Eaten at the bar for breakfast with espresso.</span></div>
+  </div>
+</div>
+
+<!-- BOOKING STATUS -->
+<div class="section">
+  <span class="sec-label">Action Required · As of April 19, 2026</span>
+  <div class="sec-title">Booking Status</div>
+  <div class="booking-alert">
+    <span class="booking-alert-title">🚨 Requires Immediate Action — Some Items Are Overdue</span>
+    <div class="bal-row"><span class="pill p-overdue">OVERDUE</span><span><strong>Lucibello Private Charter — May 22.</strong> Deadline was April 12. Call NOW: +39 089 875326 · WhatsApp: +39 366 752 9243 · info@lucibello.it. Use promo code <strong>SUMMER2026</strong> for 10% off (valid until Jul 31). Total with discount: €810 (~€162pp). Request: (1) departure from Amalfi, not Positano, (2) 20-min stop at Grotta dello Smeraldo on return.</span></div>
+    <div class="bal-row"><span class="pill p-overdue">OVERDUE</span><span><strong>Lo Scoglio, Nerano — May 22 lunch.</strong> Phone only: +39 081 808 1026. Mention vegetarian members. Coordinate arrival time with Lucibello once charter is confirmed.</span></div>
+    <div class="bal-row"><span class="pill p-today">TODAY</span><span><strong>Cumpa' Cosimo, Ravello — May 21 dinner.</strong> Call: +39 089 857156. Via Roma 44, Ravello. Mention vegetarian members. Book for 7:30–8pm.</span></div>
+    <div class="bal-row"><span class="pill p-today">TODAY</span><span><strong>Fattoria La Tagliata — May 18 dinner.</strong> fattorialatagliata.it. Confirm group pickup (5 adults + infant). <strong>Declare vegetarian members explicitly — they must swap the meat course at booking time.</strong></span></div>
+    <div class="bal-row"><span class="pill p-today">TODAY</span><span><strong>Marina Grande, Amalfi — May 23 dinner.</strong> Call or email for a group table of 5 adults + infant. Vegetarian pasta available.</span></div>
+    <div class="bal-row"><span class="pill p-today">TODAY</span><span><strong>Rosa Sul Mare, Positano — May 17–20.</strong> airbnb.ca. Confirm: 5 adults + infant crib, stair count to street, A/C.</span></div>
+    <div class="bal-row"><span class="pill p-today">TODAY</span><span><strong>Francesca House, Atrani — May 20–23.</strong> francescahouse.it. Confirm sleeping layout 5 adults + infant. <strong>CRITICAL: request early checkout May 23 morning (Option B — one day earlier than originally planned).</strong></span></div>
+    <div class="bal-row"><span class="pill p-today">TODAY</span><span><strong>Naples Airbnb — May 23–25 (2 nights).</strong> airbnb.ca, Duomo district. <strong>Check-in must be May 23 (not May 24) for Option B.</strong> Quiet over views, elevator preferred. Confirm host can hold luggage delivery arriving May 23 morning before you check in.</span></div>
+    <div class="bal-row"><span class="pill p-confirm">CONFIRM</span><span><strong>Luggage Transfer — May 23, Atrani → Naples.</strong> Arrange private driver: pick up all bags from Francesca House at 8am May 23, deliver to Naples Airbnb host. ~€80–120 total. Ask Francesca House host for a recommended driver.</span></div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--sage);padding:13px 17px;margin-bottom:10px;font-size:12.5px;color:var(--mid);">
+    <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--sage);margin-bottom:6px;">✅ Already Booked</div>
+    <strong style="color:var(--ink);font-weight:500;">Private transfer: Naples Capodichino Airport (NAP) → Rosa Sul Mare, Positano</strong> — May 17. Driver meets you at arrivals. ~1.5–2 hours. Nothing else required for Day 1 transport.
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:12px 14px;font-size:12px;color:var(--mid);">
+      <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:5px;">Before May 14</div>
+      Da Adolfo opening (May 18): call +39 089 875022 to confirm they're open.
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:12px 14px;font-size:12px;color:var(--mid);">
+      <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:5px;">On Arrival</div>
+      Call Da Maria when you arrive in Atrani (Day 4). Pre-book 3:45am airport taxi when you check into Naples Airbnb.
+    </div>
+  </div>
+</div>
+
+<!-- SIX THINGS -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Before You Start Reading</span>
+  <div class="sec-title">Six Things That Matter</div>
+  <div class="byr-grid">
+    <div class="byr-card"><div class="byr-num">01</div><div class="byr-title">May is correct, not lucky.</div><div class="byr-body">July has 40,000 tourists/day on the SS163. May is 20–30% of that. Every trail, table and photo frame is cleaner. The coast is measurably more yours.</div></div>
+    <div class="byr-card"><div class="byr-num">02</div><div class="byr-title">Atrani is the upgrade, not the compromise.</div><div class="byr-body">Most tourists never sleep in Atrani. You live 100m from its beach for 5 nights. Italy's smallest municipality, 900 residents, zero souvenir shops. Ten minutes to Amalfi through a tunnel.</div></div>
+    <div class="byr-card"><div class="byr-num">03</div><div class="byr-title">Front carrier. No stroller.</div><div class="byr-body">Positano is stairs on stairs. The carrier is the only practical tool from Day 1. Italians will stop every 20 minutes to admire the baby. Plan for this.</div></div>
+    <div class="byr-card"><div class="byr-num">04</div><div class="byr-title">Vegetarians eat very well.</div><div class="byr-body">Every restaurant has been verified. The coast is pasta-first. The star dish at Lo Scoglio is vegetarian. Both Naples pizzas work for vegetarians. Nobody in this group draws the short straw.</div></div>
+    <div class="byr-card"><div class="byr-num">05</div><div class="byr-title">Use the timings loosely.</div><div class="byr-body">If the wine is good and the cliff is beautiful at 4pm when you were meant to leave at 3pm — that is the correct choice. This guide tells you what's possible, not what's mandatory.</div></div>
+    <div class="byr-card"><div class="byr-num">06</div><div class="byr-title">When lost: find water. Walk toward it.</div><div class="byr-body">You are on a coast. It slopes one direction. Every lane and staircase leads somewhere beautiful. Getting lost here is not a problem. It is the method.</div></div>
+  </div>
+</div>
+
+<!-- ITINERARY BEGINS -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Day by Day · May 17–25, 2026</span>
+  <div class="sec-title">The Plan</div>
+  <div style="background:var(--surface);border:1px solid var(--rule);padding:13px 18px;margin-bottom:3px;font-size:12px;">
+    <div style="font-size:8px;letter-spacing:4px;text-transform:uppercase;font-weight:600;color:var(--dim);margin-bottom:10px;">How to Read These Day Cards</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
+      <span class="tag tag-terra">Transfer</span><span class="tag tag-sage">Hike / Walk</span><span class="tag tag-navy">Boat / Sea</span><span class="tag tag-plum">Culture</span><span class="tag tag-gold">Signature Meal</span><span class="tag tag-mid">Base Night</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:12px;color:var(--mid);margin-bottom:8px;">
+      <div><span class="ldo">DO</span>Recommended action</div><div><span class="ldont">AVOID</span>Common mistake to skip</div>
+      <div><span class="lgem">GEM</span>What most tourists miss</div><div><span class="lphoto">PHOTO</span>Best shot + angle tip</div>
+      <div><span class="lveg">🌿 VEG</span>Vegetarian-confirmed</div><div><span class="lbaby">👶 INFANT</span>Baby-specific note</div>
+    </div>
+    <div style="font-size:11.5px;color:var(--dim);border-top:1px solid var(--rule);padding-top:8px;line-height:1.65;">
+      <strong style="color:var(--ink);font-weight:500;">Dinner time:</strong> 8:30pm throughout. This is Italy. It's correct. You'll be hungry by then. &nbsp;·&nbsp; <strong style="color:var(--ink);font-weight:500;">Gelato rule:</strong> One per day minimum. Non-negotiable.
+    </div>
+  </div>
+<div class="days">
+
+<!-- ─── DAY 1 · MAY 17 · ARRIVAL ─── -->
+<div class="day">
+<div class="day-head">
+  <div class="day-num terra"><span class="dn-mon">May</span><span class="dn-date">17</span><span class="dn-dow">Sun</span></div>
+  <div class="day-meta">
+    <div class="day-title">Arrival — Naples Capodichino → Positano by Private Transfer</div>
+    <div class="day-sub">Travel day. Land, transfer direct to Positano, check in, settle. Light and deliberate.</div>
+    <div class="tags"><span class="tag tag-terra">Arrival Day</span><span class="tag tag-terra">Private Transfer ✅ Booked</span><span class="tag tag-mid">Rosa Sul Mare · 3 nights</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="callout dark">
+    <div class="cl">The arrival you've been picturing</div>
+    You've been flying since May 16 evening. Your neck is stiff, your eyes are dry. None of it matters when the car crests the hill and Positano appears below you for the first time — pastel houses falling straight down a limestone cliff to the sea. <strong>Wind down the window. Put the phone away for five minutes. Take this one in properly.</strong>
+  </div>
+  <div class="directions">
+    <span class="dl">🏠 From NAP Airport → Rosa Sul Mare, Positano · BOOKED</span>
+    <div class="dr"><span class="dr-icon">✈</span><div><strong>Arrivals Hall → Private Driver</strong><span>Your driver meets you at Naples Capodichino (NAP) arrivals hall with a name sign. Allow 45–60 min from landing to car door (customs + bags). Route: A3 Autostrada del Sole south → Castellammare di Stabia exit → coastal/mountain road to Positano. Duration: ~1.5–2 hours depending on traffic. Driver takes bags directly to your door at Rosa Sul Mare.</span></div></div>
+    <div class="dr"><span class="dr-icon">🏠</span><div><strong>Rosa Sul Mare — Location + Key Distances</strong><span>Mid-village, Via dei Mulini area. <a href="https://maps.app.goo.gl/LZ28dGQFsfL1WhUa7?g_st=iw" target="_blank">↗ Open in Maps</a> · Pier (Spiaggia Grande): 5 min walk downhill · Via Cristoforo Colombo viewpoint: 4 min walk uphill · Franco's Bar at Le Sirenuse: 3 min walk uphill.</span></div></div>
+  </div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">10:45</div><div><div class="tl-title">Land Naples Capodichino (NAP)</div><div class="tl-desc">Clear customs, collect bags, meet your driver in arrivals hall. Do not rush — the driver is waiting for you. The transfer is booked and paid.</div></div></li>
+    <li class="tl-item"><div class="tl-time">~13:30</div><div><div class="tl-title">Arrive Rosa Sul Mare · Check In · 3 Nights Begin</div><div class="tl-desc">Drop bags. Step onto the terrace. Take 15 minutes to do absolutely nothing except look at Positano before unpacking. You're here 3 nights. There is no rush.</div></div></li>
+    <li class="tl-item"><div class="tl-time">14:30</div><div><div class="tl-title">Light Brunch · Casa e Bottega or Airbnb</div><div class="tl-desc">If eating out: Casa e Bottega on Via dei Mulini (3 min downhill from Rosa Sul Mare) — fresh juice, espresso, pastries. <span class="lveg">🌿 VEG</span> Fully vegetarian-friendly. Or eat at the Airbnb and rest. You flew overnight. Don't feel obliged to do anything today.</div></div></li>
+    <li class="tl-item"><div class="tl-time">16:00</div><div><div class="tl-title">Via Cristoforo Colombo Viewpoint · Best Landscape Shot in Positano</div><div class="tl-desc">From Rosa Sul Mare: walk uphill/west on Via Cristoforo Colombo, ~4 min. GPS: <strong>40.628000, 14.489583</strong>. Full Positano hillside + Spiaggia Grande + sea all in one frame. This is the postcard shot. 30–45 min here. Then 2 min walk to Franco's Bar for the 6pm opening. <span class="lphoto">PHOTO</span> Shoot facing south-west in afternoon light — the houses catch warm gold from 5pm onward.</div></div></li>
+    <li class="tl-item"><div class="tl-time">17:55</div><div><div class="tl-title">Walk to Franco's Bar at Le Sirenuse · 2 min from viewpoint</div><div class="tl-desc">From the viewpoint, continue west along Via Cristoforo Colombo 2 min. Or from Rosa Sul Mare direct: 3 min uphill. <span class="lmust">ARRIVE AT 6PM SHARP</span> For 5 adults you need to be there at opening to secure terrace tables together. Late arrival = no terrace = the whole point is lost.</div></div></li>
+    <li class="tl-item"><div class="tl-time">18:00</div><div><div class="tl-title">Sunset Aperitivo · Franco's Bar at Le Sirenuse</div><div class="tl-desc">Le Sirenuse hotel bar — Positano's finest. Cost: €18–25 per drink. Go once. It's worth it once. The terrace view of Positano at golden hour is exactly what everyone imagines when they imagine Italy. <span class="lphoto">PHOTO</span> Sit the outermost row, shoot back toward the dome and stacked houses. Stay ~90 min, walk toward dinner.</div></div></li>
+    <li class="tl-item"><div class="tl-time">20:30</div><div><div class="tl-title">Dinner · Saraceno d'Oro · Walk-In OK</div><div class="tl-desc">From Franco's Bar: walk back toward Spiaggia Grande, ~8 min. Beloved local institution. Honest prices for Positano, pasta alle vongole (pasta with clams), fresh grilled fish. Walk-in fine in May. <span class="lveg">🌿 VEG</span> Good pasta options and salads available. <span class="ldont">AVOID</span> The restaurants right on the tourist pier — Saraceno is one street back and materially better.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 2 · MAY 18 · POSITANO ─── -->
+<div class="day sage-b">
+<div class="day-head">
+  <div class="day-num sage"><span class="dn-mon">May</span><span class="dn-date">18</span><span class="dn-dow">Mon</span></div>
+  <div class="day-meta">
+    <div class="day-title">Positano Full Day — Late Start · Boutiques · Fornillo Beach · Fattoria La Tagliata</div>
+    <div class="day-sub">Late morning, local shopping, proper beach afternoon, hilltop farm dinner with views over the Li Galli Islands.</div>
+    <div class="tags"><span class="tag tag-navy">Beach Afternoon</span><span class="tag tag-gold">Fattoria Dinner ✅ Book</span><span class="tag tag-mid">Rosa Sul Mare</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="gb"><strong>Push everything to 10:30am.</strong> You flew in yesterday and had a late dinner. Italy doesn't rush mornings — and neither should you. This is your only truly free morning on the trip. Use it.</div>
+  <div class="directions">
+    <span class="dl">🏠 From Rosa Sul Mare · Key Distances Today</span>
+    <div class="dr"><span class="dr-icon">☕</span><div><strong>Casa e Bottega (brunch)</strong><span>3 min downhill on Via dei Mulini</span></div></div>
+    <div class="dr"><span class="dr-icon">🛍</span><div><strong>Boutiques (Via dei Mulini)</strong><span>Start GPS: 40.6278, 14.4856 — walk downhill. Upper parallel lane (quieter): GPS 40.6283, 14.4861</span></div></div>
+    <div class="dr"><span class="dr-icon">🏖</span><div><strong>Fornillo Beach (Spiaggia del Fornillo)</strong><span>Rosa Sul Mare → Spiaggia Grande (5 min downhill) → turn LEFT facing the sea → cliff path west 8 min. Total: ~13 min walk. Path is cut into the cliff, manageable in carrier, no stroller.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚐</span><div><strong>Fattoria La Tagliata pickup</strong><span>They collect you — confirm exact meeting point when booking (typically near Spiaggia Grande pier area)</span></div></div>
+  </div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">10:30</div><div><div class="tl-title">Brunch · Casa e Bottega · Via dei Mulini</div><div class="tl-desc">Fresh juice, espresso, pastries. <span class="lveg">🌿 VEG</span> Excellent for everyone. 3 min downhill from Rosa Sul Mare. Eat slowly. You have nothing structured until 1:30pm.</div></div></li>
+    <li class="tl-item"><div class="tl-time">11:30</div><div><div class="tl-title">Positano Boutiques · Via dei Mulini + Upper Parallel Lane</div><div class="tl-desc">Three things worth your attention: <span class="lgem">GEM</span><strong>Hand-painted ceramics</strong> (genuine local tradition — authentic Amalfi craft, not mass-produced); <strong>local limoncello</strong> from producers on Via dei Mulini (made from Sfusato Amalfitano lemons off the terraces you can see — incomparably different from the airport version); <strong>custom leather sandals</strong> (20–30 min, artisan shops on Via dei Mulini, they measure your foot and make them while you wait — uniquely Positano, nowhere else on the coast does this). <span class="ldont">AVOID</span> Via dei Mulini itself after 11am for walking — use the upper parallel lane (GPS 40.6283, 14.4861) for breathing room.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:30</div><div><div class="tl-title">Walk to Fornillo Beach · Spiaggia del Fornillo</div><div class="tl-desc">Down to Spiaggia Grande (5 min) → turn LEFT facing the sea → cliff path west for 8 min. The path is carved into the cliff face with sea views the whole way. Sunbed rental at Fornillo: ~€10 each. <span class="lbaby">👶 INFANT</span> Cliff path OK in carrier. No stroller — path is too narrow. <span class="ldont">AVOID</span> Spiaggia Grande sunbeds: €30–40 each, crowded shoulder-to-shoulder by 11am. Fornillo is quieter, cheaper, equally beautiful, more local. Same water.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:45</div><div><div class="tl-title">Afternoon at Fornillo · Stay as Long as You Want</div><div class="tl-desc">May water: 18–20°C — cool but swimmable. Nobody has to swim — the beach and cliff setting is the experience. <span class="lphoto">PHOTO</span> Stand at the water's edge and shoot back toward the restaurant terraces stacked above. This angle exists nowhere else in Positano. The afternoon is yours.</div></div></li>
+    <li class="tl-item"><div class="tl-time">17:00</div><div><div class="tl-title">Return to Rosa Sul Mare · Freshen Up</div><div class="tl-desc">Cliff path back to Spiaggia Grande (8 min) → up to Rosa Sul Mare (5 min). Change out of swimwear. The Fattoria pickup is coming around 7pm — confirm exact time when you book.</div></div></li>
+    <li class="tl-item"><div class="tl-time">~19:00</div><div><div class="tl-title">Fattoria La Tagliata Pickup</div><div class="tl-desc">They collect the group from the confirmed meeting point. <span class="lmust">CONFIRM WHEN BOOKING:</span> Exact pickup location, time, and whether they can accommodate an infant car seat in their vehicle.</div></div></li>
+    <li class="tl-item"><div class="tl-time">19:30</div><div><div class="tl-title">Dinner · Fattoria La Tagliata · Hilltop Family Farm</div><div class="tl-desc">A hilltop farm above Positano. Fixed 4-course feast: bruschetta → handmade pasta → main → dessert. Unlimited house wine poured from the farm's own barrels. Panoramic terrace looking over Positano and the Li Galli Islands as the sun sets. This is not dinner — it's an evening. <span class="lveg">🌿 VEG — CRITICAL:</span> You MUST declare vegetarian members when booking. They will replace the meat course with extra handmade pasta and local vegetables. If you forget to declare, you're stuck on the night. Call ahead: fattorialatagliata.it. <span class="lphoto">PHOTO</span> Terrace at golden hour: shoot toward the Li Galli Islands on the horizon — tiny silhouettes where Nureyev once lived. Late return to Rosa Sul Mare by their vehicle.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 3 · MAY 19 · CAPRI ─── -->
+<div class="day navy-b">
+<div class="day-head">
+  <div class="day-num navy"><span class="dn-mon">May</span><span class="dn-date">19</span><span class="dn-dow">Tue</span></div>
+  <div class="day-meta">
+    <div class="day-title">Capri Day Trip — La Piazzetta · Anacapri · Monte Solaro (589m) · Gardens of Augustus</div>
+    <div class="day-sub">Self-guided. Public ferry + funicular + bus = maximum flexibility. The chairlift no one skips twice.</div>
+    <div class="tags"><span class="tag tag-navy">Full Day Ferry Trip</span><span class="tag tag-plum">Monte Solaro 589m</span><span class="tag tag-gold">Buonocore Gelato ⭐ Best of Trip</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="callout dark">
+    <div class="cl">Why DIY, not a guided tour</div>
+    A guided tour locks your entire group into fixed timing. With an infant, you need the flexibility to rest, feed, or simply slow down without holding anyone up. Capri's public transport — ferry, funicular, local bus — is straightforward and gives total control. Save the guided tour budget for the private charter on Day 6. It will serve you far better there.
+  </div>
+  <div class="directions">
+    <span class="dl">🏠 From Rosa Sul Mare → Capri and Back · Full Directions</span>
+    <div class="dr"><span class="dr-icon">🚶</span><div><strong>Rosa Sul Mare → Positano Pier</strong><span>5 min downhill on Via dei Mulini → follow signs to Spiaggia Grande pier. Buy ferry tickets (biglietteria) at the pier window. No advance booking needed Positano → Capri in May.</span></div></div>
+    <div class="dr"><span class="dr-icon">⛴</span><div><strong>Positano → Capri (Marina Grande)</strong><span>Ferry, ~60 min, ~€20–25pp each way. Depart 9:30am. Sit RIGHT side going to Capri — Faraglioni rock arches come into view on approach. Capri ferry operators: Alilauro, NLG, SNAV.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚡</span><div><strong>Marina Grande → Capri Town (La Piazzetta)</strong><span>Funicolare (funicular railway): €2pp each way, 5 min, runs continuously. <span class="lbaby">👶 INFANT</span> Elevator alternative if funicular is tight — ask port staff at Marina Grande.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚌</span><div><strong>Capri Town → Anacapri</strong><span>Bus from near La Piazzetta: €2pp, 10 min, single-lane cliff road (genuinely dramatic — hold on). Anacapri is higher, cooler, less crowded, more local. The Monte Solaro chairlift is here.</span></div></div>
+    <div class="dr"><span class="dr-icon">⛴</span><div><strong>Return: Capri → Positano</strong><span>Last ferries from Capri ~6:30pm in May — confirm on the day. Buy return tickets at Marina Grande kiosk. Sit LEFT side returning west — coast opens ahead with Positano in the distance, evening light on limestone.</span></div></div>
+  </div>
+  <div class="gb"><strong>Brunch before leaving.</strong> You have a 9:30am ferry. No time for a café this morning — eat at the Airbnb or grab something at the pier before boarding.</div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">09:00</div><div><div class="tl-title">Leave Rosa Sul Mare → Positano Pier · 5 min walk</div><div class="tl-desc">Walk downhill. Buy tickets at the pier window. Arrive with 10 minutes to spare before departure.</div></div></li>
+    <li class="tl-item"><div class="tl-time">09:30</div><div><div class="tl-title">Ferry Departs Positano → Capri (~60 min, ~€20–25pp)</div><div class="tl-desc"><span class="lphoto">PHOTO</span> RIGHT side of the boat approaching Capri: the Faraglioni (three limestone arches rising from the sea) appear as you round the headland. Also look back at Positano as you pull away — the whole town visible at once. This shot disappears in 5 minutes. Don't miss it.</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:30</div><div><div class="tl-title">Arrive Marina Grande · Funicular to Capri Town · €2pp</div><div class="tl-desc">Funicular: 5 min, runs continuously. <span class="lbaby">👶 INFANT</span> If the funicular queue is long or the carriage too tight, elevator alternative at Marina Grande — ask port staff. Arrive in Capri Town at La Piazzetta (Piazza Umberto I — Capri's famous central square).</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:45</div><div><div class="tl-title">La Piazzetta · Bar Tiberio · Coffee</div><div class="tl-desc">Capri's famous central square. Espresso and cornetto. Tourist prices — you're paying for the theatre. <span class="ldont">AVOID</span> More than 30–40 min here. The piazza is the lobby, not the destination. <span class="lphoto">PHOTO</span> From the side of the square looking through the archway toward the bell tower — the less obvious shot that isn't everyone else's straight-on version.</div></div></li>
+    <li class="tl-item"><div class="tl-time">11:30</div><div><div class="tl-title">Bus to Anacapri · €2 · 10 min</div><div class="tl-desc">Bus stop near La Piazzetta. The road to Anacapri is a single-lane cliff road — genuinely exciting if you're by the window. Anacapri is higher altitude, less crowded, more genuinely local than Capri Town. The chairlift base is right in the village.</div></div></li>
+    <li class="tl-item"><div class="tl-time">11:45</div><div><div class="tl-title">Seggiovia Monte Solaro · Chairlift to 589m · Anacapri</div><div class="tl-desc"><span class="lmust">DO NOT SKIP THIS</span> The chairlift base is in Anacapri village — follow signs from the bus stop, 2 min walk. Single-seat open chairlift: 12 min up, 30 min at the summit, 12 min down. Cost: €13pp return. Opens ~9am, last run ~5pm in May. <span class="lbaby">👶 INFANT</span> Must ride on a parent's lap. Confirm with the operator at the base before purchasing. If not permitted, one parent stays in Anacapri and meets the group after — Anacapri is pleasant to explore on foot. At the summit 589m: Positano visible east, Vesuvius north, the Faraglioni below, the entire Gulf of Naples and Gulf of Salerno simultaneously. On clear May days, Sardinia on the horizon. This is the highest point on the island. <span class="lphoto">PHOTO</span> Face east from the summit — Amalfi Coast from Capri. Face north — Vesuvius above Naples. Allow a full 30 minutes at the top.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:00</div><div><div class="tl-title">🍦 Gelateria Buonocore · Best Gelato of the Entire Trip</div><div class="tl-desc"><span class="lmust">NON-NEGOTIABLE</span> Walk from Anacapri toward Capri Town — Buonocore is near La Piazzetta. They hand-roll warm sugar cones to order. <strong>Order: stracciatella + toasted almond in a warm cone.</strong> The warmth of the cone against the cold gelato is entirely the point — a different experience from any other gelato on the coast. Open from 9am until late. <span class="lveg">🌿 VEG</span> All flavours. <span class="ldont">SKIP</span> Every other gelato place on the island. This one is categorically different.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:30</div><div><div class="tl-title">Bus Back to Capri Town · €2</div><div class="tl-desc">Return bus Anacapri → Capri Town, 10 min. Buy return ticket at the Anacapri bus stop kiosk before boarding.</div></div></li>
+    <li class="tl-item"><div class="tl-time">14:00</div><div><div class="tl-title">Giardini di Augusto (Gardens of Augustus) + Via Krupp</div><div class="tl-desc">Free entry. Cliff-edge terraced gardens looking DOWN at the Faraglioni from above — a completely different angle from the ferry approach. Via Krupp: the famous zigzag path cut into the cliff toward the sea (occasionally closed for rock safety — check on arrival). If open, walk the first few switchbacks for the view. <span class="lphoto">PHOTO</span> Faraglioni framed by Mediterranean pines from the garden terrace — the classic Capri landscape shot seen in every travel magazine. <span class="lbaby">👶 INFANT</span> Gardens are mostly paved and accessible in carrier.</div></div></li>
+    <li class="tl-item"><div class="tl-time">15:00</div><div><div class="tl-title">Certosa di San Giacomo Lane · Free</div><div class="tl-desc">The lane behind La Piazzetta toward the 14th-century monastery. Quieter than the main square, genuinely local. Free to look into the courtyard. 15 min. Optional — skip if the group needs to rest before the ferry.</div></div></li>
+    <li class="tl-item"><div class="tl-time">15:30</div><div><div class="tl-title">Funicular Down → Marina Grande · Buy Return Ferry Tickets</div><div class="tl-desc">Funicular down: €2. Allow time for queues in late afternoon. Buy return ferry tickets at the Marina Grande kiosk before boarding. Check the evening timetable and target the 16:30–17:00 ferry back.</div></div></li>
+    <li class="tl-item"><div class="tl-time">16:30</div><div><div class="tl-title">Ferry Departs Capri → Positano (~60 min)</div><div class="tl-desc"><span class="lphoto">PHOTO</span> LEFT side of the boat returning. The coast opens ahead, Positano visible in the distance, evening light on the limestone. Arrive Positano ~5:30pm.</div></div></li>
+    <li class="tl-item"><div class="tl-time">17:30</div><div><div class="tl-title">Back at Rosa Sul Mare · 2 Hours to Rest Before Dinner</div><div class="tl-desc">You've been on your feet since 9am. Freshen up, rest, change. Dinner is at 8:30pm — 2 hours is enough.</div></div></li>
+    <li class="tl-item"><div class="tl-time">20:30</div><div><div class="tl-title">Dinner · Il Tridente (Hotel Poseidon) or Saraceno d'Oro</div><div class="tl-desc">Il Tridente: panoramic terrace, Via Pasitea — reserve ahead. ~15 min walk from Rosa Sul Mare along Via Pasitea uphill. Saraceno d'Oro: walk-in OK, honest prices, good pasta. <span class="lveg">🌿 VEG</span> Both have pasta options without meat. If the group is too tired for the walk to Il Tridente, Saraceno d'Oro is 8 min and needs no reservation.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 4 · MAY 20 · THE MOVE ─── -->
+<div class="day">
+<div class="day-head">
+  <div class="day-num terra"><span class="dn-mon">May</span><span class="dn-date">20</span><span class="dn-dow">Wed</span></div>
+  <div class="day-meta">
+    <div class="day-title">The One Move — Positano → Atrani · Path of Lemons · Amalfi Cathedral · Dinner Home</div>
+    <div class="day-sub">Check out. One 40-min ferry east. Drop bags. Walk lemon terraces. Cathedral cloister. Your Atrani neighbourhood begins.</div>
+    <div class="tags"><span class="tag tag-terra">Move Day</span><span class="tag tag-sage">Path of Lemons 🍋</span><span class="tag tag-plum">Amalfi Cathedral</span><span class="tag tag-mid">Francesca House · 4 nights</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="callout warn"><div class="cl">Pack the night before — not the morning of</div>Checkout from Rosa Sul Mare by 10am. With luggage, the pier walk is 5 min downhill. Consider a luggage porter at the Positano pier: ~€10–15 per bag. They carry your bags down to the ferry deck and load them. Worth every cent with an infant.</div>
+  <div class="directions">
+    <span class="dl">🏠 From Positano Pier → Francesca House, Atrani · Full Route</span>
+    <div class="dr"><span class="dr-icon">⛴</span><div><strong>Positano → Amalfi Ferry</strong><span>Buy tickets at Positano pier window. ~40 min, ~€12–15pp. Depart ~10:30am. <span class="lphoto">PHOTO</span> Look back at Positano immediately as you pull away — whole town visible at once, impossible from the waterfront. This is your farewell shot.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚶</span><div><strong>Amalfi Pier → Francesca House, Atrani · 12 min total</strong><span>Step off ferry at Amalfi pier → walk east along the Lungomare (seafront road) 3 min → enter the Galleria Amalfitana (pedestrian tunnel, lit, flat, luggage-friendly) on your RIGHT → tunnel walk 3–4 min → emerge into Atrani → short walk to Francesca House. <a href="https://maps.app.goo.gl/2nYDNtkEUJ8Q4inh8?g_st=iw" target="_blank">↗ Open Atrani in Maps</a></span></div></div>
+    <div class="dr"><span class="dr-icon">🔑</span><div><strong>The tunnel is your lifeline for 4 nights</strong><span>Every day: Francesca House → tunnel (10 min, flat, lit) → Amalfi town. Everything routes through it. It takes exactly the same time every time.</span></div></div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--terra);padding:12px 16px;margin-bottom:12px;font-size:12px;color:var(--mid);">
+    <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:8px;">🏠 From Francesca House — Your Daily Walk Times</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <div><strong style="color:var(--ink);font-weight:500;">Amalfi Cathedral piazza</strong><br><span style="color:var(--dim);">Tunnel 10 min + 2 min = <em>12 min</em></span></div>
+      <div><strong style="color:var(--ink);font-weight:500;">Porto di Amalfi (boat charter)</strong><br><span style="color:var(--dim);">Tunnel 10 min + 2 min = <em>12 min</em></span></div>
+      <div><strong style="color:var(--ink);font-weight:500;">SITA bus stop (Piazza Flavio Gioia)</strong><br><span style="color:var(--dim);">Tunnel 10 min + 1 min = <em>11 min</em></span></div>
+      <div><strong style="color:var(--ink);font-weight:500;">Atrani beach</strong><br><span style="color:var(--dim);">Front door to sand = <em>2 min</em></span></div>
+      <div><strong style="color:var(--ink);font-weight:500;">Trattoria Da Maria</strong><br><span style="color:var(--dim);">Down the lane from Francesca House = <em>2 min</em></span></div>
+      <div><strong style="color:var(--ink);font-weight:500;">Le Arcate (beach restaurant)</strong><br><span style="color:var(--dim);">Toward the beach = <em>2 min</em></span></div>
+    </div>
+  </div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">10:00</div><div><div class="tl-title">Check Out Rosa Sul Mare · Walk to Pier with Luggage</div><div class="tl-desc">5 min downhill. Roller bags work fine on the paved path to the pier. Heavy bags: porter service ~€10–15/bag. Buy ferry tickets at the pier window (biglietteria).</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:30</div><div><div class="tl-title">Ferry Departs Positano → Amalfi (~40 min, ~€12–15pp)</div><div class="tl-desc"><span class="lphoto">PHOTO</span> Look back at Positano immediately as you depart — the whole town in one frame. Shot window: first 5 minutes only. After that the headland blocks the view.</div></div></li>
+    <li class="tl-item"><div class="tl-time">11:15</div><div><div class="tl-title">Arrive Amalfi → Tunnel Walk → Drop Bags at Francesca House · 12 min</div><div class="tl-desc">Lungomare east → enter tunnel on right → emerge in Atrani → Francesca House. Drop bags, change shoes, orient yourselves to your new home for 4 nights.</div></div></li>
+    <li class="tl-item"><div class="tl-time">12:00</div><div><div class="tl-title">Brunch · Pasticceria Pansa · Piazza del Duomo, Amalfi</div><div class="tl-desc">Back through tunnel (10 min) → Pansa is directly on the Cathedral square. Order: sfogliatella (shell-shaped ricotta pastry, eat warm standing at the bar) + espresso. This is your first Amalfi moment — the Cathedral staircase above you. <span class="lveg">🌿 VEG</span> All pastries vegetarian.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:00</div><div><div class="tl-title">Path of Lemons · Sentiero dei Limoni</div><div class="tl-desc"><span class="lmust">PERFECT FOR MAY</span> Trailhead: 5 min walk uphill from the Cathedral via Via Annunziatella. A gentle walk (90 min–2 hours) through working lemon terraces above Amalfi. In May: blossoms finishing, small fruits forming, the fragrance reaches you before you see the trees. Gentle gradient — this is a stroll through farmland, not a hike. Returns to Amalfi town. <span class="lbaby">👶 INFANT</span> Front carrier works well; some uneven stone sections, no stroller. <span class="lgem">GEM</span> You can see and smell exactly why Amalfi lemons (Sfusato Amalfitano) are famous — grown on these terraces above you. The limoncello you bought in Positano came from trees like these.</div></div></li>
+    <li class="tl-item"><div class="tl-time">15:00</div><div><div class="tl-title">Amalfi Cathedral · Chiostro del Paradiso (Paradise Cloister)</div><div class="tl-desc">Entry ~€3–5pp. 120 interlocking marble arches, ancient stone sarcophagi, afternoon light filtering from 3–5:30pm in May. Allow 45–60 min. <span class="ldont">SKIP</span> The crypt if anyone is tired — the cloister (Chiostro del Paradiso) is the thing. <span class="lphoto">PHOTO</span> From the far corner of the cloister, shoot the arches in receding perspective with afternoon light creating long shadows on the stone floor.</div></div></li>
+    <li class="tl-item"><div class="tl-time">16:30</div><div><div class="tl-title">Walk Back to Atrani · Explore Your New Neighbourhood</div><div class="tl-desc">Back through tunnel (10 min) → you're in Atrani. <span class="lgem">YOUR NEIGHBOURHOOD</span> Italy's smallest municipality: 0.12 km², ~900 residents. No coach groups. No souvenir shops. A perfect small piazza (Piazza Umberto I), the medieval church of Santa Maria Maddalena, fishing boats 100m from Francesca House. Walk every passageway. Find the small hidden piazzas above the beach. <span class="lphoto">PHOTO</span> Walk to the water's edge at Atrani beach, turn around and shoot back toward the town: pastel buildings rising above a tiny beach — one of the most beautiful village photographs on the entire coast. Almost nobody takes it. <span class="lmust">FACT</span> When locals ask where you're staying and you say Atrani, watch their reaction. They'll be impressed.</div></div></li>
+    <li class="tl-item"><div class="tl-time">20:00</div><div><div class="tl-title">Call Trattoria Da Maria · Book Tonight's Table</div><div class="tl-desc">2 min walk from Francesca House. Call on arrival in Atrani to confirm a table for 8:30pm. Ask what's fresh today when you arrive.</div></div></li>
+    <li class="tl-item"><div class="tl-time">20:30</div><div><div class="tl-title">Dinner · Trattoria Da Maria · Atrani · 2 min from Francesca House</div><div class="tl-desc">Zero tourists. Local family cooking. Order whatever they say is fresh — don't look at a menu, just ask. Fresh pasta, grilled fish or vegetables, house wine from an unlabelled bottle. This is not a hidden gem for you — it's where you eat when you're home. <span class="lveg">🌿 VEG</span> Fresh pasta and local vegetable dishes always available. Cash preferred. Walk home: 2 min. This is the correct first night in Atrani.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 5 · MAY 21 · RAVELLO ─── -->
+<div class="day plum-b">
+<div class="day-head">
+  <div class="day-num plum"><span class="dn-mon">May</span><span class="dn-date">21</span><span class="dn-dow">Thu</span></div>
+  <div class="day-meta">
+    <div class="day-title">Ravello Day Trip — Cathedral · Villa Rufolo · Villa Cimbrone · Cumpa' Cosimo</div>
+    <div class="day-sub">SITA bus up the mountain. The finest views on the entire Amalfi Coast. A family trattoria that has been feeding Ravello since 1929.</div>
+    <div class="tags"><span class="tag tag-plum">Ravello Day Trip</span><span class="tag tag-plum">Terrace of Infinity ⭐</span><span class="tag tag-gold">Cumpa' Cosimo · 1929</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="directions">
+    <span class="dl">🏠 From Francesca House → Ravello → Return</span>
+    <div class="dr"><span class="dr-icon">🚶</span><div><strong>Francesca House → SITA bus stop</strong><span>Tunnel to Amalfi (10 min) → waterfront left to Piazza Flavio Gioia → SITA stop on the piazza. Total: 11 min from front door.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚌</span><div><strong>SITA bus: Amalfi → Ravello</strong><span>From Piazza Flavio Gioia. Journey: 30 min, ~€1.30pp. Runs every ~60–90 min. Target 9:15–9:30am bus. Check sitasudtrasporti.it for exact times when you arrive in Atrani on Day 4.</span></div></div>
+    <div class="dr"><span class="dr-icon">🗺</span><div><strong>In Ravello: Villa Rufolo → lunch → Villa Cimbrone</strong><span>Villa Rufolo: directly on Piazza del Duomo. Villa Cimbrone: 10 min walk from the piazza following brown signs — some stairs.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚌</span><div><strong>Return: Ravello → Amalfi → Atrani</strong><span>SITA bus or taxi (~€15) to Amalfi → tunnel walk (10 min) to Francesca House. Check last bus time on arrival. Taxi is safer for a late dinner return.</span></div></div>
+  </div>
+  <div class="gb"><strong>Eat before leaving.</strong> The bus departs ~9:15am — no time for a café this morning. Eat at the Airbnb.</div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">09:00</div><div><div class="tl-title">Leave Francesca House → SITA Bus to Ravello</div><div class="tl-desc">Tunnel to Amalfi (10 min) → Piazza Flavio Gioia (1 min) → bus stop. Target the 9:30am bus or nearest available.</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:00</div><div><div class="tl-title">Arrive Ravello · Piazza del Duomo · Bar Calce</div><div class="tl-desc"><span class="lmust">ORDER THE GRANITA</span> Bar Calce, near Piazza del Duomo. Granita di caffè (coffee ice granita) — not gelato. This is the finest thing in Bar Calce's repertoire. Sit on the piazza. Drink slowly. Ravello is 350m above sea level — noticeably cooler, quieter, and more serene than the coast. Opens 8am. ~€3pp. <span class="lveg">🌿 VEG</span> Yes.</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:15</div><div><div class="tl-title">Duomo di Ravello (Ravello Cathedral / Santa Maria Assunta) · FREE · 15 min</div><div class="tl-desc"><span class="lgem">FREE — DO NOT SKIP</span> Right on Piazza del Duomo — you're already there. Bronze doors cast by Barisano da Trani in 1179. Extraordinary 12th-century mosaic pulpit inside. Free entry. 15 minutes. The kind of detail that quietly stays with you long after the trip.</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:35</div><div><div class="tl-title">Villa Rufolo · Entry on Piazza del Duomo · €8pp</div><div class="tl-desc">Opens 9am. Built by the Rufolo dynasty in the 13th century. Richard Wagner composed parts of Parsifal here in 1880. Inside: manicured gardens, towers, spring flowers at their May peak. <span class="lgem">GEM</span> From the belvedere (viewpoint terrace): look for the <strong>Chiesa dell'Annunziata</strong> (Church of the Annunciation) — twin domes + the famous Italian stone pine + sea below. This is one of the most published photographs in Ravello. Climb the Torre Maggiore (main tower) for the best elevated view in town. <span class="lphoto">PHOTO</span> The twin domes + pine + sea = the signature Ravello shot. Allow 75–90 min. <span class="lbaby">👶 INFANT</span> Gardens mostly accessible in carrier; some uneven stone surfaces.</div></div></li>
+    <li class="tl-item"><div class="tl-time">12:10</div><div><div class="tl-title">Light Lunch · Ristorante Garden or Local Trattoria</div><div class="tl-desc">Ristorante Garden: Via Boccaccio 4, Ravello — terrace view, local pasta. One plate of pasta + Falanghina (local Campanian white wine) is the correct Ravello lunch. Don't over-eat — Cumpa' Cosimo is tonight. <span class="lveg">🌿 VEG</span> Pasta available everywhere in Ravello.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:30</div><div><div class="tl-title">Villa Cimbrone · Terrazza dell'Infinito (Terrace of Infinity) · €7pp</div><div class="tl-desc"><span class="lmust">THE FINEST VIEWPOINT IN ALL OF ITALY</span> From Piazza del Duomo: follow brown signs, 10 min walk (some stairs). Entry €7pp. Walk through ALL the garden levels and terraces — don't go straight to the terrace. At the far end: the Terrazza dell'Infinito. Seven antique marble busts stand at the absolute cliff edge, the Gulf of Salerno 300m straight below, Positano visible 14km west on a clear May day. <span class="lphoto">PHOTO</span> Stand at the balustrade — include at least two marble busts as foreground framing, shoot wide to capture the full sweep. In May with spring wildflowers behind you, this is the photograph of the trip. Allow 1.5–2 hours. Walk every garden path. Don't rush this. <span class="lbaby">👶 INFANT</span> Carrier works well through the gardens; some uneven stone paths.</div></div></li>
+    <li class="tl-item"><div class="tl-time">15:30</div><div><div class="tl-title">Wander Ravello Village Alleys · Aperitivo at a Local Bar</div><div class="tl-desc">Day-trippers leave Ravello by 4pm. After that, the village belongs to locals and you. The lanes behind the main piazza are quiet, genuinely local, zero pressure. A local bar for aperitivo around 5pm. This is what it feels like when a famous place stops performing for tourists.</div></div></li>
+    <li class="tl-item"><div class="tl-time">19:30</div><div><div class="tl-title">Dinner · Cumpa' Cosimo · Via Roma 44, Ravello · Call +39 089 857156</div><div class="tl-desc"><span class="lmust">THE LOCAL INSTITUTION</span> 5 min walk from Piazza del Duomo — Via Roma 44. Family trattoria run by the Bottone family since 1929. Owner Netta Bottone is Ravello. Handmade trofie pasta (trofie = short twisted pasta native to Campania), Ravello-style roast meats, vegetables from hillside gardens. No performance, no ceremony — just extraordinary local cooking. <span class="lveg">🌿 VEG — DECLARE WHEN BOOKING:</span> Handmade trofie with local vegetables is completely vegetarian and is the anchor dish. Order what Netta recommends and do not second-guess it. Return: SITA bus (check last time) or taxi ~€15 to Amalfi → tunnel walk to Atrani.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 6 · MAY 22 · BOAT DAY ─── -->
+<div class="day navy-b">
+<div class="day-head">
+  <div class="day-num navy"><span class="dn-mon">May</span><span class="dn-date">22</span><span class="dn-dow">Fri</span></div>
+  <div class="day-meta">
+    <div class="day-title">Private Gozzo Charter — Li Galli Islands · Furore Fjord · Grotta dello Smeraldo · Lo Scoglio</div>
+    <div class="day-sub">The coast from the water. Private boat, your group only. Nureyev's islands. The original Nerano pasta. The emerald cave.</div>
+    <div class="tags"><span class="tag tag-navy">Lucibello Private Charter</span><span class="tag tag-plum">Li Galli Islands</span><span class="tag tag-gold">Lo Scoglio · Book Now</span><span class="tag tag-navy">Grotta lo Smeraldo</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="callout dark">
+    <div class="cl">Today has no bus schedules, no staircases, no queue. Just water.</div>
+    You've done elevation: Ravello at 350m yesterday, and tomorrow the Nocelle descent. Today the boat ties up and you go nowhere unless you choose to. The captain takes care of everything. <strong>Your job is to sit in the bow of the gozzo (wooden boat), look at limestone cliffs from sea level, and understand that this is the angle the coast was always meant to be seen from.</strong>
+  </div>
+  <div class="directions">
+    <span class="dl">🏠 From Francesca House → Porto di Amalfi (Boat Departure)</span>
+    <div class="dr"><span class="dr-icon">🚶</span><div><strong>Francesca House → Porto di Amalfi</strong><span>Tunnel to Amalfi (10 min) → turn left on waterfront → walk to the main port, 2 min. Total: 12 min from front door. <strong>Depart Francesca House by 9:45am for a 10am boat.</strong> Confirm exact berth/dock number with Lucibello when booking.</span></div></div>
+    <div class="dr"><span class="dr-icon">📞</span><div><strong>Lucibello Contact</strong><span>+39 089 875326 · WhatsApp +39 366 752 9243 · info@lucibello.it · <a href="https://www.lucibello.it/en/private-boat-tour-amalfi-coast-li-galli-islands-nerano-from-positano" target="_blank">lucibello.it</a></span></div></div>
+    <div class="dr"><span class="dr-icon">💰</span><div><strong>Cost</strong><span>€900 base / €810 with promo code <strong>SUMMER2026</strong> (10% off, book by Jul 31). Split 5 adults: ~€162pp. Includes: Champagne Laurent Perrier, soft drinks, snacks, beach towels, snorkeling gear, English-speaking skipper, fuel, and all landing fees.</span></div></div>
+    <div class="dr"><span class="dr-icon">❗</span><div><strong>Request both when booking</strong><span>(1) Departure from Amalfi — not Positano (default). (2) 20-min stop at Grotta dello Smeraldo on return route — it's on their path, it's a timing request not a detour.</span></div></div>
+  </div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">09:45</div><div><div class="tl-title">Leave Francesca House → Porto di Amalfi · 12 min walk</div><div class="tl-desc">Through tunnel (10 min) → left along waterfront → porto (2 min). Pack: sunscreen, towels (also provided), snorkel if you have it, water, a light layer for the sea breeze. <span class="lbaby">👶 INFANT</span> Bring shade, sun hat, and extra sunscreen. Sea breeze in May is deceptive — you burn before you feel it.</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:00</div><div><div class="tl-title">Depart Porto di Amalfi · Private Gozzo</div><div class="tl-desc">Your group and the skipper. Traditional wooden gozzo. <span class="lphoto">PHOTO</span> As you head west from Amalfi, turn back — the town nestled in its valley cliff, visible in full from the sea for the first time. This angle doesn't exist from land. Shoot before the light gets harsh.</div></div></li>
+    <li class="tl-item"><div class="tl-time">11:00</div><div><div class="tl-title">Li Galli Archipelago · Nureyev's Islands</div><div class="tl-desc"><span class="lgem">HIDDEN GEM — PRIVATE CHARTER ONLY</span> Three small private islands off Positano: Gallinola, Rotonda, Castelluccio. Rudolf Nureyev (the legendary Soviet ballet dancer) bought Li Galli in the 1980s and lived here until his death in 1993. Ancient Roman watchtower on the main island — the site is believed in classical tradition to be where Homer's Sirens lured sailors. The boat anchors in the shallows and you swim off the side in water visible to the bottom. No public ferries come here. No day-trip boats. <strong>Private charter only.</strong> <span class="lphoto">PHOTO</span> From the water, looking toward the main island's cliff with Positano visible on the hillside behind. This shot exists nowhere else.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:30</div><div><div class="tl-title">Lunch at Nerano · Lo Scoglio · ~3 hours free time</div><div class="tl-desc"><span class="lmust">ONE OF THE BEST MEALS ON THE COAST</span> The Lucibello tour includes ~3 hours free time in Nerano (Marina del Cantone) — you choose where to eat, and you have Lo Scoglio pre-booked. The boat docks at the jetty, you walk up to the terrace restaurant above the water. Their pasta alle zucchine di Nerano (zucchini pasta with provolone, butter, and basil) is the original — every restaurant on the coast has tried to copy it. You eat the source. <span class="lveg">🌿 VEG</span> The zucchini pasta IS the star dish AND is completely vegetarian. Confirm with Lo Scoglio when booking: +39 081 808 1026. After lunch: walk around the small fishing village, swim off the rocks if you have energy. <lbaby>👶 INFANT</lbaby> Terrace restaurant is accessible, shade available.</div></div></li>
+    <li class="tl-item"><div class="tl-time">15:00</div><div><div class="tl-title">Furore Fjord (Fiordo di Furore) + Grotta dello Smeraldo on Return</div><div class="tl-desc"><span class="lgem">FURORE FJORD</span> A 30m-wide inlet cut into the cliffs — site of the annual World High Diving Championship (held in summer). The boat enters the fjord: cliff walls rise 50m on both sides, the sound inside is extraordinary. Swim in absolute silence. <span class="lphoto">PHOTO</span> From the boat looking into the fjord — the SS163 bridge above is visible. <span class="lmust">GROTTA DELLO SMERALDO</span> Ask the skipper to stop at Conca dei Marini on return — this is on the route. A sea cave where an underwater opening refracts afternoon sunlight upward through the water: the interior glows vivid electric green. Entry €6pp, 20–30 min in a rowboat inside. Best colour: 1–4pm when sun angle is optimal. If skipper confirms this stop, you do NOT need a separate trip on Day 7.</div></div></li>
+    <li class="tl-item"><div class="tl-time">17:00</div><div><div class="tl-title">Return to Porto di Amalfi</div><div class="tl-desc">The coast from the water at 5pm in May: limestone turns warm gold, sea goes dark blue, villages catch the last direct sun. <span class="lphoto">PHOTO</span> Face west during the return. The light is everything. 12 min walk back through tunnel to Francesca House.</div></div></li>
+    <li class="tl-item"><div class="tl-time">Evening</div><div><div class="tl-title">Light Dinner · Rest Before Tomorrow's Hike/Transit Day</div><div class="tl-desc">After a full Lo Scoglio lunch you won't need much. Il Tari in Amalfi for simple pasta and local white wine. Or pizza al taglio (pizza by the slice) from a local bakery and a walk along the Atrani waterfront. Early night — tomorrow is your longest and most logistically complex day.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 7 · MAY 23 · SPLIT DAY ─── -->
+<div class="day sage-b">
+<div class="day-head">
+  <div class="day-num sage"><span class="dn-mon">May</span><span class="dn-date">23</span><span class="dn-dow">Sat</span></div>
+  <div class="day-meta">
+    <div class="day-title">Group Splits — Nocelle → Praiano Descent OR Atrani → Naples Direct · Both Arrive Naples Together</div>
+    <div class="day-sub">The group divides by choice. Hikers descend to Praiano, swim at a cove, take the ferry to Naples. Parents + infant go direct. Everyone reunites at the Naples Airbnb by 5:30pm.</div>
+    <div class="tags"><span class="tag tag-sage">Nocelle Descent</span><span class="tag tag-plum">Infant Track: Direct Naples</span><span class="tag tag-terra">Ferry to Naples</span><span class="tag tag-mid">Naples · 2 nights begin</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="callout warn"><div class="cl">⚠ Option B: Action Required Before This Day</div>Francesca House early checkout (May 23, not May 24) and Naples Airbnb early check-in (May 23, not May 24) must both be confirmed. Luggage transfer must be arranged: driver picks up all bags from Francesca House at 8am, delivers to Naples Airbnb host. ~€80–120. Confirm the Naples host can receive the luggage before your arrival.</div>
+  <div class="track-grid">
+    <div class="track-card">
+      <div class="track-head baby">👶 Track A · Parents + Infant · Atrani → Naples Direct</div>
+      <div style="padding:13px;font-size:12px;color:var(--mid);">
+        <div class="track-step"><div class="track-time">08:00</div><div><strong>Luggage departs Francesca House</strong><span> — pre-arranged driver picks up all bags, delivers to Naples Airbnb host. You travel light.</span></div></div>
+        <div class="track-step"><div class="track-time">09:00</div><div><strong>Last espresso in Atrani</strong><span> — Piazza Umberto I or Francesca House terrace. Look at the beach one last time.</span></div></div>
+        <div class="track-step"><div class="track-time">09:30</div><div><strong>Taxi: Atrani → Naples Centro Storico</strong><span> — ~€100–130 flat rate, ~2.5 hours via A3. Arrange via Francesca House host. Luggage already at destination.</span></div></div>
+        <div class="track-step"><div class="track-time">12:00</div><div><strong>Arrive Naples Airbnb</strong><span> — Check in. Bags already there. Shower, rest, eat something light. Explore the Spaccanapoli area at your own pace. <a href="https://maps.app.goo.gl/Vo3SQvikjKQoAsaH8?g_st=iw" target="_blank" style="color:var(--terra);">↗ Open in Maps</a></span></div></div>
+        <div class="track-step"><div class="track-time">17:30</div><div><strong>Hikers arrive at Naples Airbnb</strong><span> — Group reunites. Everyone out by 6pm for aperitivo.</span></div></div>
+      </div>
+    </div>
+    <div class="track-card">
+      <div class="track-head hike">🥾 Track B · Hikers · Nocelle Descent → Praiano → Naples Ferry</div>
+      <div style="padding:13px;font-size:12px;color:var(--mid);">
+        <div class="track-step"><div class="track-time">08:30</div><div><strong>Leave Francesca House → Taxi to Nocelle</strong><span> — ~€25–30 flat rate, 30 min via SS163 and mountain road to Nocelle village above Positano. No early bus needed.</span></div></div>
+        <div class="track-step"><div class="track-time">09:00</div><div><strong>Descend Nocelle → Praiano · 2 hours</strong><span> — The Nocelle → Praiano descent is the Maddy-recommended route: shorter than the full Path of Gods, dramatic sea views, ends at sea level. Marked trail. Ends in Praiano village.</span></div></div>
+        <div class="track-step"><div class="track-time">11:15</div><div><strong>Che Bontà · Pizza · Praiano</strong><span> — <span class="lveg" style="display:inline;">🌿 VEG</span> Pizza and beer. Local, honest, no pretension. The correct reward after a descent hike. 45–60 min.</span></div></div>
+        <div class="track-step"><div class="track-time">12:30</div><div><strong>Marina di Praia · Cove Beach Swim</strong><span> — 5 min from Che Bontà. Tiny cove beach between Positano and Amalfi, reached by steps cut into the cliff. Crystal water, one small beach bar, virtually no tourists. Post-hike swim before the ferry.</span></div></div>
+        <div class="track-step"><div class="track-time">14:00</div><div><strong>Ferry: Praiano or Positano → Naples Molo Beverello</strong><span> — ~€25–30pp, ~80 min. Buy tickets at the Positano pier (short taxi from Praiano) or check Praiano ferry availability. Target the 14:00–14:30 departure.</span></div></div>
+        <div class="track-step"><div class="track-time">15:45</div><div><strong>Arrive Naples · Taxi to Airbnb</strong><span> — Taxi from Molo Beverello port to the Duomo district: ~€15, 10–15 min. Arrive ~4pm. Freshen up.</span></div></div>
+      </div>
+    </div>
+  </div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">18:00</div><div><div class="tl-title">Both Tracks: Aperitivo · Piazza Bellini · Naples</div><div class="tl-desc">From Naples Airbnb (Duomo district): 8 min walk west on Via dei Tribunali → Piazza Bellini. Bohemian square, outdoor café tables, students and locals, nobody selling you anything. Campari spritz or local craft beer. Sit long enough to feel Naples breathe around you. This is not a tourist attraction — it's a neighbourhood piazza. <span class="lveg">🌿 VEG</span> All drinks.</div></div></li>
+    <li class="tl-item"><div class="tl-time">19:00</div><div><div class="tl-title">Scaturchio · Piazza San Domenico Maggiore · Naples Pastry Institution</div><div class="tl-desc">On the Spaccanapoli walk route, 10 min from Piazza Bellini. <span class="lmust">ORDER</span> Sfogliatella + granita di caffè combination. Open until 8:30pm. You're in Naples — this is mandatory. <span class="lveg">🌿 VEG</span> All pastries.</div></div></li>
+    <li class="tl-item"><div class="tl-time">20:30</div><div><div class="tl-title">Dinner · Marina Grande, Amalfi? No — You're in Naples Now.</div><div class="tl-desc">Light dinner tonight — you travelled all day. Il Tari equivalent in Naples: find a simple trattoria near the Airbnb, pasta, local wine, and bed early. Tomorrow is your full Naples day. <span class="lmust">CRITICAL</span> Pre-book the 3:45am taxi for May 25 departure RIGHT NOW when you check in. Ask the Airbnb host for their recommended driver. Get a name and a number. Do not leave this for the morning.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 8 · MAY 24 · FULL NAPLES ─── -->
+<div class="day gold-b">
+<div class="day-head">
+  <div class="day-num gold"><span class="dn-mon">May</span><span class="dn-date">24</span><span class="dn-dow">Sun</span></div>
+  <div class="day-meta">
+    <div class="day-title">Naples — Cappella Sansevero · Spaccanapoli · Piazza Bellini · Parco Virgiliano Sunset · Pizza</div>
+    <div class="day-sub">One full day in one of Italy's most complex, rewarding cities. Done right — not rushed.</div>
+    <div class="tags"><span class="tag tag-plum">Cappella Sansevero ⭐</span><span class="tag tag-terra">Spaccanapoli Walk</span><span class="tag tag-gold">Parco Virgiliano Sunset</span><span class="tag tag-gold">Da Michele Pizza</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="callout dark">
+    <div class="cl">Naples requires a different gear</div>
+    You've spent 7 days on limestone cliffs and fishing villages. Naples hits like a different country — loud, dense, alive in a way the coast isn't. <strong>Don't try to optimise it. Walk Spaccanapoli, see the Cristo Velato, eat the pizza, watch the sunset over the Bay from Parco Virgiliano. That's the correct amount of Naples in one day.</strong>
+  </div>
+  <div class="directions">
+    <span class="dl">🏠 From Naples Airbnb (Duomo District) · Key Distances</span>
+    <div class="dr"><span class="dr-icon">🚶</span><div><strong>Cappella Sansevero</strong><span>Via Francesco De Sanctis 19/21. 10 min walk from Airbnb via Spaccanapoli. <a href="https://www.museosansevero.it" target="_blank" style="color:var(--terra);">Pre-book online</a>. ~€8pp. Timed entry. Book before the trip.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚶</span><div><strong>Spaccanapoli walk</strong><span>The street that bisects Naples east-west. Start from Piazza del Gesù Nuovo, walk east. Passes Cappella Sansevero, San Gregorio Armeno (Christmas alley), reaches Piazza Bellini. 1.5km total.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚕</span><div><strong>Parco Virgiliano (Posillipo)</strong><span>20-min taxi from centro storico. ~€15 each way. Worth it for the 270° panoramic view: Capri + Vesuvius + Bay of Naples. Best at sunset, 7:30–8pm in May. Request "Parco Virgiliano, Posillipo" — not to be confused with Parco Virgiliano in Piedigrotta.</span></div></div>
+    <div class="dr"><span class="dr-icon">🚶</span><div><strong>Da Michele pizza</strong><span>Via Cesare Sersale 1. 12 min walk from Airbnb. Cash only. Queue outside moves fast.</span></div></div>
+  </div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">09:00</div><div><div class="tl-title">Brunch at Airbnb · Rest Morning</div><div class="tl-desc">You arrived yesterday and had a long travel day. Don't rush. Eat at the Airbnb or grab a cornetto from the nearest bar. You have a full day and the big things start at 10:30am.</div></div></li>
+    <li class="tl-item"><div class="tl-time">10:30</div><div><div class="tl-title">Cappella Sansevero · Cristo Velato (Veiled Christ) · Pre-Booked</div><div class="tl-desc"><span class="lmust">ONE OF THE MOST EXTRAORDINARY OBJECTS IN ITALY</span> Via Francesco De Sanctis 19/21 — 10 min walk from Airbnb. The Cristo Velato (Veiled Christ) is an 18th-century marble sculpture by Giuseppe Sanmartino: a full-body figure of the dead Christ covered with a veil — also carved entirely from marble. The veil is translucent, the body beneath visible, the fabric folds physically impossible in stone. Scholars and sculptors have studied it for 250 years. No photograph prepares you. Entry ~€8pp. <strong>Pre-book online at museosansevero.it</strong> — timed entry, sells out. Allow 45 min inside. <span class="lveg">🌿 VEG</span> No food involved. <span class="lbaby">👶 INFANT</span> Small space, manageable in carrier — no stroller in the chapel.</div></div></li>
+    <li class="tl-item"><div class="tl-time">11:30</div><div><div class="tl-title">Spaccanapoli · The Straight Street</div><div class="tl-desc">The street (officially Via Benedetto Croce / Via San Biagio dei Librai) that bisects Naples from east to west, unchanged since Roman urban planning. Walk west to east. <span class="lgem">San Gregorio Armeno</span> — the Christmas alley: artisan workshops producing hand-painted nativity (presepe) figurines year-round. The craft is extraordinary and completely unexpected in May. <span class="lgem">Piazza del Gesù Nuovo</span> — 15th-century church with a diamond-rusticated stone façade unlike anything else in Italy. <span class="ldo">WALK</span> The full 1.5km at whatever pace feels right. Naples rewards people who look up — at doorways, balconies, church ceilings glimpsed through open doors. <span class="ldont">DON'T</span> Over-plan this section. Wander.</div></div></li>
+    <li class="tl-item"><div class="tl-time">13:30</div><div><div class="tl-title">Lunch · Simple Trattoria Near Airbnb</div><div class="tl-desc">Nothing planned. Find something with a table, order pasta, sit and decompress from the morning. You have a big afternoon and evening. <span class="lveg">🌿 VEG</span> Naples pasta (spaghetti al pomodoro, pasta e fagioli) is vegetarian by default.</div></div></li>
+    <li class="tl-item"><div class="tl-time">15:00</div><div><div class="tl-title">Rest at Airbnb · Change for Dinner</div><div class="tl-desc">The evening has two major moments — Parco Virgiliano sunset and pizza. Rest for 90 min. You have a 3:45am wake-up in approximately 13 hours — don't underestimate the value of rest now.</div></div></li>
+    <li class="tl-item"><div class="tl-time">17:00</div><div><div class="tl-title">Taxi to Parco Virgiliano · Posillipo · ~20 min · €15</div><div class="tl-desc">Tell the driver: "Parco Virgiliano a Posillipo." The park sits on the Posillipo hill above the Bay of Naples — 270° panoramic view: Capri floating southwest, Vesuvius rising north, the full arc of the Bay between them. In May at 7:30–8pm: golden light on the bay, Capri silhouetted, city lights beginning. This is the finest Naples sunset viewpoint. It's not on many tourist lists — that's the point. <span class="lphoto">PHOTO</span> Wide shot facing southwest with Capri in frame and Vesuvius to the right. At golden hour the city below comes alive with light. Allow 45–60 min, then taxi back.</span></div></div></li>
+    <li class="tl-item"><div class="tl-time">18:30</div><div><div class="tl-title">🍕 Dinner · Da Michele · Via Cesare Sersale 1</div><div class="tl-desc"><span class="lmust">NON-NEGOTIABLE</span> You are in the city that invented pizza. <span class="ldo">DA MICHELE</span> Cash only. Two choices: margherita (tomato, mozzarella, basil) or marinara (tomato, garlic, oregano — no cheese). Queue outside on the street — the wait moves fast, 20–30 min maximum in May. The margherita here is the benchmark against which every other pizza in the world is measured. The marinara is technically vegan. <span class="ldo">ALTERNATIVE: SORBILLO</span> Via dei Tribunali 32, 5 min walk from Da Michele. Bookable online. More variety. Equally legendary. Either is correct. <span class="lveg">🌿 VEG</span> Both margherita and marinara are vegetarian. Done by 7:30pm. <span class="lmust">HOME BY 10PM</span> — you have a 3:45am taxi in 7 hours.</div></div></li>
+    <li class="tl-item"><div class="tl-time">22:00</div><div><div class="tl-title">Pack · Charge Everything · Set Alarm · Sleep</div><div class="tl-desc">Bags at the door. Taxi driver's name and number confirmed and saved. Alarm set for 3:30am. Phones on charge. Passports accessible. The coast was 7 days and ended yesterday. Tomorrow you go home.</div></div></li>
+  </ul>
+</div>
+</div>
+
+<!-- ─── DAY 9 · MAY 25 · DEPARTURE ─── -->
+<div class="day dark-b">
+<div class="day-head">
+  <div class="day-num"><span class="dn-mon">May</span><span class="dn-date">25</span><span class="dn-dow">Mon</span></div>
+  <div class="day-meta">
+    <div class="day-title">Departure — 6:45am NAP → Toronto (YYZ)</div>
+    <div class="day-sub">3:30am alarm. 3:45am taxi. 4:05am airport. Execute. Go home.</div>
+    <div class="tags"><span class="tag tag-terra">Departure Day</span></div>
+  </div>
+</div>
+<div class="day-body">
+  <div class="callout warn"><div class="cl">Do not improvise this morning</div>Everything was packed last night. The taxi is pre-booked with a name and number. The alarm is set for 3:30am. This is the only morning on the trip where no discovery is possible or desirable. Execute the sequence and go home.</div>
+  <ul class="tl">
+    <li class="tl-item"><div class="tl-time">03:30</div><div><div class="tl-title">Alarm</div><div class="tl-desc">Everything is packed. Bags are at the door. That's it.</div></div></li>
+    <li class="tl-item"><div class="tl-time">03:45</div><div><div class="tl-title">Pre-Booked Taxi → Naples Capodichino Airport (NAP)</div><div class="tl-desc">Journey: ~15–20 min at this hour (no traffic). Airport arrival: ~4:05–4:10am. Adequate buffer for a 6:45am departure. The driver's name and number were saved when you checked into the Naples Airbnb on May 23.</div></div></li>
+    <li class="tl-item"><div class="tl-time">06:45</div><div><div class="tl-title">Depart Naples · NAP → YYZ</div><div class="tl-desc">Home.</div></div></li>
+  </ul>
+</div>
+</div>
+
+</div><!-- end .days -->
+</div><!-- end itinerary section -->
+
+<!-- ═══ PRIVATE CHARTER ═══ -->
+<div class="charter">
+  <span class="charter-eye">May 22, 2026 · Lucibello Private Gozzo Charter</span>
+  <div class="charter-h">Why the Private Charter Is Not Optional</div>
+  <div class="charter-sub">While your friends are hesitating on cost, here is the actual truth about what this day is and why skipping it is the one thing you'd regret most.</div>
+  <div class="charter-math">
+    <div class="cm-row"><span>Base charter price (7 hours, entire boat)</span><span class="cm-hi">€900</span></div>
+    <div class="cm-row"><span>After SUMMER2026 promo code (10% off, valid to Jul 31)</span><span class="cm-hi">€810</span></div>
+    <div class="cm-row"><span>Split 5 adults</span><span class="cm-hi">€162 per person</span></div>
+    <div class="cm-row"><span>Included: Champagne, soft drinks, snacks, beach towels, snorkeling gear, English skipper, fuel, landing fees</span><span class="cm-hi">All in</span></div>
+    <div class="cm-row"><span>Your cost for 7 hours on a private boat on the Amalfi Coast</span><span class="cm-hi">€23/hour per person</span></div>
+  </div>
+  <div class="charter-grid">
+    <div class="charter-reason">
+      <div class="charter-rnum">01</div>
+      <div class="charter-rtitle">The coast looks completely different from the water</div>
+      <div class="charter-rbody">Everything you've seen from land — the towns, the cliffs, the terraces — exists in two dimensions. From the water, it becomes three-dimensional. Amalfi nestled in its valley. Positano cascading down limestone. Furore's fjord from inside it. You cannot access this perspective any other way.</div>
+    </div>
+    <div class="charter-reason">
+      <div class="charter-rnum">02</div>
+      <div class="charter-rtitle">Li Galli is private charter only</div>
+      <div class="charter-rbody">No public ferry goes to the Li Galli Islands. No day-trip boat stops there. These three private islands — where Nureyev lived — are accessible only by private charter. If you skip the boat, you skip Li Galli entirely. It's not the same kind of loss as skipping a restaurant. It's categorical.</div>
+    </div>
+    <div class="charter-reason">
+      <div class="charter-rnum">03</div>
+      <div class="charter-rtitle">Lo Scoglio is only accessible by sea</div>
+      <div class="charter-rbody">The restaurant in Nerano where you eat the original pasta alle zucchine di Nerano — the dish every chef on the Amalfi Coast has tried and failed to replicate — has no road access to its dock. You need a boat to get there. The charter is how you access this meal.</div>
+    </div>
+    <div class="charter-reason">
+      <div class="charter-rnum">04</div>
+      <div class="charter-rtitle">It's the easiest day for everyone in the group</div>
+      <div class="charter-rbody">No stairs. No bus schedules. No logistics. No carrying an infant through crowds. You board the boat, the captain handles everything, the sea does the rest. It is physiologically the least demanding day on the trip — and experientially the most striking.</div>
+    </div>
+    <div class="charter-reason">
+      <div class="charter-rnum">05</div>
+      <div class="charter-rtitle">Your group gets the Grotta dello Smeraldo free</div>
+      <div class="charter-rbody">The Lucibello route passes Conca dei Marini — ask the skipper for a 20-min Grotta stop. Entry is €6pp. Without the boat, this is a separate €15pp round-trip boat excursion from Amalfi. The charter absorbs it at a fraction of the cost.</div>
+    </div>
+    <div class="charter-reason">
+      <div class="charter-rnum">06</div>
+      <div class="charter-rtitle">At €162pp it is not expensive for what it is</div>
+      <div class="charter-rbody">A private boat on the French Riviera for the same duration costs €400pp. In Croatia: €250pp. On the Amalfi Coast with a named operator, champagne, snorkeling gear, a skipper, fuel, and landing fees — €162pp is the correct market price, not a splurge. You're going to spend more than that on dinners that week.</div>
+    </div>
+  </div>
+  <div class="charter-includes">
+    <strong>What Lucibello includes in the €810 (post-discount):</strong>
+    Champagne Laurent Perrier on departure · Soft drinks and snacks throughout · English-speaking, local skipper · Beach towels for everyone · Snorkeling equipment · All fuel costs · Landing fees at Nerano · Full 7-hour duration
+  </div>
+  <div class="charter-cta">
+    <strong>Book now. Two deadlines have already passed.</strong> The April 12 deadline for this charter is overdue. Operators with fewer May boats fill first — the window is closing. Contact Lucibello today: <strong>+39 089 875326</strong> · <strong>info@lucibello.it</strong> · WhatsApp <strong>+39 366 752 9243</strong>. Use promo code <strong>SUMMER2026</strong> at booking (10% off, valid until July 31, 2026). Request: (1) departure from Amalfi, not Positano, (2) Grotta dello Smeraldo stop on return.
+  </div>
+</div>
+
+<!-- ═══ EAT GUIDE ═══ -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Where to Eat + Drink · 🌿 = Vegetarian-Confirmed</span>
+  <div class="sec-title">The Essential Restaurant List</div>
+
+  <div class="eat-head">Positano</div>
+  <div class="eat-row"><div><div class="eat-name">Fattoria La Tagliata</div><div class="eat-detail">Hilltop farm dinner, fixed feast, unlimited house wine. MUST declare vegetarian at booking.</div></div><div class="eat-meta"><div class="eat-loc">Hillside above town</div><div class="eat-veg-note">🌿 VEG — declare at booking</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Franco's Bar at Le Sirenuse</div><div class="eat-detail">Best sunset aperitivo (pre-dinner drinks) on the coast. Arrive at 6pm. Expensive + worth it once.</div></div><div class="eat-meta"><div class="eat-loc">Via Cristoforo Colombo</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Casa e Bottega</div><div class="eat-detail">Breakfast/brunch. Fresh juice, espresso, pastries. Sit-down or takeaway.</div></div><div class="eat-meta"><div class="eat-loc">Via dei Mulini</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Saraceno d'Oro</div><div class="eat-detail">Honest local pasta, honest prices for Positano. Walk-in OK in May.</div></div><div class="eat-meta"><div class="eat-loc">Positano centre</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+
+  <div class="eat-head">Capri</div>
+  <div class="eat-row"><div><div class="eat-name">Gelateria Buonocore ⭐</div><div class="eat-detail">Hand-rolled warm sugar cones. Best gelato of the entire trip. Near La Piazzetta (the main square).</div></div><div class="eat-meta"><div class="eat-loc">Near La Piazzetta</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Bar Tiberio</div><div class="eat-detail">Coffee and cornetto (Italian croissant) in Capri's famous square. Tourist prices, theatrical setting.</div></div><div class="eat-meta"><div class="eat-loc">La Piazzetta, Capri</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+
+  <div class="eat-head">Amalfi</div>
+  <div class="eat-row"><div><div class="eat-name">Pasticceria Pansa</div><div class="eat-detail">Oldest pasticceria (pastry shop) in Amalfi. Sfogliatella (shell-shaped ricotta pastry), delizia al limone (lemon cream dome), espresso standing at the bar. On the Cathedral square.</div></div><div class="eat-meta"><div class="eat-loc">Piazza del Duomo</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Marina Grande</div><div class="eat-detail">Right on the Amalfi waterfront. Day 7 dinner. Lobster pasta, fresh fish, honest atmosphere. Fishing boats 50m away.</div></div><div class="eat-meta"><div class="eat-loc">Amalfi waterfront</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Il Portone</div><div class="eat-detail">Gelato. Delizia al limone flavour and fragola (strawberry — in season in May). 2 min from the Cathedral. Your daily Amalfi gelato stop.</div></div><div class="eat-meta"><div class="eat-loc">Via Lorenzo d'Amalfi</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+
+  <div class="eat-head">Ravello</div>
+  <div class="eat-row"><div><div class="eat-name">Cumpa' Cosimo ⭐</div><div class="eat-detail">Family trattoria since 1929. Handmade trofie pasta (short twisted Campanian pasta), local vegetables, hillside meats. Owner Netta Bottone is an institution. Call: +39 089 857156. Via Roma 44.</div></div><div class="eat-meta"><div class="eat-loc">Via Roma 44, Ravello</div><div class="eat-veg-note">🌿 VEG — declare when booking</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Bar Calce</div><div class="eat-detail">Coffee granita (granita di caffè) — not gelato. Order this. Sit on the piazza. This is one of the finest things you'll consume on the trip. Near Piazza del Duomo.</div></div><div class="eat-meta"><div class="eat-loc">Near Piazza del Duomo</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+
+  <div class="eat-head">Atrani</div>
+  <div class="eat-row"><div><div class="eat-name">Trattoria Da Maria</div><div class="eat-detail">Zero tourists. Most authentic dinner on the coast. Ask what's fresh today — order that. 2 min from Francesca House.</div></div><div class="eat-meta"><div class="eat-loc">Atrani · down the lane</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Le Arcate</div><div class="eat-detail">Right on Atrani beach. Local favourites, casual, 100m from Francesca House.</div></div><div class="eat-meta"><div class="eat-loc">Atrani beach</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+
+  <div class="eat-head">By Boat (Day 6)</div>
+  <div class="eat-row"><div><div class="eat-name">Lo Scoglio ⭐</div><div class="eat-detail">Boat access only. Original pasta alle zucchine di Nerano (zucchini pasta — the dish copied by every restaurant on the coast). The vegetarian star dish of the trip. Book by phone: +39 081 808 1026.</div></div><div class="eat-meta"><div class="eat-loc">Nerano — boat only</div><div class="eat-veg">🌿 VEG ✓ (zucchini pasta)</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Che Bontà (Day 7 hikers)</div><div class="eat-detail">Local Praiano pizzeria. Post-hike pizza and cold beer after the Nocelle descent. Honest, casual, no pretension.</div></div><div class="eat-meta"><div class="eat-loc">Praiano</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+
+  <div class="eat-head">Naples</div>
+  <div class="eat-row"><div><div class="eat-name">Da Michele ⭐</div><div class="eat-detail">Cash only. Margherita or marinara (tomato + garlic, no cheese — vegan). Queue moves in 20–30 min. The benchmark pizza. Via Cesare Sersale 1.</div></div><div class="eat-meta"><div class="eat-loc">Via Cesare Sersale 1</div><div class="eat-veg">🌿 VEG ✓ (both options)</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Sorbillo (alternative)</div><div class="eat-detail">Bookable online. More variety, equally legendary. Via dei Tribunali 32, 5 min from Da Michele.</div></div><div class="eat-meta"><div class="eat-loc">Via dei Tribunali 32</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Scaturchio</div><div class="eat-detail">Sfogliatella + granita di caffè combination. On Spaccanapoli. Open until 8:30pm. Mandatory stop. Piazza San Domenico Maggiore.</div></div><div class="eat-meta"><div class="eat-loc">Piazza San Domenico</div><div class="eat-veg">🌿 VEG ✓</div></div></div>
+</div>
+
+<!-- ═══ GELATO ═══ -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Non-Negotiable · Every Single Day</span>
+  <div class="sec-title">Gelato Guide by Location</div>
+  <div class="callout sage"><div class="cl">The rule</div>Always order in a cono (cone), never a coppa (cup). Order two flavours. Eat it walking. This is Italy.</div>
+  <div class="gelato-grid">
+    <div class="gc"><div class="g-city">Positano · Days 1–3</div><div class="g-name">Il Gelatiere</div><div class="g-detail">Via dei Mulini. <strong>Order: Fiordilatte (fresh milk), nocciola (hazelnut), or lemon sorbet.</strong> Open 10am–11pm (closed 1–3pm). Most local option in Positano — not on the tourist-facing waterfront.</div></div>
+    <div class="gc"><div class="g-city">Positano · Days 1–3</div><div class="g-name">Buca di Bacco</div><div class="g-detail">Beach level. <strong>Order: Lemon sorbet — made from Sfusato Amalfitano lemons.</strong> Open 11am–midnight. The lemon here tastes entirely different from anywhere else on earth.</div></div>
+    <div class="gc"><div class="g-city">Capri · Day 3</div><div class="g-name">Gelateria Buonocore ⭐</div><div class="g-detail">Near La Piazzetta. <strong>Order: Stracciatella + toasted almond in a warm hand-rolled sugar cone.</strong> They roll the cones fresh. <strong>Best gelato of the trip. Non-negotiable.</strong></div></div>
+    <div class="gc"><div class="g-city">Amalfi · Days 4–7</div><div class="g-name">Il Portone</div><div class="g-detail">Via Lorenzo d'Amalfi. <strong>Order: Delizia al limone flavour + fragola (strawberry) in May.</strong> Open 10am–11pm. 2 min from Cathedral. Your daily Amalfi stop.</div></div>
+    <div class="gc"><div class="g-city">Ravello · Day 5</div><div class="g-name">Bar Calce</div><div class="g-detail">Near Piazza del Duomo. <strong>Order: Coffee granita (granita di caffè) — not gelato.</strong> This is not a compromise. The granita in Ravello is extraordinary. Sit on the piazza. Drink it slowly.</div></div>
+    <div class="gc"><div class="g-city">Naples · Days 7–8</div><div class="g-name">Scaturchio</div><div class="g-detail">Piazza San Domenico Maggiore. <strong>Order: Sfogliatella + granita di caffè.</strong> On your Spaccanapoli walk route. Open until 8:30pm. You're in Naples once — this is mandatory.</div></div>
+  </div>
+</div>
+
+<!-- ═══ ACCOMMODATION ═══ -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Your Three Homes</span>
+  <div class="sec-title">Accommodation Summary</div>
+  <div class="bnb-grid">
+    <div class="bnb-card">
+      <div class="bnb-header terra">Positano · May 17–20 · 3 Nights</div>
+      <div class="bnb-body">
+        <div class="bnb-name">Rosa Sul Mare</div>
+        <div class="bnb-sub">Mid-village · Via dei Mulini area · Sea terrace</div>
+        <ul class="bnb-checks">
+          <li>5 min walk downhill to Spiaggia Grande pier</li>
+          <li>Panoramic sea terrace — your first and last view every day</li>
+          <li><strong>Confirm: 5 adults + infant crib availability</strong></li>
+          <li><strong>Confirm: stair count to street — infant carrier days</strong></li>
+          <li>Confirm A/C — May can reach 25°C indoors</li>
+        </ul>
+        <a class="bnb-link" href="https://maps.app.goo.gl/LZ28dGQFsfL1WhUa7?g_st=iw" target="_blank">↗ Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="bnb-card">
+      <div class="bnb-header sage">Atrani · May 20–23 · 4 Nights (Option B)</div>
+      <div class="bnb-body">
+        <div class="bnb-name">Francesca House</div>
+        <div class="bnb-sub">Atrani (NOT Amalfi) · 100m to sea · 10 min to Amalfi via tunnel</div>
+        <ul class="bnb-checks">
+          <li><strong>You are in Atrani</strong> — Italy's smallest municipality, 900 residents, zero tourist shops</li>
+          <li>100m from Atrani beach — your morning view</li>
+          <li>Through tunnel (Galleria Amalfitana) = Amalfi in 10 min, flat and lit</li>
+          <li>Two apartments, same building — confirm sleeping layout</li>
+          <li><strong>Request early checkout May 23 morning (Option B — one day earlier than original)</strong></li>
+          <li>Trattoria Da Maria: 2 min from front door</li>
+        </ul>
+        <a class="bnb-link" href="https://maps.app.goo.gl/2nYDNtkEUJ8Q4inh8?g_st=iw" target="_blank">↗ Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="bnb-card">
+      <div class="bnb-header mid">Naples · May 23–25 · 2 Nights (Option B)</div>
+      <div class="bnb-body">
+        <div class="bnb-name">TBD — Duomo District</div>
+        <div class="bnb-sub">Near Spaccanapoli · 12–15 min taxi to NAP airport</div>
+        <ul class="bnb-checks">
+          <li>Check-in: <strong>May 23</strong> (not May 24 — Option B)</li>
+          <li>Must confirm host can receive luggage delivery May 23 morning before your arrival</li>
+          <li>Location: walking distance to Spaccanapoli, Piazza Bellini, Cappella Sansevero</li>
+          <li>Elevator preferred — you arrive with full trip luggage</li>
+          <li>Quiet over views — you're here to sleep, not sightsee from the window</li>
+          <li><strong>Pre-book 3:45am taxi for May 25 the moment you check in</strong></li>
+        </ul>
+        <a class="bnb-link" href="https://maps.app.goo.gl/Vo3SQvikjKQoAsaH8?g_st=iw" target="_blank">↗ Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--sage);padding:16px 18px;font-size:12.5px;color:var(--mid);margin-top:1px;">
+    <strong style="color:var(--ink);font-weight:500;">The Atrani Advantage:</strong> Most tourists who visit the Amalfi Coast never sleep in Atrani. They walk through it, photograph the piazza, and return to their hotel in Amalfi or Positano. You live there for 4 nights. By Day 3, the tunnel walk feels like a commute, Da Maria feels like your restaurant, and the piazza at 9pm feels like your piazza. That transformation doesn't happen anywhere else on the coast.
+  </div>
+</div>
+
+<!-- ═══ PHOTO SPOTS ═══ -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Researched · Ground-Truthed · Timed</span>
+  <div class="sec-title">Best Photo Spots</div>
+  <div class="photo-grid">
+    <div class="ps"><div class="ps-num">01</div><div class="ps-name">Positano from Spiaggia Grande</div><div class="ps-tip"><strong>Before 9am or after 6pm.</strong> Far left of beach, looking right. Or from the water by boat — the full hillside at once.</div></div>
+    <div class="ps"><div class="ps-num">02</div><div class="ps-name">Via Cristoforo Colombo Viewpoint</div><div class="ps-tip">GPS: 40.628000, 14.489583. Past Franco's Bar. <strong>Best landscape shot in Positano.</strong> Any time of day — late afternoon best.</div></div>
+    <div class="ps"><div class="ps-num">03</div><div class="ps-name">Amalfi Cathedral Staircase</div><div class="ps-tip"><strong>Before 9am — nearly empty.</strong> Far-left corner of the piazza, angled shot. After 9:30am it fills completely with tourists.</div></div>
+    <div class="ps"><div class="ps-num">04</div><div class="ps-name">Terrazza dell'Infinito · Ravello</div><div class="ps-tip">Villa Cimbrone, Ravello. Entry €7. <strong>Marble busts framing the 300m cliff drop.</strong> Shoot wide. Include two busts as foreground. One of Italy's finest viewpoints.</div></div>
+    <div class="ps"><div class="ps-num">05</div><div class="ps-name">Villa Rufolo · Twin Domes</div><div class="ps-tip">From the belvedere (viewpoint terrace). Chiesa dell'Annunziata twin domes + stone pine + sea. <strong>The signature Ravello photograph.</strong></div></div>
+    <div class="ps"><div class="ps-num">06</div><div class="ps-name">Atrani Beach from Water's Edge</div><div class="ps-tip">Stand at the sea, turn around. Pastel buildings above the beach. <strong>One of the most beautiful village shots on the coast — almost nobody takes it.</strong></div></div>
+    <div class="ps"><div class="ps-num">07</div><div class="ps-name">Li Galli Islands · From the Water</div><div class="ps-tip">Private charter only. From inside the swim anchorage, looking back toward the main island cliff. <strong>This shot exists nowhere except on a private charter.</strong></div></div>
+    <div class="ps"><div class="ps-num">08</div><div class="ps-name">From the Gozzo · Returning at 5pm</div><div class="ps-tip">Face west during the return. Limestone turns warm gold, sea goes dark blue. <strong>The coast from the water at golden hour is categorically better than from land.</strong></div></div>
+    <div class="ps"><div class="ps-num">09</div><div class="ps-name">Path of Lemons · Lemon Terraces</div><div class="ps-tip">Above Amalfi. May: blossoms finishing, small fruits forming. <strong>The fragrance reaches you before the shot.</strong> Shoot through the terrace rows toward the sea below.</div></div>
+  </div>
+</div>
+
+<!-- ═══ AVOID ═══ -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Save Time · Save Money · Save Energy</span>
+  <div class="sec-title">Avoid These</div>
+  <div class="avoid-grid">
+    <div class="avoid-card"><div class="avoid-title">Spiaggia Grande sunbed chairs at midday</div><div class="avoid-body">€30–40 per sunbed, shoulder-to-shoulder by 11am. Fornillo Beach: cheaper, quieter, same water, genuinely nicer.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Restaurants directly facing the tourist pier</div><div class="avoid-body">In both Positano and Amalfi: one street back = better food at half the price. The waterfront-facing spots survive on foot traffic, not on cooking.</div></div>
+    <div class="avoid-card"><div class="avoid-title">The Blue Grotto, Capri</div><div class="avoid-body">Queue of 40+ boats in a line. 5 minutes inside. €18 entry on top of the boat trip. Grotta dello Smeraldo: same phenomenon, far less crowded, your charter may stop there.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Driving the SS163 yourself</div><div class="avoid-body">Single-lane in many sections, buses coming the opposite direction. Ferries and SITA buses are faster, cheaper, safer, and give you the views. Do not drive this road.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Via dei Mulini after 11am</div><div class="avoid-body">Positano's main shopping street is gridlocked with foot traffic by late morning. Use the upper parallel lane: GPS 40.6283, 14.4861.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Airport limoncello</div><div class="avoid-body">Buy limoncello from a producer on the coast — Sfusato Amalfitano lemons from terraces you've walked past. The airport versions are industrial. The local ones are incomparable.</div></div>
+  </div>
+</div>
+
+<!-- ═══ BOOKING CHECKLIST ═══ -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Master Action List · v14</span>
+  <div class="sec-title">Book in This Order</div>
+  <div class="book-wrap">
+    <table class="book-table">
+      <tr><th>Status</th><th>What</th><th>By When</th><th>How</th></tr>
+      <tr><td><span class="pill p-overdue">OVERDUE</span></td><td><strong>Lucibello Private Charter — May 22</strong></td><td>Was April 12</td><td><a href="https://www.lucibello.it" target="_blank">lucibello.it</a> · +39 089 875326 · WhatsApp +39 366 752 9243. Code <strong>SUMMER2026</strong> for 10% off. Request Amalfi departure + Grotta stop.</td></tr>
+      <tr><td><span class="pill p-overdue">OVERDUE</span></td><td><strong>Lo Scoglio, Nerano — May 22 lunch</strong></td><td>Was April 12</td><td>Phone only: +39 081 808 1026. Mention vegetarian. Coordinate arrival time with Lucibello.</td></tr>
+      <tr><td><span class="pill p-today">TODAY</span></td><td><strong>Cumpa' Cosimo, Ravello — May 21 dinner</strong></td><td>April 19</td><td>+39 089 857156 · Via Roma 44, Ravello. Declare vegetarian. Book for 7:30–8pm.</td></tr>
+      <tr><td><span class="pill p-today">TODAY</span></td><td><strong>Fattoria La Tagliata — May 18 dinner</strong></td><td>April 19</td><td><a href="https://www.fattorialatagliata.it" target="_blank">fattorialatagliata.it</a> — declare vegetarian members explicitly. Confirm infant logistics.</td></tr>
+      <tr><td><span class="pill p-today">TODAY</span></td><td><strong>Marina Grande, Amalfi — May 23 dinner</strong></td><td>April 19</td><td>Call or email. Group of 5 adults + infant. Vegetarian pasta available.</td></tr>
+      <tr><td><span class="pill p-today">TODAY</span></td><td><strong>Rosa Sul Mare, Positano — May 17–20</strong></td><td>April 19</td><td>airbnb.ca — confirm 5 adults + infant crib, stair count, A/C.</td></tr>
+      <tr><td><span class="pill p-today">TODAY</span></td><td><strong>Francesca House, Atrani — May 20–23</strong></td><td>April 19</td><td><a href="https://www.francescahouse.it" target="_blank">francescahouse.it</a> — sleeping layout. <strong>Request early checkout May 23 (Option B).</strong></td></tr>
+      <tr><td><span class="pill p-today">TODAY</span></td><td><strong>Naples Airbnb — May 23–25 (2 nights)</strong></td><td>April 19</td><td>airbnb.ca — Duomo district. <strong>Check-in May 23.</strong> Confirm luggage reception May 23 morning.</td></tr>
+      <tr><td><span class="pill p-confirm">ARRANGE</span></td><td><strong>Luggage Transfer — May 23 morning, Atrani → Naples</strong></td><td>Before May 23</td><td>Private driver: bags from Francesca House at 8am → Naples Airbnb host. ~€80–120. Ask Francesca House host for recommended driver.</td></tr>
+      <tr><td><span class="pill p-confirm">ARRANGE</span></td><td><strong>Cappella Sansevero, Naples — May 24</strong></td><td>Before May 24</td><td><a href="https://www.museosansevero.it" target="_blank">museosansevero.it</a> — timed entry, pre-book online. ~€8pp. Can sell out.</td></tr>
+      <tr><td><span class="pill p-soon">MAY 14</span></td><td><strong>Da Adolfo opening — confirm for May 18</strong></td><td>May 14</td><td>Call +39 089 875022 to confirm they're open in May. Usually open early-mid May.</td></tr>
+      <tr><td><span class="pill p-soon">ON ARRIVAL</span></td><td><strong>Trattoria Da Maria, Atrani — May 20</strong></td><td>May 20</td><td>Call or walk in on arrival in Atrani. Down the lane from Francesca House.</td></tr>
+      <tr><td><span class="pill p-soon">ON ARRIVAL</span></td><td><strong>Airport Taxi for May 25 departure · 3:45am</strong></td><td>May 23</td><td>Pre-book the moment you check into Naples Airbnb. Get driver's name + number. Save it. Set alarm for 3:30am. Do not leave this to the morning.</td></tr>
+      <tr><td><span class="pill p-booked">BOOKED ✅</span></td><td><strong>Private Transfer NAP Airport → Positano — May 17</strong></td><td>Done</td><td>Driver meets you at Naples Capodichino arrivals hall. ~1.5–2 hours to Positano.</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <div><strong>Amalfi Coast · May 17–25, 2026</strong> — Positano 3 nights · Atrani 4 nights · Naples 2 nights · v14 Option B</div>
+  <div>Route: Naples → Positano → <em>one ferry east</em> → Atrani → Naples. Never backtrack. · <em>Curated by Arup &amp; Claude · April 2026</em></div>
+</footer>
+
+</div><!-- .wrap -->
+</body>
+</html>
+
+  <!-- DAY 6 · MAY 22 · BOAT DAY -->
+  <div class="day navy-b">
+    <div class="day-head"><div class="day-num navy"><span class="dn-mon">May</span><span class="dn-date">22</span><span class="dn-dow">Fri</span></div>
+    <div class="day-meta"><div class="day-title">Private Charter Day — Li Galli Islands · Furore Fjord · Lo Scoglio Nerano Lunch</div><div class="day-sub">The coast from the water. Nureyev's private islands. The original zucchini pasta. 7 hours aboard a traditional wooden gozzo.</div><div class="tags"><span class="tag tag-navy">Private Charter ⚠️ Book NOW</span><span class="tag tag-plum">Li Galli Islands</span><span class="tag tag-gold">Lo Scoglio Lunch ⚠️ Book</span></div></div></div>
+    <div class="day-body">
+      <div class="callout dark"><div class="callout-label">Today has no bus schedules. No queues. No staircases. Just water.</div>You've had Ravello at 350m yesterday and tomorrow the Nocelle descent. Today the boat ties up and you go nowhere unless you choose to. The captain handles everything. <strong>Your only job is to sit in the bow, look at the limestone cliffs from sea level, and understand that this is what the coast actually looks like from the angle that matters most.</strong></div>
+      <div class="directions"><span class="directions-label">🏠 Francesca House → Porto di Amalfi (Boat Departure)</span>
+        <div class="dir-row"><span class="dir-icon">🚶</span><div class="dir-text"><strong>Francesca House → Porto di Amalfi</strong><span>Through tunnel (10 min) → follow Lungomare west to the port (2 min). Total: 12 min. Confirm exact berth (dock position) with Lucibello when they confirm your booking.</span></div></div>
+        <div class="dir-row"><span class="dir-icon">📍</span><div class="dir-text"><strong>Request from Lucibello when booking:</strong><span>(1) Departure from Amalfi — not Positano. (2) 20-min stop at Grotta dello Smeraldo on the return route. Their route passes Conca dei Marini anyway. (3) Confirm vegetarian options available on board snacks.</span></div></div>
+      </div>
+      <div style="background:rgba(27,61,88,.07);border:1px solid rgba(27,61,88,.2);border-left:3px solid var(--navy);padding:14px 18px;margin-bottom:12px;font-size:12.5px;color:var(--mid);">
+        <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--navy);margin-bottom:8px;">📋 Lucibello Tour Details</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px;">
+          <div><strong style="color:var(--ink);font-weight:500;">Operator</strong> Lucibello · Porto di Positano</div>
+          <div><strong style="color:var(--ink);font-weight:500;">Duration</strong> 7 hours</div>
+          <div><strong style="color:var(--ink);font-weight:500;">Price</strong> €900 base → €810 with code SUMMER2026 → €162pp (5 adults)</div>
+          <div><strong style="color:var(--ink);font-weight:500;">Promo code</strong> SUMMER2026 (10% off, book by Jul 31)</div>
+          <div><strong style="color:var(--ink);font-weight:500;">Book</strong> lucibello.it · +39 089 875326</div>
+          <div><strong style="color:var(--ink);font-weight:500;">WhatsApp</strong> +39 366 752 9243</div>
+          <div><strong style="color:var(--ink);font-weight:500;">Included</strong> Champagne · soft drinks · snacks · skipper · towels · snorkeling gear · fuel · landing fees</div>
+          <div><strong style="color:var(--ink);font-weight:500;">NOT included</strong> Lunch (Lo Scoglio — book separately) · Grotta entry €6pp</div>
+        </div>
+      </div>
+      <div class="greenbar"><strong>Pack for the boat:</strong> Sunscreen · swimwear · light layer (sea breeze is cool in May even when sun is hot) · towel (included in charter) · water shoes optional · snorkel (included). Leave everything else at Francesca House.</div>
+      <ul class="tl">
+        <li class="tl-item"><div class="tl-time">09:45</div><div><div class="tl-title">Leave Francesca House → Porto di Amalfi</div><div class="tl-desc">Through tunnel (10 min) → follow Lungomare west to port (2 min). Meet Lucibello skipper at confirmed berth. Total walk: 12 min.</div></div></li>
+        <li class="tl-item"><div class="tl-time">10:00</div><div><div class="tl-title">Depart · Private Gozzo (Traditional Wooden Boat) · Porto di Amalfi</div><div class="tl-desc">You and the captain. Small wooden boat with an open deck. No other passengers. <span class="lbl-photo">PHOTO</span>Looking back toward Amalfi from the water as you head west — the town nestled in its valley cliff, visible in full for the first time. Shoot before the light gets harsh.</div></div></li>
+        <li class="tl-item"><div class="tl-time">10:45</div><div><div class="tl-title">Swimming Stop · Arienzo Beach Area</div><div class="tl-desc">The captain will stop at a cove between Amalfi and Positano for a first swim. Anchor, dive off the side, snorkel if you want. May water: clear and cool. No jellyfish in May.</div></div></li>
+        <li class="tl-item"><div class="tl-time">11:15</div><div><div class="tl-title">Li Galli Islands · Nureyev's Islands</div><div class="tl-desc"><span class="lbl-gem">PRIVATE CHARTER ONLY</span>Three small private islands off Positano — Gallinola, Rotonda, Castelluccio. Rudolf Nureyev (the ballet dancer) bought them in the 1980s and lived here until his death in 1993. No day-trip ferries come here — private charter access only. The boat anchors in the shallows. Swim off the side in crystal water. Ancient Roman watchtower on the main island, believed by historians to be the site of Homer's Sirens from the Odyssey. <span class="lbl-photo">PHOTO</span>From the water looking back at the islands with Positano visible on the hillside behind — only accessible from a private boat. Nobody else is taking this shot today.</div></div></li>
+        <li class="tl-item"><div class="tl-time">13:30</div><div><div class="tl-title">Lunch · Lo Scoglio · Nerano · ~3 Hours Free Time</div><div class="tl-desc"><span class="lbl-must">ONE OF THE BEST MEALS ON THE COAST</span>Tiny fishing village on the Sorrentine Peninsula. Lo Scoglio is accessible only from the sea — the boat ties to the dock, you step off, you eat on the terrace above the water. The <em>pasta alle zucchine di Nerano</em> (zucchini pasta with provolone del Monaco cheese, butter and basil) is the most replicated dish in Campania. You eat the original here, at the family restaurant that invented it. Book by phone: <strong>+39 081 808 1026</strong>. <span class="lbl-veg">🌿 VEG HIGHLIGHT:</span>The zucchini pasta IS COMPLETELY VEGETARIAN and is the star of the menu. The vegetarians in your group get the better deal today. Allow 2.5–3 hours — nobody rushes at Lo Scoglio. Walk the village in the remaining time.</div></div></li>
+        <li class="tl-item"><div class="tl-time">15:30</div><div><div class="tl-title">Fiordo di Furore (Furore Fjord) + Grotta dello Smeraldo</div><div class="tl-desc"><span class="lbl-gem">FURORE FJORD</span>The Lucibello route passes the Fiordo di Furore on the return — a dramatic inlet 30m wide cut between two rocky walls. Site of the annual World High Diving Championship. Swim inside in absolute silence, cliff walls rising 50m on both sides. <span class="lbl-photo">PHOTO</span>From the boat looking into the fjord with the SS163 road bridge visible above.<br><br><span class="lbl-must">GROTTA DELLO SMERALDO</span>Request this stop when booking Lucibello — their route passes Conca dei Marini. Entry €6pp (rowboat inside included). An underwater opening in the cave refracts afternoon sunlight upward through the water — the interior glows vivid electric green. Best 1–4pm for the light. 20 min inside. <span class="lbl-photo">PHOTO</span>From inside the rowboat looking toward the underwater light source — the colour reads more intensely from within.</div></div></li>
+        <li class="tl-item"><div class="tl-time">17:00</div><div><div class="tl-title">Return to Porto di Amalfi</div><div class="tl-desc">The coast from the water at 5pm in May — warm gold limestone, dark blue sea, villages catching the last direct sun. <span class="lbl-photo">PHOTO</span>Face west on the return. The light is everything at this hour. Walk back through tunnel to Atrani (12 min).</div></div></li>
+        <li class="tl-item"><div class="tl-time">Evening</div><div><div class="tl-title">Light Dinner · Il Tari, Amalfi or Airbnb</div><div class="tl-desc">After a big Lo Scoglio lunch you won't need much. Il Tari in Amalfi: simple pasta, carafe of local white wine. Or pizza al taglio (pizza by the slice) from a local bakery and a walk along the Atrani waterfront. Early night — tomorrow has a 7am taxi.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 7 · MAY 23 · SPLIT TRACKS -->
+  <div class="day sage-b">
+    <div class="day-head"><div class="day-num sage"><span class="dn-mon">May</span><span class="dn-date">23</span><span class="dn-dow">Sat</span></div>
+    <div class="day-meta"><div class="day-title">Split Day — Hike Track: Nocelle → Praiano · Baby Track: Direct to Naples · Reunite in Naples</div><div class="day-sub">The group splits by choice. Both tracks end at the Naples Airbnb by 5:30pm. No one misses anything. No one is penalised for having a baby.</div><div class="tags"><span class="tag tag-sage">Nocelle → Praiano Hike</span><span class="tag tag-plum">Baby Track: Naples Direct</span><span class="tag tag-terra">Luggage Transfer ⚠️ Arrange</span></div></div></div>
+    <div class="day-body">
+      <div class="callout warn"><div class="callout-label">⚠️ Three things must happen the night before (May 22 evening)</div>1. <strong>Luggage transfer confirmed</strong> — driver picks up bags from Francesca House at 8am and delivers to Naples Airbnb host. ~€80–120. Ask Francesca House host for a recommended driver. 2. <strong>Francesca House checkout confirmed for May 23</strong> (early checkout — confirm this was agreed when booking). 3. <strong>Naples Airbnb host confirmed they will receive the bags</strong> before your arrival.</div>
+
+      <div class="track-grid">
+        <div class="track-card">
+          <div class="track-head hike">🥾 HIKE TRACK — Nocelle → Praiano Descent</div>
+          <div class="track-step"><div class="track-time">06:45</div><div class="track-content"><strong>Leave Francesca House</strong><span>Pre-booked taxi from Atrani → Nocelle. ~€25–30 flat, ~30–35 min. Book the night before via the accommodation host or a local taxi number. Do not rely on finding a taxi on the morning.</span></div></div>
+          <div class="track-step"><div class="track-time">07:30</div><div class="track-content"><strong>Arrive Nocelle Village</strong><span>Start point for the descent. The trail drops from Nocelle (450m) down toward Praiano on the coast. Follow markers downhill. Views of Positano, the Li Galli Islands, and the full coastline open immediately.</span></div></div>
+          <div class="track-step"><div class="track-time">07:30–09:30</div><div class="track-content"><strong>Nocelle → Praiano Descent (~2 hours)</strong><span>Dramatic ridge views, wildflowers in May, the coast below the entire way. The trail ends at sea level in Praiano. Far less physically demanding than the full 7.8km Path of the Gods — but equally beautiful views. Pack 1.5L water, sunscreen, closed-toe shoes.</span></div></div>
+          <div class="track-step"><div class="track-time">09:30</div><div class="track-content"><strong>Arrive Praiano · Che Bontà · Pizza Lunch</strong><span>Maddy's pick: Che Bontà pizza and ice-cold beer in Praiano. <span class="lbl-veg">🌿 VEG</span>All pizza bases are vegetarian. Margherita, marinara, any topping combination. Arrive hungry.</span></div></div>
+          <div class="track-step"><div class="track-time">10:30</div><div class="track-content"><strong>Marina di Praia · Hidden Cove Beach</strong><span>5 min walk from Che Bontà. Tiny cove beach cut into the cliff — staircase descent. Crystal water, fishing boats, one small beach bar. Almost no tourists. Perfect post-hike swim. <span class="lbl-gem">GEM</span>Most people drive past Praiano and never find this beach.</span></div></div>
+          <div class="track-step"><div class="track-time">13:30</div><div class="track-content"><strong>Ferry Praiano → Positano → Naples</strong><span>Ferry from Praiano pier (small, check schedule in May) or walk/taxi to Positano pier (10 min) for a more reliable Naples ferry. Positano → Naples ferry: ~80 min, ~€25–30pp. Arrives Naples Molo Beverello port ~3:30pm.</span></div></div>
+          <div class="track-step"><div class="track-time">~15:30</div><div class="track-content"><strong>Arrive Naples · Taxi to Airbnb</strong><span>Taxi from Molo Beverello port to Naples Airbnb (Duomo district): ~15–20 min, ~€15. <a href="https://maps.app.goo.gl/Vo3SQvikjKQoAsaH8?g_st=iw" target="_blank" class="maplink">↗ Airbnb in Maps</a></span></div></div>
+          <div class="track-step"><div class="track-time">~16:30</div><div class="track-content"><strong>Arrive Naples Airbnb · Meet Baby Track</strong><span>Both tracks now reunited. Bags already delivered. Check in together.</span></div></div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-head baby">👶 BABY TRACK — Direct Atrani → Naples</div>
+          <div class="track-step"><div class="track-time">07:00</div><div class="track-content"><strong>Luggage Transfer Driver Arrives</strong><span>Driver picks up ALL GROUP BAGS from Francesca House. Delivers to Naples Airbnb host. You don't carry luggage today.</span></div></div>
+          <div class="track-step"><div class="track-time">07:30</div><div class="track-content"><strong>Private Taxi: Atrani → Naples</strong><span>Pre-booked taxi from Francesca House → Naples Airbnb (Duomo district). Route: SS163 coastal to A3 motorway north to Naples. ~2.5 hours, no stops. ~€100–130. Book via Francesca House host recommendation or local Atrani/Amalfi taxi service.</span></div></div>
+          <div class="track-step"><div class="track-time">~10:00</div><div class="track-content"><strong>Arrive Naples Airbnb</strong><span>First into the apartment. Bags already there from the luggage transfer. Shower, feed the baby, decompress. <a href="https://maps.app.goo.gl/Vo3SQvikjKQoAsaH8?g_st=iw" target="_blank" class="maplink">↗ Airbnb in Maps</a></span></div></div>
+          <div class="track-step"><div class="track-time">11:00</div><div class="track-content"><strong>Explore Naples at Baby Pace</strong><span>With a full morning available: Spaccanapoli walk at a relaxed pace. Scaturchio on Piazza San Domenico Maggiore — sfogliatella and coffee granita. Piazza Bellini aperitivo area. Or: simply rest and let Naples come to you. No agenda. The city rewards wandering.</span></div></div>
+          <div class="track-step"><div class="track-time">~16:30</div><div class="track-content"><strong>Hike Track Arrives · Full Group Reunited</strong><span>Both tracks now together at the Airbnb. Shared stories. Shared dinner.</span></div></div>
+        </div>
+      </div>
+
+      <div class="tl" style="margin-top:14px;">
+        <li class="tl-item"><div class="tl-time">20:30</div><div><div class="tl-title">Dinner · Marina Grande · Amalfi Waterfront</div><div class="tl-desc">Wait — on a Naples day? Yes. Marina Grande has a Naples location or — more practically — you eat in Naples centro. The original plan called for Marina Grande Amalfi, but since you're now in Naples on May 23: eat at <strong>Sorbillo (Via dei Tribunali 32)</strong> for legendary pizza, bookable online, group-friendly. Or L'Europeo di Mattozzi (Via Marchese Campodisola 4) — classic Neapolitan trattoria, fully vegetarian-friendly. <span class="lbl-veg">🌿 VEG</span>Sorbillo: margherita + any topping combination. L'Europeo: pasta al pomodoro, local vegetables. Early dinner — everyone's been moving since dawn.</div></div></li>
+        <li class="tl-item"><div class="tl-time">22:00</div><div><div class="tl-title">⚠️ PRE-BOOK 3:45AM TAXI RIGHT NOW · Most Important Action of Today</div><div class="tl-desc"><span class="lbl-must">DO THIS THE MOMENT YOU CHECK IN</span>Ask the Naples Airbnb host for a recommended driver name and number. Pre-book a taxi for 3:45am on May 25 (departure day). Get the driver's name. Save the number. Set your alarm for 3:30am now. Do this before dinner, before exploring, before anything else. At 3:45am you cannot improvise.</div></div></li>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 8 · MAY 24 · FULL NAPLES -->
+  <div class="day gold-b">
+    <div class="day-head"><div class="day-num gold"><span class="dn-mon">May</span><span class="dn-date">24</span><span class="dn-dow">Sun</span></div>
+    <div class="day-meta"><div class="day-title">Naples Full Day — Cappella Sansevero · Spaccanapoli · Piazza Bellini · Parco Virgiliano Sunset · Pizza</div><div class="day-sub">One of Italy's greatest cities. All day, unhurried. Ends with the finest view of the Bay of Naples.</div><div class="tags"><span class="tag tag-plum">Cappella Sansevero</span><span class="tag tag-terra">Spaccanapoli Walk</span><span class="tag tag-gold">Da Michele Pizza</span><span class="tag tag-navy">Parco Virgiliano Sunset</span></div></div></div>
+    <div class="day-body">
+      <div class="callout dark"><div class="callout-label">Naples is a different country from the coast</div>You've spent 8 days on limestone cliffs and fishing villages. Naples hits you like a fist — loud, dense, chaotic, alive in a way the coast simply isn't. <strong>Give it a full day. Don't try to optimise it. Walk Spaccanapoli, eat the pizza, see the Cristo Velato, and watch the sun set over the bay.</strong> That is the correct amount of Naples for this trip.</div>
+      <div class="directions"><span class="directions-label">🏠 From Naples Airbnb (Duomo District) · Key Distances · <a href="https://maps.app.goo.gl/Vo3SQvikjKQoAsaH8?g_st=iw" target="_blank" class="maplink">↗ Maps</a></span>
+        <div class="dir-row"><span class="dir-icon">🏛</span><div class="dir-text"><strong>Cappella Sansevero</strong><span>Via Francesco De Sanctis 19/21. ~8 min walk from Airbnb. Pre-book online — sells out. Opens 9am. Entry ~€8pp.</span></div></div>
+        <div class="dir-row"><span class="dir-icon">🛣</span><div class="dir-text"><strong>Spaccanapoli walk</strong><span>Start at Piazza del Gesù Nuovo (10 min walk from Airbnb) → walk east 1.5km along Via Benedetto Croce / Via San Biagio dei Librai → San Gregorio Armeno (Christmas alley) → Piazza del Duomo area.</span></div></div>
+        <div class="dir-row"><span class="dir-icon">🍕</span><div class="dir-text"><strong>Da Michele</strong><span>Via Cesare Sersale 1, ~12 min walk from Airbnb.</span></div></div>
+        <div class="dir-row"><span class="dir-icon">🌅</span><div class="dir-text"><strong>Parco Virgiliano (sunset)</strong><span>Posillipo district. Taxi from Airbnb: ~20 min, ~€12–15. Not walkable from centro storico. Worth the taxi.</span></div></div>
+      </div>
+      <ul class="tl">
+        <li class="tl-item"><div class="tl-time">08:00</div><div><div class="tl-title">Espresso + Sfogliatella at Bar Near Airbnb</div><div class="tl-desc">Any bar in the Duomo neighbourhood. Standing at the counter (al banco = at the bar). This is how Naples has breakfast for 300 years. €1.50 for an espresso. Nothing else needs to happen.</div></div></li>
+        <li class="tl-item"><div class="tl-time">09:00</div><div><div class="tl-title">Cappella Sansevero · Cristo Velato (The Veiled Christ)</div><div class="tl-desc"><span class="lbl-must">PRE-BOOK ONLINE — SELLS OUT</span>Via Francesco De Sanctis 19/21. Entry ~€8pp. The Cristo Velato (Veiled Christ) — a marble sculpture by Giuseppe Sanmartino (1753) of Christ lying on a shroud, covered by a veil. The veil is carved from solid marble. It appears translucent. Engineers and artists have studied it for 270 years and cannot fully explain how it was achieved. This is arguably the single most technically extraordinary object in southern Italy. 30–45 min. Allow yourself to just stand in front of it for a while. <span class="lbl-veg">🌿 VEG</span>Not food-related — just one of the great things humanity has made.</div></div></li>
+        <li class="tl-item"><div class="tl-time">10:00</div><div><div class="tl-title">Scaturchio · Piazza San Domenico Maggiore</div><div class="tl-desc"><span class="lbl-must">MANDATORY STOP</span>On the Spaccanapoli walk route. Order: sfogliatella + coffee granita combination. Open 7am–8:30pm. This is Naples distilled into two items. <span class="lbl-veg">🌿 VEG</span>Both items vegetarian.</div></div></li>
+        <li class="tl-item"><div class="tl-time">10:30</div><div><div class="tl-title">Spaccanapoli Walk · Via Benedetto Croce → Via dei Tribunali</div><div class="tl-desc">The street that bisects Naples from east to west, unchanged from Roman times. <span class="lbl-gem">San Gregorio Armeno</span> = Christmas alley where artisan workshops make hand-painted nativity figurines (presepe = nativity scene) year-round. Extraordinary craft, completely unexpected in May. <span class="lbl-gem">Piazza del Gesù Nuovo</span> — baroque square with a 15th-century church whose façade is covered in protruding diamond-shaped stones unlike anything else in Italy. <span class="lbl-do">WALK</span>The full 1.5km at whatever pace feels right. <strong>Naples rewards people who look UP</strong> — there are frescoed ceilings visible through open church doors, medieval courtyards behind unmarked gates, and baroque façades at every intersection. Keep your eyes high.</div></div></li>
+        <li class="tl-item"><div class="tl-time">13:00</div><div><div class="tl-title">Piazza Bellini · Aperitivo</div><div class="tl-desc"><span class="lbl-gem">BEST SQUARE IN NAPLES</span>Bohemian piazza in the historic centre, ~8 min walk from the Airbnb. Outdoor café tables from 9am to midnight. Students, locals, nobody selling you anything. Campari spritz or local craft beer. Sit long enough to feel the city slow down for a moment. This is a neighbourhood piazza, not a tourist attraction.</div></div></li>
+        <li class="tl-item"><div class="tl-time">15:00</div><div><div class="tl-title">Return to Airbnb · Rest + Freshen Up</div><div class="tl-desc">You have a sunset excursion to Parco Virgiliano and then pizza. 2 hours of rest is correct before an evening out.</div></div></li>
+        <li class="tl-item"><div class="tl-time">17:30</div><div><div class="tl-title">Taxi to Parco Virgiliano · Posillipo · €12–15</div><div class="tl-desc">~20 min taxi from the Airbnb. Ask the driver for Parco Virgiliano sul mare in Posillipo. This is a hilltop public park with a 270° panoramic view: Capri visible on the horizon to the south, Vesuvius rising north, the full arc of the Bay of Naples below you. It's free, completely non-touristy, and the finest sunset viewpoint in the city. In May the air is clear enough to see Capri distinctly. <span class="lbl-photo">PHOTO</span>Shoot wide at golden hour to include both the bay and the volcano.</div></div></li>
+        <li class="tl-item"><div class="tl-time">19:30</div><div><div class="tl-title">Taxi Back to Centro Storico · 🍕 Da Michele or Sorbillo</div><div class="tl-desc"><span class="lbl-must">NON-NEGOTIABLE</span>You are in the city that invented pizza. <span class="lbl-do">DA MICHELE</span>Via Cesare Sersale 1. Cash only. Two options: margherita (tomato, mozzarella) or marinara (tomato, garlic, oil, oregano — no cheese). Queue moves fast. The margherita here is the benchmark every other pizza in the world is measured against. <span class="lbl-veg">🌿 VEG</span>BOTH options are vegetarian. Marinara is vegan. <span class="lbl-do">SORBILLO</span>Via dei Tribunali 32 — bookable online, more topping options, equally legendary. Either is correct. Done by 8:30pm. <span class="lbl-must">HOME BY 10PM</span>3:45am alarm tomorrow.</div></div></li>
+        <li class="tl-item"><div class="tl-time">22:00</div><div><div class="tl-title">Pack. Charge Everything. Sleep.</div><div class="tl-desc">Bags at the door. Taxi driver's number confirmed and saved. Alarm set for 3:30am. Phone charging. The coast ended two days ago. Tomorrow you go home.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 9 · MAY 25 · DEPARTURE -->
+  <div class="day dark-b">
+    <div class="day-head"><div class="day-num"><span class="dn-mon">May</span><span class="dn-date">25</span><span class="dn-dow">Mon</span></div>
+    <div class="day-meta"><div class="day-title">Departure · 6:45am NAP → Toronto</div><div class="day-sub">3:30am alarm. 3:45am taxi. 4:00am airport. No improvisation. Go home.</div><div class="tags"><span class="tag tag-terra">Departure</span></div></div></div>
+    <div class="day-body">
+      <div class="callout warn"><div class="callout-label">This morning has zero margin. Do not go to bed without completing this list.</div>✓ Bags packed and at the door · ✓ Taxi driver name + number saved in your phone · ✓ Alarm set for 3:30am · ✓ Phone + cameras charging · ✓ Passports out, not in a bag.</div>
+      <ul class="tl">
+        <li class="tl-item"><div class="tl-time">03:30</div><div><div class="tl-title">Alarm</div><div class="tl-desc">Everything was packed last night. Dress, grab bags, out the door.</div></div></li>
+        <li class="tl-item"><div class="tl-time">03:45</div><div><div class="tl-title">Pre-booked Taxi → Naples Capodichino Airport (NAP)</div><div class="tl-desc">Pre-booked driver. ~15–20 min at this hour. Airport arrival: ~4:05–4:10am. Adequate buffer for a 6:45am flight with bag drop, security, and boarding.</div></div></li>
+        <li class="tl-item"><div class="tl-time">06:45</div><div><div class="tl-title">Depart Naples · Home</div><div class="tl-desc">Nine days. Three towns. One coast. The coast was right to warn you it bites deep.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  </div><!-- end .days -->
+</div><!-- end itinerary section -->
+
+<!-- PRIVATE CHARTER PITCH -->
+<div style="background:var(--dark);padding:52px 40px;margin:52px 0 0;">
+  <span class="charter-eyebrow">Why This Is Not Optional</span>
+  <div class="charter-title">The Private Charter<br>Argument</div>
+  <div class="charter-sub">€162 per person. 7 hours. The coast from the only angle that actually matters.</div>
+
+  <div class="charter-math">
+    <div class="math-row"><span>Base price (7h private gozzo charter)</span><span class="val">€900</span></div>
+    <div class="math-row"><span>After promo code SUMMER2026 (10% off — book by Jul 31)</span><span class="val">€810</span></div>
+    <div class="math-row"><span>Split 5 ways across the group</span><span class="val">€162 per person</span></div>
+    <div class="math-row"><span>Included: Champagne · drinks · snacks · towels · snorkeling · skipper · fuel</span><span class="val">ALL IN</span></div>
+    <div class="math-row"><span>Comparison: a single terrace dinner for two in Positano</span><span class="val">€100–150</span></div>
+  </div>
+
+  <div class="charter-reasons">
+    <div class="charter-r"><div class="charter-rnum">01</div><div class="charter-rtitle">You cannot access Li Galli Islands any other way</div><div class="charter-rbody">Three private islands where Nureyev lived. No scheduled ferry. No day trip boat. No other access. Private charter only. On Day 6, your group swims off the side of a boat anchored at an island Homer believed was the site of the Sirens. That is either in your trip or it isn't.</div></div>
+    <div class="charter-r"><div class="charter-rnum">02</div><div class="charter-rtitle">The Amalfi Coast from the water is categorically different</div><div class="charter-rbody">You spend 8 days looking at this coastline from roads, trails, piazzas, and terraces. On Day 6 you see it from the water — limestone cliffs rising vertically, sea grottos, villages tucked into cliff crevices visible only by boat. Every photo you take on land looks like everyone else's. The boat photos do not.</div></div>
+    <div class="charter-r"><div class="charter-rnum">03</div><div class="charter-rtitle">Lo Scoglio is boat-access only</div><div class="charter-rbody">The restaurant that invented pasta alle zucchine di Nerano — the most replicated dish in Campania — is accessible only from the sea. No boat, no lunch. The charter is what unlocks Lo Scoglio. That meal alone justifies the day.</div></div>
+    <div class="charter-r"><div class="charter-rnum">04</div><div class="charter-rtitle">This is the only day the group has zero logistics</div><div class="charter-rbody">No SITA bus schedule. No ferry timing. No trail navigation. No parking. The captain handles everything. You sit in the bow and exist. After 5 days of moving the group with an infant through a coastline built entirely of stairs, this is what rest actually looks like.</div></div>
+    <div class="charter-r"><div class="charter-rnum">05</div><div class="charter-rtitle">The Grotta dello Smeraldo is included</div><div class="charter-rbody">Request a 20-min stop at the Emerald Grotto (€6pp entry) on the return route — the charter passes Conca dei Marini anyway. An underwater opening refracts afternoon sunlight into the cave turning the water vivid electric green. Without the boat you'd need to take a separate boat from Amalfi (€15pp) or pay to use the roadside elevator. It's simply on the way home.</div></div>
+    <div class="charter-r"><div class="charter-rnum">06</div><div class="charter-rtitle">At €162 per person it's the best-value day of the trip</div><div class="charter-rbody">Franco's Bar in Positano: €18–25 per drink. One person. One drink. The charter is €162 per person for a 7-hour private boat covering Li Galli Islands, Furore Fjord, Nerano (Lo Scoglio lunch), and Grotta dello Smeraldo — with champagne, snacks, towels, and a skipper included. The maths are not close.</div></div>
+  </div>
+
+  <div class="charter-cta">
+    <strong>Book now:</strong> lucibello.it · +39 089 875326 · info@lucibello.it · WhatsApp +39 366 752 9243<br>
+    Use promo code <strong>SUMMER2026</strong> for 10% off (book by Jul 31 — valid now). Request: (1) Amalfi departure, (2) Grotta stop on return. Deadline was April 12. This is overdue.
+  </div>
+</div>
+
+<!-- EAT GUIDE -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Where to Eat + Drink</span>
+  <div class="sec-title">The Essential List <em>with vegetarian status</em></div>
+
+  <div class="eat-head">Positano (Days 1–3)</div>
+  <div class="eat-row"><div><div class="eat-name">Casa e Bottega</div><div class="eat-detail">Breakfast. Fresh juice, espresso, pastries. Via dei Mulini.</div></div><div class="eat-meta"><div class="eat-loc">Positano</div><div class="eat-veg">🌿 Fully VEG</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Saraceno d'Oro</div><div class="eat-detail">Honest local pasta. No performance. Good prices for the coast. Walk-in OK.</div></div><div class="eat-meta"><div class="eat-loc">Positano</div><div class="eat-veg">🌿 VEG available</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Franco's Bar at Le Sirenuse</div><div class="eat-detail">Best sunset aperitivo on the coast. Arrive at 6pm sharp. Expensive and worth it once.</div></div><div class="eat-meta"><div class="eat-loc">Via C. Colombo</div><div class="eat-veg">🌿 VEG drinks</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Fattoria La Tagliata ⚠️ BOOK</div><div class="eat-detail">Hilltop farm dinner. Fixed feast. Unlimited house wine. Declare vegetarians at booking — they swap meat course for extra pasta + veg from the farm.</div></div><div class="eat-meta"><div class="eat-loc">Above Positano</div><div class="eat-veg-note">⚠️ DECLARE VEG AT BOOKING</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Il Tridente (Hotel Poseidon)</div><div class="eat-detail">Panoramic terrace dinner. Reserve ahead. 15 min walk from Rosa Sul Mare on Via Pasitea.</div></div><div class="eat-meta"><div class="eat-loc">Via Pasitea</div><div class="eat-veg">🌿 VEG pasta available</div></div></div>
+
+  <div class="eat-head">Capri (Day 3)</div>
+  <div class="eat-row"><div><div class="eat-name">Gelateria Buonocore ⭐</div><div class="eat-detail">Hand-rolled warm sugar cones. Best gelato of the trip. Non-negotiable. Near La Piazzetta.</div></div><div class="eat-meta"><div class="eat-loc">Near Piazzetta</div><div class="eat-veg">🌿 Fully VEG</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Bar Tiberio</div><div class="eat-detail">Coffee + cornetti at La Piazzetta. Tourist prices, theatrical setting.</div></div><div class="eat-meta"><div class="eat-loc">La Piazzetta</div><div class="eat-veg">🌿 VEG</div></div></div>
+
+  <div class="eat-head">Amalfi / Atrani (Days 4–7)</div>
+  <div class="eat-row"><div><div class="eat-name">Pasticceria Pansa</div><div class="eat-detail">Oldest pasticceria in Amalfi. Sfogliatella (ricotta pastry) + espresso at the bar. Piazza del Duomo.</div></div><div class="eat-meta"><div class="eat-loc">Piazza del Duomo</div><div class="eat-veg">🌿 Fully VEG</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Trattoria Da Maria ⚠️ Call on arrival</div><div class="eat-detail">Zero tourists. Local family cooking in Atrani. Ask what's fresh today and order it.</div></div><div class="eat-meta"><div class="eat-loc">Atrani</div><div class="eat-veg">🌿 VEG pasta available</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Le Arcate</div><div class="eat-detail">Right on the Atrani beach. Local favourites, casual, waterfront.</div></div><div class="eat-meta"><div class="eat-loc">Atrani beach</div><div class="eat-veg">🌿 VEG available</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Il Tari</div><div class="eat-detail">Simple pasta and local white wine. Correct light dinner after the boat day.</div></div><div class="eat-meta"><div class="eat-loc">Amalfi</div><div class="eat-veg">🌿 VEG</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Marina Grande</div><div class="eat-detail">Amalfi waterfront. Lobster pasta, grilled fish, stars above the Cathedral.</div></div><div class="eat-meta"><div class="eat-loc">Amalfi waterfront</div><div class="eat-veg">🌿 VEG pasta available</div></div></div>
+
+  <div class="eat-head">Ravello (Day 5)</div>
+  <div class="eat-row"><div><div class="eat-name">Bar Calce</div><div class="eat-detail">Order the coffee granita (granita di caffè) in May — not gelato. Extraordinary. Near Piazza del Duomo.</div></div><div class="eat-meta"><div class="eat-loc">Piazza del Duomo</div><div class="eat-veg">🌿 VEG</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Cumpa' Cosimo ⚠️ BOOK: +39 089 857156</div><div class="eat-detail">Family trattoria since 1929. Handmade trofie pasta. Local vegetables. Via Roma 44. Declare vegetarians at booking — the trofie pasta is a complete vegetarian dish.</div></div><div class="eat-meta"><div class="eat-loc">Via Roma 44</div><div class="eat-veg-note">⚠️ DECLARE VEG AT BOOKING</div></div></div>
+
+  <div class="eat-head">By Boat (Day 6)</div>
+  <div class="eat-row"><div><div class="eat-name">Lo Scoglio ⚠️ BOOK: +39 081 808 1026</div><div class="eat-detail">Boat access only. Original pasta alle zucchine di Nerano — the most replicated Campanian dish. You eat the original. Phone only. VEGETARIANS: this is your best meal of the trip — the zucchine pasta is completely vegetarian.</div></div><div class="eat-meta"><div class="eat-loc">Nerano — boat only</div><div class="eat-veg">🌿 STAR VEG DISH</div></div></div>
+
+  <div class="eat-head">Praiano (Day 7 · Hike Track)</div>
+  <div class="eat-row"><div><div class="eat-name">Che Bontà</div><div class="eat-detail">Post-hike pizza and ice-cold beer in Praiano. Maddy's recommendation. Casual, local, exactly right after a 2-hour descent.</div></div><div class="eat-meta"><div class="eat-loc">Praiano</div><div class="eat-veg">🌿 VEG pizza</div></div></div>
+
+  <div class="eat-head">Naples (Days 7–8)</div>
+  <div class="eat-row"><div><div class="eat-name">Scaturchio</div><div class="eat-detail">Sfogliatella + granita combination. On Spaccanapoli walk route. Open 7am–8:30pm. Mandatory.</div></div><div class="eat-meta"><div class="eat-loc">Piazza S. Domenico</div><div class="eat-veg">🌿 Fully VEG</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Da Michele</div><div class="eat-detail">Cash only. Margherita or marinara (vegan). Via Cesare Sersale 1. The benchmark pizza in the city that invented it.</div></div><div class="eat-meta"><div class="eat-loc">Via C. Sersale 1</div><div class="eat-veg">🌿 BOTH VEG / VEGAN</div></div></div>
+  <div class="eat-row"><div><div class="eat-name">Sorbillo</div><div class="eat-detail">Via dei Tribunali 32. Bookable online. Group-friendly. More topping options than Da Michele.</div></div><div class="eat-meta"><div class="eat-loc">Via dei Tribunali</div><div class="eat-veg">🌿 VEG options</div></div></div>
+</div>
+
+<!-- GELATO -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Non-Negotiable · Every Day</span>
+  <div class="sec-title">Gelato Guide <em>by location</em></div>
+  <div style="border:1px solid var(--rule);border-left:3px solid var(--terra);padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:var(--mid);">Always order a <em>cono</em> (cone) — never a cup. Always choose two flavours. This is Italy and these are the rules.</div>
+  <div class="gelato-grid">
+    <div class="gelato-card"><div class="g-city">Positano · Days 1–3</div><div class="g-name">Il Gelatiere</div><div class="g-detail">Via dei Mulini. <strong>Order: fiordilatte (milk), nocciola (hazelnut), lemon sorbet.</strong> Most local option in Positano. Open 10am–11pm (closes 1–3pm midday).</div></div>
+    <div class="gelato-card"><div class="g-city">Positano · Days 1–3</div><div class="g-name">Buca di Bacco</div><div class="g-detail">Beach level. <strong>Order: lemon sorbet — made from Sfusato Amalfitano lemons grown on the terraces above you.</strong> Open 11am–midnight. The lemon here is incomparable.</div></div>
+    <div class="gelato-card"><div class="g-city">Capri · Day 3</div><div class="g-name">Gelateria Buonocore ⭐</div><div class="g-detail">Near La Piazzetta. <strong>Order: stracciatella + toasted almond in a warm hand-rolled sugar cone.</strong> They roll the cones fresh. Best gelato of the entire trip. Non-negotiable.</div></div>
+    <div class="gelato-card"><div class="g-city">Amalfi · Days 4–7</div><div class="g-name">Il Portone</div><div class="g-detail">Via Lorenzo d'Amalfi. <strong>Order: delizia al limone flavour + fragola (strawberry) — in season in May.</strong> 2 min from the Cathedral. Your daily stop.</div></div>
+    <div class="gelato-card"><div class="g-city">Ravello · Day 5</div><div class="g-name">Bar Calce — Granita</div><div class="g-detail">Not gelato. <strong>Order: coffee granita (granita di caffè).</strong> Near Piazza del Duomo. The coffee granita in Ravello is extraordinary. Sit on the piazza. Drink it slowly.</div></div>
+    <div class="gelato-card"><div class="g-city">Naples · Days 7–8</div><div class="g-name">Scaturchio</div><div class="g-detail">Piazza San Domenico. <strong>Order: sfogliatella + coffee granita.</strong> Open 7am–8:30pm. On your Spaccanapoli walk. You are in Naples for two days — this is mandatory both days.</div></div>
+  </div>
+</div>
+
+<!-- PHOTO SPOTS -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Best Shots · With Timing + GPS</span>
+  <div class="sec-title">Photo Guide</div>
+  <div class="photo-grid">
+    <div class="ps"><div class="ps-num">01</div><div class="ps-name">Positano from Spiaggia Grande</div><div class="ps-tip"><strong>Before 9am or after 6pm.</strong> From far left of beach looking right. From boat: full hillside visible. GPS: beach front.</div></div>
+    <div class="ps"><div class="ps-num">02</div><div class="ps-name">Via Cristoforo Colombo Viewpoint</div><div class="ps-tip"><strong>Best landscape shot in Positano. Any time of day.</strong> GPS: 40.628000, 14.489583. Shoot wide — include the dome, houses, and beach.</div></div>
+    <div class="ps"><div class="ps-num">03</div><div class="ps-name">Amalfi Cathedral (Duomo) Staircase</div><div class="ps-tip"><strong>Before 9am — staircase is nearly empty.</strong> Far left corner of piazza, angle shot (not straight-on). Morning light hits the mosaic façade directly. Day 8 morning is your window.</div></div>
+    <div class="ps"><div class="ps-num">04</div><div class="ps-name">Villa Cimbrone — Terrace of Infinity</div><div class="ps-tip">Entry €7. <strong>Shoot west toward Positano. Include two marble busts as foreground.</strong> Shoot wide — the view needs width. Spring wildflowers in May make this exceptional.</div></div>
+    <div class="ps"><div class="ps-num">05</div><div class="ps-name">Villa Rufolo — Chiesa dell'Annunziata</div><div class="ps-tip"><strong>From the garden belvedere: twin domes + Italian stone pine + sea.</strong> The most published Ravello photograph. In May the garden flowers frame the shot.</div></div>
+    <div class="ps"><div class="ps-num">06</div><div class="ps-name">Atrani Beach Looking Back at Town</div><div class="ps-tip"><strong>From the water's edge, look back at town.</strong> Pastel pink buildings above a quiet beach. Afternoon light on the buildings is best. Almost nobody takes this shot.</div></div>
+    <div class="ps"><div class="ps-num">07</div><div class="ps-name">Fiordo di Furore from the Boat</div><div class="ps-tip">From the boat, looking INTO the fjord with the SS163 bridge visible above. <strong>Best from inside the inlet, looking up at the cliff walls.</strong></div></div>
+    <div class="ps"><div class="ps-num">08</div><div class="ps-name">From the Private Boat · Day 6</div><div class="ps-tip"><strong>The coast from water is categorically better than from land.</strong> Shoot early — before harsh midday light. Li Galli: looking toward cliffs with Positano visible behind.</div></div>
+    <div class="ps"><div class="ps-num">09</div><div class="ps-name">Nocelle → Praiano Descent · Day 7</div><div class="ps-tip"><strong>Where the ridge drops away on both sides = the shot.</strong> Morning start = best sea light below. Also: looking down toward Positano from the upper part of the descent.</div></div>
+  </div>
+</div>
+
+<!-- AVOID -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">What Not To Do</span>
+  <div class="sec-title">Avoid These</div>
+  <div class="avoid-grid">
+    <div class="avoid-card"><div class="avoid-title">Spiaggia Grande sunbeds</div><div class="avoid-body">€30–40 per sunbed, shoulder-to-shoulder by 11am. Go to Fornillo — cheaper, quieter, better vibe, same water.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Restaurants facing the main pier</div><div class="avoid-body">Tourist traps in both Positano and Amalfi. Walk one street back: quality up, price drops.</div></div>
+    <div class="avoid-card"><div class="avoid-title">The Blue Grotto, Capri</div><div class="avoid-body">40+ boat queue, 5 minutes inside, €18 entry on top of boat cost. Grotta dello Smeraldo is less crowded and equally dramatic. Skip entirely.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Driving the SS163 yourself</div><div class="avoid-body">Single-lane in many sections, coaches coming the other way. Ferries between towns, SITA buses for inland. Driving adds stress, removes the view, and the parking doesn't exist.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Via dei Mulini after 10am (foot traffic)</div><div class="avoid-body">Gridlocked by late morning. Use the parallel lane above (Cathedral View Walk) for moving. Come back to shop — don't try to walk through it at midday.</div></div>
+    <div class="avoid-card"><div class="avoid-title">Limoncello from airport shops</div><div class="avoid-body">Buy limoncello from a local producer on Via dei Mulini on Day 2. Made from Sfusato Amalfitano lemons off the actual terraces. The airport version is industrial. Not comparable.</div></div>
+  </div>
+</div>
+
+<!-- ACCOMMODATION -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Your Three Homes</span>
+  <div class="sec-title">Accommodation Summary</div>
+  <div class="bnb-grid">
+    <div class="bnb-card">
+      <div class="bnb-header terra">Positano · May 17–20 · 3 Nights</div>
+      <div class="bnb-body">
+        <div class="bnb-name">Rosa Sul Mare</div>
+        <div class="bnb-sub">Mid-village · Panoramic sea terrace · Via dei Mulini area</div>
+        <ul class="bnb-checks">
+          <li>5 min walk to pier (downhill)</li>
+          <li>4 min walk to Via Cristoforo Colombo viewpoint (uphill)</li>
+          <li>3 min walk to Franco's Bar (uphill)</li>
+          <li><strong>Confirm: 5 adults + infant crib · stair count to street · A/C</strong></li>
+        </ul>
+        <a href="https://maps.app.goo.gl/LZ28dGQFsfL1WhUa7?g_st=iw" target="_blank" class="bnb-map-link">↗ Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="bnb-card">
+      <div class="bnb-header sage">Atrani · May 20–23 · 5 Nights (Early Checkout May 23 for Option B)</div>
+      <div class="bnb-body">
+        <div class="bnb-name">Francesca House</div>
+        <div class="bnb-sub">Atrani (not Amalfi) · 100m to beach · 10 min tunnel to Amalfi</div>
+        <ul class="bnb-checks">
+          <li><strong>You are in Atrani</strong> — Italy's smallest municipality, 900 residents</li>
+          <li>100m from Atrani beach · Da Maria: 2 min walk</li>
+          <li>Amalfi Cathedral: 12 min (tunnel route)</li>
+          <li>Two apartments, same building</li>
+          <li><strong>Confirm: early checkout May 23 · sleeping layout · infant</strong></li>
+        </ul>
+        <a href="https://maps.app.goo.gl/2nYDNtkEUJ8Q4inh8?g_st=iw" target="_blank" class="bnb-map-link">↗ Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="bnb-card">
+      <div class="bnb-header mid">Naples · May 23–25 · 2 Nights</div>
+      <div class="bnb-body">
+        <div class="bnb-name">Duomo District</div>
+        <div class="bnb-sub">Near Spaccanapoli · Cappella Sansevero 8 min walk</div>
+        <ul class="bnb-checks">
+          <li>Da Michele: 12 min walk</li>
+          <li>12–15 min taxi to NAP airport at 3:45am</li>
+          <li>Quiet over views — you're there to sleep</li>
+          <li><strong>Confirm: check-in May 23 (not May 24) · host receives luggage May 23 morning</strong></li>
+          <li>Pre-book 3:45am airport taxi on arrival</li>
+        </ul>
+        <a href="https://maps.app.goo.gl/Vo3SQvikjKQoAsaH8?g_st=iw" target="_blank" class="bnb-map-link">↗ Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING TABLE -->
+<hr class="hr">
+<div class="section">
+  <span class="sec-label">Complete Booking Checklist · v14</span>
+  <div class="sec-title">Book in This Order</div>
+  <div class="book-wrap">
+    <table class="book-table">
+      <tr><th>Priority</th><th>What</th><th>Book By</th><th>How</th></tr>
+      <tr><td><span class="pill pill-overdue">OVERDUE</span></td><td><strong>Lucibello Private Charter (May 22)</strong></td><td>Was April 12</td><td>lucibello.it · +39 089 875326 · WhatsApp +39 366 752 9243 · Code: SUMMER2026 (10% off). Request: Amalfi departure + Grotta stop.</td></tr>
+      <tr><td><span class="pill pill-overdue">OVERDUE</span></td><td><strong>Lo Scoglio, Nerano — May 22 lunch</strong></td><td>Was April 12</td><td>Phone only: +39 081 808 1026. Mention vegetarians + coordinate time with Lucibello.</td></tr>
+      <tr><td><span class="pill pill-today">TODAY</span></td><td><strong>Fattoria La Tagliata — May 18 dinner</strong></td><td>April 19</td><td>fattorialatagliata.it. DECLARE VEGETARIANS. Confirm infant + car seat for pickup.</td></tr>
+      <tr><td><span class="pill pill-today">TODAY</span></td><td><strong>Cumpa' Cosimo, Ravello — May 21 dinner</strong></td><td>April 19</td><td>Call: +39 089 857156. Mention vegetarians. Via Roma 44, Ravello.</td></tr>
+      <tr><td><span class="pill pill-today">TODAY</span></td><td><strong>Rosa Sul Mare, Positano — May 17–20</strong></td><td>April 19</td><td>airbnb.ca. Confirm: 5 adults + infant crib + stair count + A/C.</td></tr>
+      <tr><td><span class="pill pill-today">TODAY</span></td><td><strong>Francesca House, Atrani — May 20–23</strong></td><td>April 19</td><td>francescahouse.it. CONFIRM early checkout May 23. Sleeping layout for 5 adults + infant.</td></tr>
+      <tr><td><span class="pill pill-today">TODAY</span></td><td><strong>Naples Airbnb — May 23–25 (2 nights)</strong></td><td>April 19</td><td>airbnb.ca, Duomo district. CHECK-IN IS MAY 23. Host must receive luggage morning May 23.</td></tr>
+      <tr><td><span class="pill pill-confirm">ARRANGE</span></td><td><strong>Luggage Transfer: Atrani → Naples (May 23)</strong></td><td>Before May 20</td><td>Private driver: bags from Francesca House at 8am → Naples Airbnb host. ~€80–120. Ask host for recommendation.</td></tr>
+      <tr><td><span class="pill pill-upcoming">UPCOMING</span></td><td><strong>Da Adolfo — confirm May 18 opening</strong></td><td>May 14</td><td>Call: +39 089 875022. Usually opens early–mid May but confirm.</td></tr>
+      <tr><td><span class="pill pill-upcoming">UPCOMING</span></td><td><strong>Trattoria Da Maria, Atrani — May 20</strong></td><td>Arrival Day 4</td><td>Call on arrival in Atrani. Down the lane from Francesca House.</td></tr>
+      <tr><td><span class="pill pill-upcoming">UPCOMING</span></td><td><strong>Monte Solaro chairlift — infant policy</strong></td><td>Before May 19</td><td>Call the chairlift operator in Anacapri to confirm infant-on-lap policy before you queue on the day.</td></tr>
+      <tr><td><span class="pill pill-upcoming">UPCOMING</span></td><td><strong>Cappella Sansevero, Naples (May 24)</strong></td><td>Before May 24</td><td>museosansevero.it. Pre-book online — sells out. Entry ~€8pp. Cristo Velato.</td></tr>
+      <tr><td><span class="pill pill-upcoming">UPCOMING</span></td><td><strong>Naples airport taxi — May 25 · 3:45am</strong></td><td>On arrival May 23</td><td>Ask Naples Airbnb host for recommended driver. Get name + number. Save it. Set 3:30am alarm immediately.</td></tr>
+      <tr><td><span class="pill pill-booked">BOOKED ✅</span></td><td><strong>Private Transfer NAP Airport → Positano</strong></td><td>Done</td><td>Driver meets you at arrivals. ~1.5–2h to Rosa Sul Mare. Save driver's number.</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <div><strong>Amalfi Coast · May 17–25, 2026</strong> — Positano 3n · Atrani 5n · Naples 2n · v14 · Curated by Arup &amp; Claude · April 2026</div>
+  <div>Route: Naples → Positano → ferry east → Atrani/Amalfi → Naples · One direction · Never backtrack</div>
+</footer>
+
+</div><!-- .wrap -->
+</body>
+</html>
